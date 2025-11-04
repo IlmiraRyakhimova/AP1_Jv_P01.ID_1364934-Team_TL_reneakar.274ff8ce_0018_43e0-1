@@ -1,7 +1,10 @@
 package reneakar.model.enums;
+import reneakar.model.valueobjects.Position;
+
 import java.util.Random;
 
 public enum Directions {
+    CURRENT(0, 0),
     DOWN(1, 0),
     RIGHT(0, 1),
     UP(-1, 0),
@@ -32,5 +35,9 @@ public enum Directions {
 
     public static Directions getRandom() {
         return VALUES[RANDOM.nextInt(VALUES.length)];
+    }
+
+    public Position move(Position position) {
+        return new Position(position.getX() + dx, position.getY() + dy);
     }
 }
