@@ -1,0 +1,33 @@
+package reneakar.model.entities.enemies;
+import reneakar.model.entities.Character;
+import reneakar.model.entities.behaviors.AttackerCharacter;
+import reneakar.model.entities.behaviors.MoveableCharacter;
+import reneakar.model.enums.EnemyType;
+import reneakar.model.valueobjects.Position;
+
+public class Vampire extends Enemy implements AttackerCharacter, MoveableCharacter {
+
+    public Vampire(Position position) {
+        super(EnemyType.VAMPIRE, position, 25, 8, 5, 60);
+    }
+
+    @Override
+    public boolean canAttack(reneakar.model.entities.Character target) {
+        return false;
+    }
+
+    @Override
+    public void attack(reneakar.model.entities.Character target) {
+
+    }
+
+    @Override
+    public boolean canMove(Position position) {
+        return false;
+    }
+
+    @Override
+    public void move(Position position) {
+
+    }
+}
