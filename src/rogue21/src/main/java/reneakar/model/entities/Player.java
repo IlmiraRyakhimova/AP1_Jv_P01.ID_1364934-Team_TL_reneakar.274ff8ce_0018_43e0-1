@@ -30,7 +30,6 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
         //реализовать
     }
 
-
     @Override
     public boolean canMove(Position position) {
         //реализовать

@@ -29,8 +29,10 @@ public class Weapon extends Item implements UsableItem {
         return false;
     }
 
+    // возможно нужен target
     @Override
     public void use(Player player) {
+        // нужна формула
 
     }
 }
