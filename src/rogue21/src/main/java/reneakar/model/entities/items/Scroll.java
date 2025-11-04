@@ -35,7 +35,7 @@ public class Scroll extends Item implements UsableItem {
 
     @Override
     public boolean canUse(Player player) {
-        return false;
+        return true;
     }
 
     @Override
@@ -43,9 +43,16 @@ public class Scroll extends Item implements UsableItem {
         CharType[] characteristics = CharType.values();
         int index = ThreadLocalRandom.current().nextInt(characteristics.length);
         switch (characteristics[index]) {
-            case MAXHEALTH -> player.setMaxHealth(player.getMaxHealth() + maxHealthEffect);
-            case AGILITY -> player.setAgility(player.getAgility() + agilityEffect);
-            case STRENGTH -> player.setStrength(player.getStrength() + strengthEffect);
+            case MAXHEALTH: {
+                player.setMaxHealth(player.getMaxHealth() + maxHealthEffect);
+                player.setCurrentHealth(player.getCurrentHealth() + maxHealthEffect);
+            }
+            case AGILITY: {
+                player.setAgility(player.getAgility() + agilityEffect);
+            }
+            case STRENGTH: {
+                player.setStrength(player.getStrength() + strengthEffect);
+            }
         }
     }
 }

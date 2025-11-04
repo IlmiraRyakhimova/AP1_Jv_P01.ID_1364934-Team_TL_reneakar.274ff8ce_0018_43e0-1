@@ -21,14 +21,13 @@ public class Food extends Item implements UsableItem {
 
     @Override
     public boolean canUse(Player player) {
-        return false;
+        return player.getCurrentHealth() + healthRestore < player.getMaxHealth();
     }
 
     @Override
     public void use(Player player) {
-        int newCurrentHealth = player.getCurrentHealth() + healthRestore;
-        if (newCurrentHealth < player.getMaxHealth()) {
-            player.setCurrentHealth(newCurrentHealth);
+        if (this.canUse(player)) {
+            player.setCurrentHealth(player.getCurrentHealth() + healthRestore);
         }
     }
 }
