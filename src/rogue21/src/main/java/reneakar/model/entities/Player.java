@@ -1,14 +1,17 @@
 package reneakar.model.entities;
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.MoveableCharacter;
+import reneakar.model.entities.items.Item;
 import reneakar.model.valueobjects.Position;
 
 public class Player extends Character implements AttackerCharacter, MoveableCharacter {
     private int maxHealth;
+    private Backpack backpack;
 
     public Player(Position position, int maxHealth, int currentHealth, int agility, int strength) {
         super(position, currentHealth, agility, strength);
         this.maxHealth = maxHealth;
+        this.backpack = new Backpack(9);
     }
 
     public int getMaxHealth() {
@@ -17,6 +20,14 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
 
     public void setMaxHealth(int newMaxHealth) {
         this.maxHealth = newMaxHealth;
+    }
+
+    public Backpack getBackpack() {
+        return backpack;
+    }
+
+    public boolean pickItem(Item item) {
+        return backpack.addItem(item);
     }
 
     @Override
