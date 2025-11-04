@@ -9,14 +9,14 @@ public class Room {
   private Position topLeft;
   private int width;
   private int height;
-  private Cell[][] cells;
+  private List<Cell> cells;
   private List<Position> doorPositions;
 
   public Room(Position topLeft, int width, int height) {
     this.topLeft = topLeft;
     this.width = width;
     this.height = height;
-    this.cells = new Cell[height][width];
+    this.cells = new ArrayList<>();
     this.doorPositions = new ArrayList<>();
 
     createRoom();
