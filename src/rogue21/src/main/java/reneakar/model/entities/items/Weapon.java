@@ -1,12 +1,12 @@
 package reneakar.model.entities.items;
 
 import reneakar.model.entities.Player;
-import reneakar.model.entities.behaviors.UsableItem;
+import reneakar.model.entities.behaviors.EquippableItem;
 import reneakar.model.enums.ItemSubType;
 import reneakar.model.enums.ItemType;
 import reneakar.model.valueobjects.Position;
 
-public class Weapon extends Item implements UsableItem {
+public class Weapon extends Item implements EquippableItem {
     private int strengthBonus;
     private boolean isEquipped;
 
@@ -24,15 +24,20 @@ public class Weapon extends Item implements UsableItem {
         return isEquipped;
     }
 
+
     @Override
-    public boolean canUse(Player player) {
+    public boolean canEquip(Player player) {
         return false;
     }
 
-    // возможно нужен target
     @Override
-    public void use(Player player) {
-        // нужна формула
+    public void equip(Player player) {
+
+    }
+
+    @Override
+    public void unequip(Player player) {
 
     }
 }
+
