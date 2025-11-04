@@ -1,10 +1,10 @@
 package reneakar;
 
-import reneakar.model.valueobjects.Position;
+import reneakar.model.entities.Level;
 
 public class Main {
-    Position a;
-    public static void main(String[] args) {
-        System.out.println("Hello world!");
+    public static void main(String[] args){
+        Level lvl = new Level(80,22, 1);
+        lvl.printLevel();
     }
 }
