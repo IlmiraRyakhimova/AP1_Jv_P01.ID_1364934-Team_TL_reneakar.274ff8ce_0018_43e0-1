@@ -30,6 +30,7 @@ public class Elixir extends Item implements UsableItem {
         this.tempAgilityEffect = tempAgilityEffect;
         this.tempStrengthEffect = tempStrengthEffect;
         this.duration = 0; // временно
+        // TODO: this.tempType
         // может быть примерно так:
         // this.duration = MINIMAL_ELIXIR_DURATION
     }
