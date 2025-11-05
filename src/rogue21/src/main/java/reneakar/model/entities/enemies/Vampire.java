@@ -29,7 +29,7 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
 
     @Override
     public void move(Position position) {
-
+        setPosition(position);
     }
 
     /*

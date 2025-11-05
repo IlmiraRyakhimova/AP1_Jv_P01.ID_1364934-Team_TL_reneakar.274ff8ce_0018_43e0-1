@@ -32,8 +32,8 @@ public class Zombie extends Enemy implements AttackerCharacter, MoveableCharacte
 
     @Override
     public void move(Position position) {
+        setPosition(position);
     }
-
 
     /*
        Паттерн: выбирается рандомное направление движения,
