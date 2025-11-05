@@ -8,6 +8,8 @@ public abstract class Enemy extends Character {
     private EnemyType type;
     private int hostility;
 
+    public static final int MAX_MOVEMENTS = 10;
+
     public Enemy(EnemyType type, Position position, int currentHealth, int agility, int strength, int hostility) {
         super(position, currentHealth, agility, strength);
         this.type = type;
