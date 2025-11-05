@@ -2,14 +2,15 @@ package reneakar.model.entities.enemies;
 import reneakar.model.entities.Character;
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.MoveableCharacter;
+import reneakar.model.enums.CharScale;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
 public class Vampire extends Enemy implements AttackerCharacter, MoveableCharacter {
-
+    //Вампир (отображение: красная v): высокая ловкость, враждебность и здоровье; средняя сила. Отнимает некоторое количество максимального уровня здоровья игроку при успешной атаке.
     public Vampire(Position position) {
-        super(EnemyType.VAMPIRE, position, 25, 8, 5, 60);
+        super(EnemyType.VAMPIRE, position, CharScale.HIGH.getScale(), CharScale.HIGH.getScale(), CharScale.MEDIUM.getScale(), CharScale.HIGH.getScale());
     }
 
     @Override
@@ -19,7 +20,6 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
 
     @Override
     public void attack(reneakar.model.entities.Character target) {
-
     }
 
     @Override

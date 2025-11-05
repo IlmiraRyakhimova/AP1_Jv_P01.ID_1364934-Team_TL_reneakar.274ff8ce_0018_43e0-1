@@ -3,16 +3,18 @@ package reneakar.model.entities.enemies;
 import reneakar.model.entities.Character;
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.MoveableCharacter;
+import reneakar.model.enums.CharType;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
+import reneakar.model.enums.CharScale;
 import reneakar.model.valueobjects.Position;
 
 import java.util.List;
 
 public class Zombie extends Enemy implements AttackerCharacter, MoveableCharacter {
-    // TODO: у всех монстров разное значение для характеристик, нужно будет изменить
+    // Зомби (отображение: зеленый z): низкая ловкость; средняя сила, враждебность; высокое здоровье.
     public Zombie(Position position) {
-        super(EnemyType.ZOMBIE, position, 25, 8, 5, 60);
+        super(EnemyType.ZOMBIE, position, CharScale.HIGH.getScale(), CharScale.LOW.getScale(), CharScale.MEDIUM.getScale(), CharScale.MEDIUM.getScale());
     }
 
     @Override
