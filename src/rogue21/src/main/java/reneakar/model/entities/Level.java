@@ -6,7 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 import reneakar.model.entities.enemies.Enemy;
 import reneakar.model.entities.items.Item;
+import reneakar.model.enums.WallSide;
+import reneakar.model.services.levelgenerator.algorithms.connectors.RoomConnector;
+import reneakar.model.services.levelgenerator.strategies.ConnectorFactory;
 import reneakar.model.valueobjects.Position;
+import reneakar.model.valueobjects.RoomConnection;
 
 public class Level {
 
@@ -31,12 +35,10 @@ public class Level {
     this.HEIGHT = HEIGHT;
     this.level = level;
 
-    // 1) Создать пустую сетку клеток уровня
-    initializeGrid();
-    // 2) создать комнаты и добавить их в grid, при этом поменять тип клеток
-    // у стен и дверей
-    splitGridOnSectors();
-    updateGrid();
+    initializeGrid(); // 1. Пустая сетка
+    splitGridOnSectors(); // 2. Делим на секторы + 3. Комнаты в секторах
+    connectRoomsWithDoors(); // 4. Соединяем комнаты + двери
+    updateGrid(); // 5. Обновляем сетку уровня
   }
 
   //    Инициализация уровня:
@@ -88,6 +90,111 @@ public class Level {
 
     printSectorsInfo();
   }
+
+  private void connectRoomsWithDoors() {
+    // 1. Получить комнаты в абсолютных координатах
+    List<Room> rooms = getRooms();
+
+    // 2. Сгенерировать соединения
+    RoomConnector connector = ConnectorFactory.createConnector("SIMPLE");
+    List<RoomConnection> connections = connector.generateConnections(rooms);
+
+    // 3. Для каждого соединения найти позиции дверей
+    for (RoomConnection connection : connections) {
+      // Найти, где ставить двери между комнатами
+      Position doorPos1 = findDoorPosition(connection.roomA(), connection.roomB());
+      Position doorPos2 = findDoorPosition(connection.roomB(), connection.roomA());
+
+      // Добавить двери в комнаты
+      connection.roomA().addDoor(doorPos1);
+      connection.roomB().addDoor(doorPos2);
+    }
+  }
+
+  private Position findDoorPosition(Room roomA, Room roomB) {
+    WallSide roomADoorWallSide = getDoorWallSide(roomA, roomB);
+    return getDoorPosition(roomA, roomADoorWallSide);
+  }
+
+  private WallSide getDoorWallSide(Room roomA, Room roomB) {
+    Position ca = getRoomAbsoluteCenter(roomA);
+    Position cb = getRoomAbsoluteCenter(roomB);
+    int dx = cb.getX() - ca.getX();
+    int dy = cb.getY() - ca.getY();
+
+    if (Math.abs(dx) >= Math.abs(dy)) {
+      return dx < 0 ? WallSide.WEST : WallSide.EAST;
+    } else {
+      return dy < 0 ? WallSide.SOUTH : WallSide.NORTH;
+    }
+  }
+
+  private Sector findSectorForRoom(Room room) {
+    for (Sector s : sectors) {
+      if (s.getRoom() == room) return s;
+    }
+    return null;
+  }
+
+  // Абсолютный центр комнаты: сектор.start + локальный центр
+  private Position getRoomAbsoluteCenter(Room room) {
+    Sector sector = findSectorForRoom(room);
+    Position cLocal = room.getCenter();
+    if (sector != null) {
+      return new Position(
+          sector.getStart().getX() + cLocal.getX(), sector.getStart().getY() + cLocal.getY());
+    }
+    // fallback: если передан абсолютный topLeft
+    if (room.getAbsoluteTopLeft() != null) {
+      int dx = room.getCenter().getX() - room.getRelativeTopLeft().getX();
+      int dy = room.getCenter().getY() - room.getRelativeTopLeft().getY();
+      return new Position(
+          room.getAbsoluteTopLeft().getX() + dx, room.getAbsoluteTopLeft().getY() + dy);
+    }
+    return cLocal;
+  }
+
+  private List<Room> getRooms() {
+    List<Room> rooms = new ArrayList<>();
+    for (Sector sector : sectors) {
+      rooms.add(sector.getRoom());
+    }
+
+    return rooms;
+  }
+
+    private Position getDoorPosition(Room room, WallSide side) {
+        int left = room.getRelativeTopLeft().getX();
+        int top = room.getRelativeTopLeft().getY();
+        int right = left + room.getWidth() - 1;
+        int bottom = top + room.getHeight() - 1;
+
+        int midX = left + room.getWidth() / 2;
+        int midY = top + room.getHeight() / 2;
+
+        int safeLeft = room.getWidth() >= 3 ? left + 1 : left;
+        int safeRight = room.getWidth() >= 3 ? right - 1 : right;
+        int safeTop = room.getHeight() >= 3 ? top + 1 : top;
+        int safeBottom = room.getHeight() >= 3 ? bottom - 1 : bottom;
+
+        switch (side) {
+            case WEST:
+                return new Position(left, clamp(midY, safeTop, safeBottom));
+            case EAST:
+                return new Position(right, clamp(midY, safeTop, safeBottom));
+            case NORTH:
+                return new Position(clamp(midX, safeLeft, safeRight), top);
+            case SOUTH:
+                return new Position(clamp(midX, safeLeft, safeRight), bottom);
+            default:
+                return new Position(midX, top);
+        }
+    }
+
+    private int clamp(int v, int a, int b) {
+        if (a > b) return v; // узкая стена — оставляем как есть
+        return Math.max(a, Math.min(v, b));
+    }
 
   private void updateGrid() {
     for (Sector sec : sectors) {

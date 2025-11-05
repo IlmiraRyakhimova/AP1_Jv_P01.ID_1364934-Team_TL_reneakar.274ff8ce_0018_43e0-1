@@ -6,14 +6,15 @@ import reneakar.model.enums.CellType;
 import reneakar.model.valueobjects.Position;
 
 public class Room {
-  private Position topLeft;
+  private Position relativeTopLeft;
+  private Position absoluteTopLeft;
   private int width;
   private int height;
-  private List<Cell> cells;
+    private List<Cell> cells;
   private List<Position> doorPositions;
-
-  public Room(Position topLeft, int width, int height) {
-    this.topLeft = topLeft;
+  public Room(Position absoluteTopLeft, Position relativeTopLeft, int width, int height) {
+    this.absoluteTopLeft = absoluteTopLeft;
+    this.relativeTopLeft = relativeTopLeft;
     this.width = width;
     this.height = height;
     this.cells = new ArrayList<>();
@@ -22,16 +23,32 @@ public class Room {
     createRoom();
   }
 
+    public Position getAbsoluteTopLeft() {
+        return absoluteTopLeft;
+    }
+
+  public int getWidth() {
+    return width;
+  }
+
+  public int getHeight() {
+    return height;
+  }
+
+  public Position getRelativeTopLeft() {
+    return relativeTopLeft;
+  }
+
   public void createRoom() {
-    for (int x = topLeft.getX(); x < topLeft.getX() + width; x++) {
-      for (int y = topLeft.getY(); y < topLeft.getY() + height; y++) {
+    for (int x = relativeTopLeft.getX(); x < relativeTopLeft.getX() + width; x++) {
+      for (int y = relativeTopLeft.getY(); y < relativeTopLeft.getY() + height; y++) {
 
         CellType cellType;
 
-        if (x == topLeft.getX()
-            || x == topLeft.getX() + width - 1
-            || y == topLeft.getY()
-            || y == topLeft.getY() + height - 1) {
+        if (x == relativeTopLeft.getX()
+            || x == relativeTopLeft.getX() + width - 1
+            || y == relativeTopLeft.getY()
+            || y == relativeTopLeft.getY() + height - 1) {
           cellType = CellType.WALL;
         } else {
           cellType = CellType.FLOOR;
@@ -51,21 +68,21 @@ public class Room {
   }
 
   public Position getCenter() {
-    return new Position(topLeft.getX() + width / 2, topLeft.getY() + height / 2);
+    return new Position(relativeTopLeft.getX() + width / 2, relativeTopLeft.getY() + height / 2);
   }
 
   public boolean containsPosition(Position position) {
-    return position.getX() >= topLeft.getX()
-        && position.getX() < topLeft.getX() + width
-        && position.getY() >= topLeft.getY()
-        && position.getY() < topLeft.getY() + height;
+    return position.getX() >= relativeTopLeft.getX()
+        && position.getX() < relativeTopLeft.getX() + width
+        && position.getY() >= relativeTopLeft.getY()
+        && position.getY() < relativeTopLeft.getY() + height;
   }
 
   public boolean isOnBorder(Position position) {
-    return position.getX() == topLeft.getX()
-        && position.getX() == topLeft.getX() + width - 1
-        && position.getY() == topLeft.getY()
-        && position.getY() == topLeft.getY() + height - 1;
+    return position.getX() == relativeTopLeft.getX()
+        && position.getX() == relativeTopLeft.getX() + width - 1
+        && position.getY() == relativeTopLeft.getY()
+        && position.getY() == relativeTopLeft.getY() + height - 1;
   }
 
   public void addDoor(Position doorPosition) {

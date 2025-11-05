@@ -46,10 +46,10 @@ public class Sector {
 
     // Локальная левая-верхняя точка комнаты относительно сектора
     Position roomTopLeftLocal = new Position(xShift, yShift);
-
+    Position absoluteRoomPosition = new Position(xShift + start.getX(), yShift + start.getY());
     // ВАЖНО: Room хранит локальные координаты внутри сектора, абсолютные координаты
     // получаются в Level.updateGrid добавлением start сектора.
-    this.room = new Room(roomTopLeftLocal, width, height);
+    this.room = new Room(absoluteRoomPosition, roomTopLeftLocal, width, height);
   }
 
   public Position getStart() {
