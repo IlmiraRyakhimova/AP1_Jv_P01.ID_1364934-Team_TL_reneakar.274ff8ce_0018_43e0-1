@@ -10,9 +10,8 @@ public class SimpleConnector implements RoomConnector {
   public List<RoomConnection> generateConnections(List<Room> rooms) {
     List<RoomConnection> result = new ArrayList<>();
 
-    for (int i = 0; i < rooms.size() - 1; i++) {
+    for (int i = 0; i < rooms.size() - 1; i++)
       result.add(new RoomConnection(rooms.get(i), rooms.get(i + 1)));
-    }
 
     return result;
   }

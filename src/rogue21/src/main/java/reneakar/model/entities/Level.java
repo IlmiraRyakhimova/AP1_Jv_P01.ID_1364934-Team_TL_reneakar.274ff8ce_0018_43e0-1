@@ -39,7 +39,8 @@ public class Level {
     this.sectors = new ArrayList<>(partitioner.partition(WIDTH, HEIGHT));
 
     // 3) Соединяем комнаты: считаем пары и ставим двери
-    RoomConnector connector = ConnectorFactory.createConnector("SIMPLE");
+    // PRIM/KRUSKAL/SIMPLE
+    RoomConnector connector = ConnectorFactory.createConnector("KRUSKAL");
     DoorPositioner doorPositioner = new DoorPositioner();
     doorPositioner.placeDoors(this.sectors, connector);
 

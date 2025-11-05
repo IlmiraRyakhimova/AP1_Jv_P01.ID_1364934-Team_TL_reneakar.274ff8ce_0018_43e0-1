@@ -7,14 +7,10 @@ import reneakar.model.services.levelgenerator.algorithms.connectors.SimpleConnec
 
 public class ConnectorFactory {
   public static RoomConnector createConnector(String algorithm) {
-    switch (algorithm.toUpperCase()) {
-      case "PRIM":
-        return new PrimConnector();
-      case "KRUSKAL":
-        return new KruskalConnector();
-      case "SIMPLE":
-      default:
-        return new SimpleConnector();
-    }
+    return switch (algorithm.toUpperCase()) {
+      case "PRIM" -> new PrimConnector();
+      case "KRUSKAL" -> new KruskalConnector();
+      default -> new SimpleConnector();
+    };
   }
 }
