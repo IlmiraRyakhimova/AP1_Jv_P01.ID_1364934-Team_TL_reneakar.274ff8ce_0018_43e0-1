@@ -1,8 +1,5 @@
 package reneakar.model.entities;
 
-import static java.lang.Math.abs;
-import static java.lang.Math.min;
-
 import java.util.Random;
 import reneakar.model.valueobjects.Position;
 
@@ -19,21 +16,40 @@ public class Sector {
   }
 
   private void generateRoom() {
-    int sectorWidth = end.getX() - start.getX();
-    int sectorHeight = end.getY() - start.getY();
+    // Учёт включаемых границ
+    int sectorWidth = end.getX() - start.getX() + 1;
+    int sectorHeight = end.getY() - start.getY() + 1;
 
     Random rd = new Random();
 
-    int x1 = rd.nextInt(sectorWidth);
-    int y1 = rd.nextInt(sectorHeight);
-    int x2 = rd.nextInt(sectorWidth);
-    int y2 = rd.nextInt(sectorHeight);
+    // Минимальные размеры комнаты (стены по периметру + пол внутри)
+    int minRoomW = Math.min(6, sectorWidth);
+    int minRoomH = Math.min(4, sectorHeight);
 
-    Position start = new Position(min(x1, x2), min(y1, y2));
-    int width = abs(x1 - x2);
-    int height = abs(y1 - y2);
+    // Отступы от границ сектора, чтобы комната точно влезла
+    int margin = 1;
 
-    this.room = new Room(start, width, height);
+    // Максимальные размеры комнаты с учётом отступов
+    int maxRoomW = Math.max(minRoomW, sectorWidth - 2 * margin);
+    int maxRoomH = Math.max(minRoomH, sectorHeight - 2 * margin);
+
+    // Случайные размеры в допустимом диапазоне
+    int width = rd.nextInt(Math.max(1, maxRoomW - minRoomW + 1)) + minRoomW;
+    int height = rd.nextInt(Math.max(1, maxRoomH - minRoomH + 1)) + minRoomH;
+
+    // Смещения внутри сектора (локальные координаты комнаты в секторе)
+    int xShiftRange = Math.max(0, sectorWidth - width - 2 * margin);
+    int yShiftRange = Math.max(0, sectorHeight - height - 2 * margin);
+
+    int xShift = margin + (xShiftRange > 0 ? rd.nextInt(xShiftRange + 1) : 0);
+    int yShift = margin + (yShiftRange > 0 ? rd.nextInt(yShiftRange + 1) : 0);
+
+    // Локальная левая-верхняя точка комнаты относительно сектора
+    Position roomTopLeftLocal = new Position(xShift, yShift);
+
+    // ВАЖНО: Room хранит локальные координаты внутри сектора, абсолютные координаты
+    // получаются в Level.updateGrid добавлением start сектора.
+    this.room = new Room(roomTopLeftLocal, width, height);
   }
 
   public Position getStart() {

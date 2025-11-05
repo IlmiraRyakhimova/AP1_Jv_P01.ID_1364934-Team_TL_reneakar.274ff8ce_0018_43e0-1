@@ -3,6 +3,7 @@ package reneakar.model.entities;
 import static reneakar.model.enums.CellType.NULL;
 
 import java.util.ArrayList;
+import java.util.List;
 import reneakar.model.entities.enemies.Enemy;
 import reneakar.model.entities.items.Item;
 import reneakar.model.valueobjects.Position;
@@ -35,6 +36,7 @@ public class Level {
     // 2) создать комнаты и добавить их в grid, при этом поменять тип клеток
     // у стен и дверей
     splitGridOnSectors();
+    updateGrid();
   }
 
   //    Инициализация уровня:
@@ -87,14 +89,32 @@ public class Level {
     printSectorsInfo();
   }
 
+  private void updateGrid() {
+    for (Sector sec : sectors) {
+      int startX = sec.getStart().getX();
+      int startY = sec.getStart().getY();
+
+      Room currentRoom = sec.getRoom();
+      List<Cell> cells = currentRoom.getCells();
+
+      for (Cell cell : cells) {
+        if (cell.getType() != NULL) {
+          int x = startX + cell.getPosition().getX();
+          int y = startY + cell.getPosition().getY();
+          grid[y][x].setType(cell.getType());
+        }
+      }
+    }
+  }
+
   // debug
   public void printLevel() {
-    for (int y = 0; y < HEIGHT; y++) {
-      for (int x = 0; x < WIDTH; x++) {
+    for (int y = 1; y < HEIGHT - 1; y++) {
+      for (int x = 1; x < WIDTH - 1; x++) {
         switch (grid[y][x].getType()) {
           case NULL:
           case FLOOR:
-            System.out.print('X');
+            System.out.print(' ');
             break;
           case WALL:
             System.out.print('#');
