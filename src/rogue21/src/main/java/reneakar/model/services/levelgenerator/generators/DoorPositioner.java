@@ -31,15 +31,21 @@ public class DoorPositioner {
   }
 
   private WallSide getDoorWallSide(List<Sector> sectors, Room roomA, Room roomB) {
+    Sector sectorA = findSectorForRoom(sectors, roomA);
+    Sector sectorB = findSectorForRoom(sectors, roomB);
+
     Position ca = getRoomAbsoluteCenter(sectors, roomA);
     Position cb = getRoomAbsoluteCenter(sectors, roomB);
     int dx = cb.getX() - ca.getX();
     int dy = cb.getY() - ca.getY();
 
-    if (Math.abs(dx) >= Math.abs(dy)) {
-      return dx < 0 ? WallSide.WEST : WallSide.EAST;
-    } else {
+    assert sectorA != null;
+    assert sectorB != null;
+
+    if (sectorA.getStart().getY() - sectorB.getStart().getY() != 0) {
       return dy < 0 ? WallSide.NORTH : WallSide.SOUTH;
+    } else {
+      return dx < 0 ? WallSide.WEST : WallSide.EAST;
     }
   }
 
