@@ -31,4 +31,9 @@ public class SnakeMage extends Enemy implements AttackerCharacter, MoveableChara
     public void move(Position position) {
 
     }
+
+    @Override
+    public void createMovePattern() {
+
+    }
 }

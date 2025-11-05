@@ -32,4 +32,9 @@ public class Ghost extends Enemy implements AttackerCharacter, MoveableCharacter
     public void move(Position position) {
 
     }
+
+    @Override
+    public void createMovePattern() {
+
+    }
 }

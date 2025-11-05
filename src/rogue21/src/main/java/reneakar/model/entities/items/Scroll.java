@@ -7,8 +7,6 @@ import reneakar.model.enums.ItemType;
 import reneakar.model.enums.CharType;
 import reneakar.model.valueobjects.Position;
 
-import java.util.concurrent.ThreadLocalRandom;
-
 public class Scroll extends Item implements UsableItem {
     private int maxHealthEffect;
     private int agilityEffect;

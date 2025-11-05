@@ -19,7 +19,13 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
     }
 
     @Override
-    public void attack(reneakar.model.entities.Character target) {
+    public int calcDamage(Character target) {
+        return 0;
+    }
+
+    @Override
+    public void attack(Character target) {
+        target.setCurrentHealth(target.getCurrentHealth() - calcDamage(target));
     }
 
     @Override
