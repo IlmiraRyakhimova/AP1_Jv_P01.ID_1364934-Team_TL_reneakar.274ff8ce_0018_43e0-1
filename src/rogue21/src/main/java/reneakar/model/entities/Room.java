@@ -10,8 +10,9 @@ public class Room {
   private Position absoluteTopLeft;
   private int width;
   private int height;
-    private List<Cell> cells;
+  private List<Cell> cells;
   private List<Position> doorPositions;
+
   public Room(Position absoluteTopLeft, Position relativeTopLeft, int width, int height) {
     this.absoluteTopLeft = absoluteTopLeft;
     this.relativeTopLeft = relativeTopLeft;
@@ -23,9 +24,9 @@ public class Room {
     createRoom();
   }
 
-    public Position getAbsoluteTopLeft() {
-        return absoluteTopLeft;
-    }
+  public Position getAbsoluteTopLeft() {
+    return absoluteTopLeft;
+  }
 
   public int getWidth() {
     return width;
@@ -79,10 +80,15 @@ public class Room {
   }
 
   public boolean isOnBorder(Position position) {
-    return position.getX() == relativeTopLeft.getX()
-        && position.getX() == relativeTopLeft.getX() + width - 1
-        && position.getY() == relativeTopLeft.getY()
-        && position.getY() == relativeTopLeft.getY() + height - 1;
+    if (!containsPosition(position)) return false;
+    int left = relativeTopLeft.getX();
+    int top = relativeTopLeft.getY();
+    int right = left + width - 1;
+    int bottom = top + height - 1;
+    return position.getX() == left
+        || position.getX() == right
+        || position.getY() == top
+        || position.getY() == bottom;
   }
 
   public void addDoor(Position doorPosition) {
