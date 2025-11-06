@@ -2,6 +2,7 @@ package reneakar.model.services.levelgenerator.generators;
 
 import java.util.ArrayList;
 import java.util.List;
+import reneakar.model.entities.Corridor;
 import reneakar.model.entities.Room;
 import reneakar.model.entities.Sector;
 import reneakar.model.enums.WallSide;
@@ -9,9 +10,10 @@ import reneakar.model.services.levelgenerator.algorithms.connectors.RoomConnecto
 import reneakar.model.valueobjects.Position;
 import reneakar.model.valueobjects.RoomConnection;
 
-public class DoorPositioner {
+public class DoorAndCorridorPositioner {
 
-  public void placeDoors(List<Sector> sectors, RoomConnector connector) {
+  public void placeDoorsAndCorridors(
+      List<Sector> sectors, List<Corridor> corridors, RoomConnector connector) {
     List<Room> rooms = new ArrayList<>();
     for (Sector s : sectors) rooms.add(s.getRoom());
 
@@ -20,8 +22,20 @@ public class DoorPositioner {
     for (RoomConnection c : connections) {
       Position doorA = findDoorPosition(sectors, c.roomA(), c.roomB());
       Position doorB = findDoorPosition(sectors, c.roomB(), c.roomA());
+
       c.roomA().addDoor(doorA);
       c.roomB().addDoor(doorB);
+
+      Position absoluteDoorA =
+          new Position(
+              c.roomA().getAbsoluteTopLeft().getX() + doorA.getX(),
+              c.roomA().getAbsoluteTopLeft().getY() + doorA.getY());
+      Position absoluteDoorB =
+          new Position(
+              c.roomB().getAbsoluteTopLeft().getX() + doorB.getX(),
+              c.roomB().getAbsoluteTopLeft().getY() + doorB.getY());
+
+      corridors.add(new Corridor(absoluteDoorA, absoluteDoorB));
     }
   }
 

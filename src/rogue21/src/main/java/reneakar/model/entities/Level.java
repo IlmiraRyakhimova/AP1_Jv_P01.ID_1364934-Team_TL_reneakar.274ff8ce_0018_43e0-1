@@ -1,13 +1,11 @@
 package reneakar.model.entities;
 
-import static reneakar.model.enums.CellType.NULL;
-
 import java.util.ArrayList;
 import java.util.List;
 import reneakar.model.entities.enemies.Enemy;
 import reneakar.model.entities.items.Item;
 import reneakar.model.services.levelgenerator.algorithms.connectors.RoomConnector;
-import reneakar.model.services.levelgenerator.generators.DoorPositioner;
+import reneakar.model.services.levelgenerator.generators.DoorAndCorridorPositioner;
 import reneakar.model.services.levelgenerator.generators.GridRasterizer;
 import reneakar.model.services.levelgenerator.generators.SectorPartitioner;
 import reneakar.model.services.levelgenerator.strategies.ConnectorFactory;
@@ -20,7 +18,7 @@ public class Level {
   private int level;
 
   private ArrayList<Sector> sectors;
-  private ArrayList<Corridor> corridors;
+  private ArrayList<Corridor> corridors = new ArrayList<>();
   private ArrayList<Enemy> enemies;
   private ArrayList<Item> items;
   private Cell[][] grid; // grid[y][x]
@@ -41,11 +39,12 @@ public class Level {
     // 3) Соединяем комнаты: считаем пары и ставим двери
     // PRIM/KRUSKAL/SIMPLE
     RoomConnector connector = ConnectorFactory.createConnector("KRUSKAL");
-    DoorPositioner doorPositioner = new DoorPositioner();
-    doorPositioner.placeDoors(this.sectors, connector);
+    DoorAndCorridorPositioner doorPositioner = new DoorAndCorridorPositioner();
+    doorPositioner.placeDoorsAndCorridors(this.sectors, this.corridors, connector);
 
     // 4) Проецируем комнаты и двери в сетку
     rasterizer.applyRoomsAndDoors(this.grid, this.sectors);
+    rasterizer.applyCorridors(this.grid, this.corridors);
   }
 
   // debug
