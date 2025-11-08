@@ -45,12 +45,16 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
     // для вампира первая атака всегда идет мимо
     @Override
     public int calcDamage(Character target) {
-        return calcDamageEnemy((Enemy) target);
-    }
+        Enemy enemy = (Enemy) target;
 
-    public int calcDamageEnemy(Enemy target) {
-        switch (target.getType()) {
-            case EnemyType.VAMPIRE:
+        int damage = 0;
+        switch (enemy.getType()) {
+            case EnemyType.VAMPIRE: {
+                Vampire vampire = (Vampire) target;
+                if (vampire.isFirstAttack()) {
+                    vampire.setFirstAttack();
+                }
+            }
             case EnemyType.ZOMBIE:
             case EnemyType.SNAKEMAGE:
             case EnemyType.OGRE:
@@ -58,7 +62,8 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
             default:
                 break;
         }
-        return 0;
+
+        return damage;
     }
 
     @Override
@@ -74,7 +79,7 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
 
     @Override
     public void move(Position position) {
-        //реализовать
+        setPosition(position);
     }
 
     // пустой, не нужен для игрока

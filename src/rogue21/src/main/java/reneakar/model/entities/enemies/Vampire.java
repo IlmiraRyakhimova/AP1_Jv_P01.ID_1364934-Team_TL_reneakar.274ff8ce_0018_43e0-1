@@ -8,6 +8,8 @@ import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
 public class Vampire extends Enemy implements AttackerCharacter, MoveableCharacter {
+    private boolean firstAttack = true;
+
     //Вампир (отображение: красная v): высокая ловкость, враждебность и здоровье; средняя сила. Отнимает некоторое количество максимального уровня здоровья игроку при успешной атаке.
     public Vampire(Position position) {
         super(EnemyType.VAMPIRE, position, CharScale.HIGH.getScale(), CharScale.HIGH.getScale(), CharScale.MEDIUM.getScale(), CharScale.HIGH.getScale());
@@ -59,5 +61,17 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
             }
             move(newPosition);
         }
+    }
+
+    public boolean isFirstAttack() {
+        return firstAttack;
+    }
+
+    public void setFirstAttack() {
+        this.firstAttack = false;
+    }
+
+    public void setFirstAttack(boolean firstAttack) {
+        this.firstAttack = firstAttack;
     }
 }
