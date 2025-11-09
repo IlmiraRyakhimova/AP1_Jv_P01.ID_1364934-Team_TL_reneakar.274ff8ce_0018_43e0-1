@@ -5,7 +5,6 @@ import reneakar.model.entities.behaviors.MoveableCharacter;
 import reneakar.model.entities.enemies.Enemy;
 import reneakar.model.entities.enemies.Vampire;
 import reneakar.model.entities.items.Item;
-import reneakar.model.entities.items.Weapon;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
