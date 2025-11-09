@@ -8,6 +8,8 @@ import reneakar.model.entities.items.Item;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
+import java.util.List;
+
 public class Player extends Character implements AttackerCharacter, MoveableCharacter {
     private int maxHealth;
     private final Backpack backpack;
@@ -40,29 +42,18 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
         return false;
     }
 
+    @Override
+    public boolean probabilityAttack(Character target) {
+        return getAgility() > target.getAgility();
+    }
 
-    // для вампира первая атака всегда идет мимо
     @Override
     public int calcDamage(Character target) {
-        Enemy enemy = (Enemy) target;
-
-        int damage = 0;
-        switch (enemy.getType()) {
-            case EnemyType.VAMPIRE: {
-                Vampire vampire = (Vampire) target;
-                if (vampire.isFirstAttack()) {
-                    vampire.setFirstAttack();
-                }
-            }
-            case EnemyType.ZOMBIE:
-            case EnemyType.SNAKEMAGE:
-            case EnemyType.OGRE:
-            case EnemyType.GHOST:
-            default:
-                break;
+        if (((Enemy) target).getType() == EnemyType.VAMPIRE && ((Vampire) target).isFirstAttack()) {
+            ((Vampire) target).setFirstAttack();
+            return 0;
         }
-
-        return damage;
+        return getStrength();
     }
 
     @Override

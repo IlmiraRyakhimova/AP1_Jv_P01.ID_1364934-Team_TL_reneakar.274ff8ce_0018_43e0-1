@@ -6,14 +6,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Backpack {
-    private int capacity;
-    private List<Item> items;
+    private final int capacity;
+    private final List<Item> items;
 
     public Backpack(int capacity) {
         this.capacity = capacity;
         this.items = new ArrayList<>();
-
-
     }
 
     public boolean addItem(Item item) {
