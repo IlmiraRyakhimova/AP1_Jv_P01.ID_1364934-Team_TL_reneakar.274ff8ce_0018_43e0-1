@@ -1,6 +1,7 @@
 package reneakar.model.entities;
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.MoveableCharacter;
+import reneakar.model.entities.enemies.Enemy;
 import reneakar.model.entities.items.Item;
 import reneakar.model.valueobjects.Position;
 

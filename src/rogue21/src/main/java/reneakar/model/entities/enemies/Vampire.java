@@ -12,12 +12,12 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
     }
 
     @Override
-    public boolean canAttack(reneakar.model.entities.Character target) {
+    public boolean canAttack(Character target) {
         return false;
     }
 
     @Override
-    public void attack(reneakar.model.entities.Character target) {
+    public void attack(Character target) {
 
     }
 

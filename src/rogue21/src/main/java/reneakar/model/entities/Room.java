@@ -32,7 +32,7 @@ public class Room {
                 if (x == topLeft.getX() || x == topLeft.getX() + width - 1 || y == topLeft.getY() || y == topLeft.getY() + height - 1) {
                     cellType = CellType.WALL;
                 } else {
-                    cellType = CellType.FLOOR;
+                    cellType = CellType.ROOMFLOOR;
                 }
 
                 cells.add(new Cell(cellType, new Position(x, y)));
@@ -42,6 +42,18 @@ public class Room {
 
     public List<Cell> getCells() {
         return  new ArrayList<>(cells);
+    }
+
+    public Position getTopLeft() {
+        return topLeft;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
     }
 
     public List<Position> getDoorPositions() {
@@ -60,9 +72,9 @@ public class Room {
     }
 
     public boolean isOnBorder(Position position) {
-        return position.getX() == topLeft.getX() &&
-                position.getX() == topLeft.getX() + width - 1 &&
-                position.getY() == topLeft.getY() &&
+        return position.getX() == topLeft.getX() ||
+                position.getX() == topLeft.getX() + width - 1 ||
+                position.getY() == topLeft.getY() ||
                 position.getY() == topLeft.getY() + height - 1;
     }
 
