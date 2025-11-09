@@ -13,7 +13,6 @@ import reneakar.model.valueobjects.RoomConnection;
  * distance between absolute room centers.
  */
 public class KruskalConnector implements RoomConnector {
-
   private static Position absoluteCenter(Room r) {
     Position absTL = r.getAbsoluteTopLeft();
     Position relTL = r.getRelativeTopLeft();

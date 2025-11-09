@@ -1,11 +1,9 @@
 package reneakar.model.services.levelgenerator.generators;
 
-import static reneakar.model.enums.CellType.CORRIDOR;
-import static reneakar.model.enums.CellType.NULL;
+import static reneakar.model.enums.CellType.*;
 
 import java.util.List;
 import reneakar.model.entities.Cell;
-import reneakar.model.entities.Corridor;
 import reneakar.model.entities.Room;
 import reneakar.model.entities.Sector;
 import reneakar.model.valueobjects.Position;
@@ -44,12 +42,23 @@ public class GridRasterizer {
     }
   }
 
-  public void applyCorridors(Cell[][] grid, List<Corridor> corridors) {
-    for (Corridor corridor : corridors) {
-      List<Cell> cells = corridor.getCells();
-      for (Cell cell : cells) {
-        Position cellPos = cell.getPosition();
-        grid[cellPos.getY()][cellPos.getX()].setType(CORRIDOR);
+  public void applyCorridors(
+      Cell[][] grid, java.util.List<reneakar.model.entities.Corridor> corridors) {
+    int H = grid.length, W = grid[0].length;
+    for (var c : corridors) {
+      for (var corridorCell : c.getCells()) {
+        int x = corridorCell.getPosition().getX();
+        int y = corridorCell.getPosition().getY();
+        if (x < 0 || x >= W || y < 0 || y >= H) continue;
+
+        var cur = grid[y][x].getType();
+        // не затираем двери и пол комнат
+        if (cur == DOOR || cur == FLOOR || cur == WALL) continue;
+
+        // разрешаем вырезать коридор из пустоты и стены
+        if (cur == reneakar.model.enums.CellType.NULL) {
+          grid[y][x].setType(CORRIDOR);
+        }
       }
     }
   }

@@ -12,7 +12,6 @@ import reneakar.model.valueobjects.RoomConnection;
  * distance between absolute room centers.
  */
 public class PrimConnector implements RoomConnector {
-
   private static Position absoluteCenter(Room r) {
     // absCenter = absTopLeft + (centerRel - relTopLeft)
     Position absTL = r.getAbsoluteTopLeft();

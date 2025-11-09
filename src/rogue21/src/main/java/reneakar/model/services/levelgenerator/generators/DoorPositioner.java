@@ -2,7 +2,6 @@ package reneakar.model.services.levelgenerator.generators;
 
 import java.util.ArrayList;
 import java.util.List;
-import reneakar.model.entities.Corridor;
 import reneakar.model.entities.Room;
 import reneakar.model.entities.Sector;
 import reneakar.model.enums.WallSide;
@@ -10,60 +9,46 @@ import reneakar.model.services.levelgenerator.algorithms.connectors.RoomConnecto
 import reneakar.model.valueobjects.Position;
 import reneakar.model.valueobjects.RoomConnection;
 
-public class DoorAndCorridorPositioner {
+public class DoorPositioner {
 
-  public void placeDoorsAndCorridors(
-      List<Sector> sectors, List<Corridor> corridors, RoomConnector connector) {
+  public List<RoomConnection> placeDoors(List<Sector> sectors, RoomConnector connector) {
     List<Room> rooms = new ArrayList<>();
-    for (Sector s : sectors) rooms.add(s.getRoom());
+    for (Sector s : sectors) {
+      if (s.getRoom() != null) rooms.add(s.getRoom());
+    }
 
     List<RoomConnection> connections = connector.generateConnections(rooms);
 
     for (RoomConnection c : connections) {
-      Position doorA = findDoorPosition(sectors, c.roomA(), c.roomB());
-      Position doorB = findDoorPosition(sectors, c.roomB(), c.roomA());
+      // Стороны стен по направлению к парной комнате
+      WallSide sideA = getDoorWallSide(sectors, c.roomA(), c.roomB());
+      WallSide sideB = sideA.opposition();
 
+      // Локальные позиции дверей (в координатах Room)
+      Position doorA = getDoorPosition(c.roomA(), sideA);
+      Position doorB = getDoorPosition(c.roomB(), sideB);
+
+      // Ставим двери на границе (Room сам пометит клетку DOOR)
       c.roomA().addDoor(doorA);
       c.roomB().addDoor(doorB);
-
-      Position absoluteDoorA =
-          new Position(
-              c.roomA().getAbsoluteTopLeft().getX() + doorA.getX(),
-              c.roomA().getAbsoluteTopLeft().getY() + doorA.getY());
-      Position absoluteDoorB =
-          new Position(
-              c.roomB().getAbsoluteTopLeft().getX() + doorB.getX(),
-              c.roomB().getAbsoluteTopLeft().getY() + doorB.getY());
-
-      corridors.add(new Corridor(absoluteDoorA, absoluteDoorB));
     }
+    return connections;
   }
 
-  private Position findDoorPosition(List<Sector> sectors, Room roomA, Room roomB) {
-    WallSide side = getDoorWallSide(sectors, roomA, roomB);
-    return getDoorPosition(roomA, side);
-  }
-
+  // Выбор стены по направлению от центра A к центру B (в абсолютных координатах)
   private WallSide getDoorWallSide(List<Sector> sectors, Room roomA, Room roomB) {
-    Sector sectorA = findSectorForRoom(sectors, roomA);
-    Sector sectorB = findSectorForRoom(sectors, roomB);
-
     Position ca = getRoomAbsoluteCenter(sectors, roomA);
     Position cb = getRoomAbsoluteCenter(sectors, roomB);
     int dx = cb.getX() - ca.getX();
     int dy = cb.getY() - ca.getY();
-
-    assert sectorA != null;
-    assert sectorB != null;
-
-    if (sectorA.getStart().getY() - sectorB.getStart().getY() != 0) {
-      return dy < 0 ? WallSide.NORTH : WallSide.SOUTH;
-    } else {
+    if (Math.abs(dx) > Math.abs(dy)) {
       return dx < 0 ? WallSide.WEST : WallSide.EAST;
+    } else {
+      return dy < 0 ? WallSide.NORTH : WallSide.SOUTH;
     }
   }
 
-  // Возвращает ЛОКАЛЬНУЮ позицию двери в координатах комнаты
+  // Локальная позиция двери на выбранной стене (избегаем углов)
   private Position getDoorPosition(Room room, WallSide side) {
     int left = room.getRelativeTopLeft().getX();
     int top = room.getRelativeTopLeft().getY();
@@ -86,13 +71,11 @@ public class DoorAndCorridorPositioner {
     };
   }
 
-  // Абсолютный центр комнаты: сектор.start + локальный центр
   private Position getRoomAbsoluteCenter(List<Sector> sectors, Room room) {
-    Sector sector = findSectorForRoom(sectors, room);
+    Sector s = findSectorForRoom(sectors, room);
     Position cLocal = room.getCenter();
-    if (sector == null) return cLocal;
-    return new Position(
-        sector.getStart().getX() + cLocal.getX(), sector.getStart().getY() + cLocal.getY());
+    if (s == null) return cLocal;
+    return new Position(s.getStart().getX() + cLocal.getX(), s.getStart().getY() + cLocal.getY());
   }
 
   private Sector findSectorForRoom(List<Sector> sectors, Room room) {
