@@ -9,8 +9,6 @@ import reneakar.model.entities.items.Weapon;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
-import java.util.List;
-
 public class Player extends Character implements AttackerCharacter, MoveableCharacter {
     private int maxHealth;
     private Backpack backpack;
@@ -49,8 +47,9 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
 
     @Override
     public boolean canAttack(Character target) {
-        // TODO: ?
-        return false;
+        int subX = target.getPosition().getX() - getPosition().getX();
+        int subY = target.getPosition().getY() - getPosition().getY();
+        return -1 <= subX && subX <= 1 && -1 <= subY && subY <= 1;
     }
 
     @Override
@@ -72,12 +71,14 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
 
     @Override
     public void attack(Character target) {
-        target.setCurrentHealth(target.getCurrentHealth() - calcDamage(target));
+        if (canAttack(target)) {
+            target.setCurrentHealth(target.getCurrentHealth() - calcDamage(target));
+        }
     }
 
+    // TODO: работа с координатамми?
     @Override
     public boolean canMove(Position position) {
-        // TODO: работа с координатами
         return false;
     }
 

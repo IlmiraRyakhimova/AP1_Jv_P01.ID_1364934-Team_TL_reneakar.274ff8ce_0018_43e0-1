@@ -1,4 +1,5 @@
 package reneakar.model.entities.enemies;
+
 import reneakar.model.entities.Character;
 import reneakar.model.entities.Player;
 import reneakar.model.entities.behaviors.AttackerCharacter;
@@ -7,10 +8,9 @@ import reneakar.model.enums.CharScale;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
-
 import static java.lang.Math.max;
 
-// TODO: патерн преследования? Его нужно как-то подключить?
+// TODO: патерн преследования?
 
 public class Vampire extends Enemy implements AttackerCharacter, MoveableCharacter {
     private boolean firstAttack = true;
@@ -20,12 +20,11 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
         super(EnemyType.VAMPIRE, position, CharScale.HIGH.getScale(), CharScale.HIGH.getScale(), CharScale.MEDIUM.getScale(), CharScale.HIGH.getScale());
     }
 
-    // TODO: преследует ли вампир игрока?
-    //      если преследует, то может атаковать
-    //      иначе нет
     @Override
     public boolean canAttack(reneakar.model.entities.Character target) {
-        return false;
+        int subX = target.getPosition().getX() - getPosition().getX();
+        int subY = target.getPosition().getY() - getPosition().getY();
+        return -1 <= subX && subX <= 1 && -1 <= subY && subY <= 1;
     }
 
     @Override
@@ -43,6 +42,7 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
         ((Player) target).setMaxHealth(max(0, ((Player) target).getMaxHealth() - calcDamage(target)));
     }
 
+    // TODO: работа с координатамми?
     @Override
     public boolean canMove(Position position) {
         return false;

@@ -45,6 +45,7 @@ public class Weapon extends Item implements EquippableItem {
         player.setCurrentWeapon(null);
         if (!player.pickItem(this)) {
             // TODO: оружие падает на соседюнюю клетку
+            //      пока не очень понятно как просовывать размеры комнат в обекты
         }
     }
 }

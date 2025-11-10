@@ -19,12 +19,11 @@ public class Zombie extends Enemy implements AttackerCharacter, MoveableCharacte
         super(EnemyType.ZOMBIE, position, CharScale.HIGH.getScale(), CharScale.LOW.getScale(), CharScale.MEDIUM.getScale(), CharScale.MEDIUM.getScale());
     }
 
-    // TODO: преследует ли зомби игрока?
-    //      если преследует, то может атаковать
-    //      иначе нет
     @Override
     public boolean canAttack(Character target) {
-        return false;
+        int subX = target.getPosition().getX() - getPosition().getX();
+        int subY = target.getPosition().getY() - getPosition().getY();
+        return -1 <= subX && subX <= 1 && -1 <= subY && subY <= 1;
     }
 
     @Override
@@ -42,6 +41,7 @@ public class Zombie extends Enemy implements AttackerCharacter, MoveableCharacte
         target.setCurrentHealth(max(0, target.getCurrentHealth() - calcDamage(target)));
     }
 
+    // TODO: работа с координатамми?
     @Override
     public boolean canMove(Position position) {
         return false;
