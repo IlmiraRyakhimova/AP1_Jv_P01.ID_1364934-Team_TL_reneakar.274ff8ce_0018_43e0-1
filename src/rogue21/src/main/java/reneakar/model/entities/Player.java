@@ -14,13 +14,21 @@ import java.util.List;
 public class Player extends Character implements AttackerCharacter, MoveableCharacter {
     private int maxHealth;
     private Backpack backpack;
-    private final Weapon currentWeapon;
+    private Weapon currentWeapon;
 
     public Player(Position position, int maxHealth, int currentHealth, int agility, int strength) {
         super(position, currentHealth, agility, strength);
         this.maxHealth = maxHealth;
         this.currentWeapon = null;
         this.backpack = new Backpack(9);
+    }
+
+    public Weapon getCurrentWeapon() {
+        return this.currentWeapon;
+    }
+
+    public void setCurrentWeapon(Weapon weapon) {
+        this.currentWeapon = weapon;
     }
 
     public int getMaxHealth() {
@@ -32,16 +40,16 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
     }
 
     public Backpack getBackpack() {
-        return backpack;
+        return this.backpack;
     }
 
     public boolean pickItem(Item item) {
-        return backpack.addItem(item);
+        return this.backpack.addItem(item);
     }
 
     @Override
     public boolean canAttack(Character target) {
-        //надо реализовать
+        // TODO: ?
         return false;
     }
 
@@ -56,6 +64,9 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
             ((Vampire) target).setFirstAttack();
             return 0;
         }
+        if (currentWeapon != null) {
+            return getStrength() + currentWeapon.getStrengthBonus();
+        }
         return getStrength();
     }
 
@@ -66,7 +77,7 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
 
     @Override
     public boolean canMove(Position position) {
-        //реализовать
+        // TODO: работа с координатами
         return false;
     }
 
@@ -78,6 +89,5 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
     // пустой, не нужен для игрока
     @Override
     public void createMovePattern() {
-
     }
 }
