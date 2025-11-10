@@ -2,7 +2,8 @@ package reneakar.model.enums;
 
 public enum CellType {
     WALL,
-    FLOOR,
+    ROOMFLOOR,
     DOOR,
-    CORRIDOR
+    CORRIDOR,
+    LEVELFLOOR
 }
