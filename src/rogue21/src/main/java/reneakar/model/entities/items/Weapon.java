@@ -7,8 +7,8 @@ import reneakar.model.enums.ItemType;
 import reneakar.model.valueobjects.Position;
 
 public class Weapon extends Item implements EquippableItem {
-    private int strengthBonus;
-    private boolean isEquipped;
+    private final int strengthBonus;
+    private final boolean isEquipped;
 
     public Weapon(Position position, ItemSubType subType, int strengthBonus, boolean isEquipped) {
         super(position, ItemType.WEAPON, subType);
@@ -27,12 +27,11 @@ public class Weapon extends Item implements EquippableItem {
 
     @Override
     public boolean canEquip(Player player) {
-        return false;
+        return !isEquipped && player.getBackpack().getItems().contains(this);
     }
 
     @Override
     public void equip(Player player) {
-
     }
 
     @Override
