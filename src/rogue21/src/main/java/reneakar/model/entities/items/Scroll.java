@@ -7,18 +7,19 @@ import reneakar.model.enums.ItemType;
 import reneakar.model.enums.CharType;
 import reneakar.model.valueobjects.Position;
 
-import java.util.concurrent.ThreadLocalRandom;
-
 public class Scroll extends Item implements UsableItem {
     private int maxHealthEffect;
     private int agilityEffect;
     private int strengthEffect;
 
-    public Scroll(Position position, ItemSubType subType, int maxHealthEffect, int agilityEffect, int strengthEffect) {
+    CharType type;
+
+    public Scroll(Position position, ItemSubType subType, int maxHealthEffect, int agilityEffect, int strengthEffect, CharType type) {
         super(position, ItemType.SCROLL, subType);
         this.maxHealthEffect = maxHealthEffect;
         this.agilityEffect = agilityEffect;
         this.strengthEffect = strengthEffect;
+        this.type = type;
     }
 
     public int getMaxHealthEffect() {
@@ -40,9 +41,7 @@ public class Scroll extends Item implements UsableItem {
 
     @Override
     public void use(Player player) {
-        CharType[] characteristics = CharType.values();
-        int index = ThreadLocalRandom.current().nextInt(characteristics.length);
-        switch (characteristics[index]) {
+        switch (type) {
             case MAXHEALTH: {
                 player.setMaxHealth(player.getMaxHealth() + maxHealthEffect);
                 player.setCurrentHealth(player.getCurrentHealth() + maxHealthEffect);

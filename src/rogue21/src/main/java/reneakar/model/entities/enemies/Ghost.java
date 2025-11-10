@@ -19,6 +19,16 @@ public class Ghost extends Enemy implements AttackerCharacter, MoveableCharacter
     }
 
     @Override
+    public boolean probabilityAttack(Character character) {
+        return false;
+    }
+
+    @Override
+    public int calcDamage(Character target) {
+        return 0;
+    }
+
+    @Override
     public void attack(Character target) {
 
     }
@@ -30,6 +40,11 @@ public class Ghost extends Enemy implements AttackerCharacter, MoveableCharacter
 
     @Override
     public void move(Position position) {
+
+    }
+
+    @Override
+    public void createMovePattern() {
 
     }
 }
