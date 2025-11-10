@@ -18,6 +18,16 @@ public class SnakeMage extends Enemy implements AttackerCharacter, MoveableChara
     }
 
     @Override
+    public boolean probabilityAttack(Character character) {
+        return false;
+    }
+
+    @Override
+    public int calcDamage(Character target) {
+        return 0;
+    }
+
+    @Override
     public void attack(Character target) {
 
     }
@@ -29,6 +39,11 @@ public class SnakeMage extends Enemy implements AttackerCharacter, MoveableChara
 
     @Override
     public void move(Position position) {
+
+    }
+
+    @Override
+    public void createMovePattern() {
 
     }
 }

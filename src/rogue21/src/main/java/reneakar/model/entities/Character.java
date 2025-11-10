@@ -15,8 +15,6 @@ public abstract class Character {
         this.strength = strength;
     }
 
-
-
     public Position getPosition() {
         return position;
     }
