@@ -1,5 +1,7 @@
 package reneakar.model.services.levelgenerator.generators;
 
+import static reneakar.model.utils.RogueUtils.getDoorWallSide;
+
 import java.util.ArrayList;
 import java.util.List;
 import reneakar.model.entities.Room;
@@ -13,9 +15,7 @@ public class DoorPositioner {
 
   public List<RoomConnection> placeDoors(List<Sector> sectors, RoomConnector connector) {
     List<Room> rooms = new ArrayList<>();
-    for (Sector s : sectors) {
-      if (s.getRoom() != null) rooms.add(s.getRoom());
-    }
+    for (Sector s : sectors) rooms.add(s.getRoom());
 
     List<RoomConnection> connections = connector.generateConnections(rooms);
 
@@ -32,20 +32,8 @@ public class DoorPositioner {
       c.roomA().addDoor(doorA);
       c.roomB().addDoor(doorB);
     }
-    return connections;
-  }
 
-  // Выбор стены по направлению от центра A к центру B (в абсолютных координатах)
-  private WallSide getDoorWallSide(List<Sector> sectors, Room roomA, Room roomB) {
-    Position ca = getRoomAbsoluteCenter(sectors, roomA);
-    Position cb = getRoomAbsoluteCenter(sectors, roomB);
-    int dx = cb.getX() - ca.getX();
-    int dy = cb.getY() - ca.getY();
-    if (Math.abs(dx) > Math.abs(dy)) {
-      return dx < 0 ? WallSide.WEST : WallSide.EAST;
-    } else {
-      return dy < 0 ? WallSide.NORTH : WallSide.SOUTH;
-    }
+    return connections;
   }
 
   // Локальная позиция двери на выбранной стене (избегаем углов)
@@ -69,18 +57,6 @@ public class DoorPositioner {
       case NORTH -> new Position(clamp(midX, safeLeft, safeRight), top);
       case SOUTH -> new Position(clamp(midX, safeLeft, safeRight), bottom);
     };
-  }
-
-  private Position getRoomAbsoluteCenter(List<Sector> sectors, Room room) {
-    Sector s = findSectorForRoom(sectors, room);
-    Position cLocal = room.getCenter();
-    if (s == null) return cLocal;
-    return new Position(s.getStart().getX() + cLocal.getX(), s.getStart().getY() + cLocal.getY());
-  }
-
-  private Sector findSectorForRoom(List<Sector> sectors, Room room) {
-    for (Sector s : sectors) if (s.getRoom() == room) return s;
-    return null;
   }
 
   private int clamp(int v, int a, int b) {

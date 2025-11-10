@@ -49,7 +49,6 @@ public class Level {
     // 3) Соединяем комнаты: считаем пары, ставим двери и строим коридоры
     RoomConnector connector = ConnectorFactory.createConnector(connectorName);
     DoorPositioner doorPositioner = new DoorPositioner();
-    this.corridors.clear();
     List<RoomConnection> connections = doorPositioner.placeDoors(this.sectors, connector);
 
     CorridorBuilder corridorBuilder = new CorridorBuilder();

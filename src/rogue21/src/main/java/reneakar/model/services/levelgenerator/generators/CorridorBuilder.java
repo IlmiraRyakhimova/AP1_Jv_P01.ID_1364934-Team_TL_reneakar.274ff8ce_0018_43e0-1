@@ -1,5 +1,7 @@
 package reneakar.model.services.levelgenerator.generators;
 
+import static reneakar.model.utils.RogueUtils.getDoorWallSide;
+
 import java.util.ArrayList;
 import java.util.List;
 import reneakar.model.entities.Corridor;
@@ -17,8 +19,8 @@ public class CorridorBuilder {
       WallSide sideA = getDoorWallSide(sectors, c.roomA(), c.roomB());
       WallSide sideB = opposite(sideA);
 
-      Position localDoorA = pickDoorOnSideOrCompute(c.roomA(), sideA);
-      Position localDoorB = pickDoorOnSideOrCompute(c.roomB(), sideB);
+      Position localDoorA = getDoorPosition(c.roomA(), sideA);
+      Position localDoorB = getDoorPosition(c.roomB(), sideB);
 
       Position absDoorA = toAbsolute(sectors, c.roomA(), localDoorA);
       Position absDoorB = toAbsolute(sectors, c.roomB(), localDoorB);
@@ -32,18 +34,6 @@ public class CorridorBuilder {
     return result;
   }
 
-  private WallSide getDoorWallSide(List<Sector> sectors, Room roomA, Room roomB) {
-    Position ca = roomCenterAbs(sectors, roomA);
-    Position cb = roomCenterAbs(sectors, roomB);
-    int dx = cb.getX() - ca.getX();
-    int dy = cb.getY() - ca.getY();
-    if (Math.abs(dx) >= Math.abs(dy)) {
-      return dx < 0 ? WallSide.WEST : WallSide.EAST;
-    } else {
-      return dy < 0 ? WallSide.NORTH : WallSide.SOUTH;
-    }
-  }
-
   private WallSide opposite(WallSide s) {
     return switch (s) {
       case WEST -> WallSide.EAST;
@@ -54,56 +44,28 @@ public class CorridorBuilder {
   }
 
   // выбираем уже поставленную дверь НА НУЖНОЙ СТЕНЕ, иначе вычисляем
-  private Position pickDoorOnSideOrCompute(Room room, WallSide side) {
-    Position best = null;
-    int bestDist = Integer.MAX_VALUE;
-    var center = room.getCenter();
-    for (Position p : room.getDoorPositions()) {
-      if (isOnWall(room, p, side)) {
-        int d = Math.abs(center.getX() - p.getX()) + Math.abs(center.getY() - p.getY());
-        if (d < bestDist) {
-          bestDist = d;
-          best = p;
-        }
+  private Position getDoorPosition(Room room, WallSide side) {
+    List<Position> doorPositions = room.getDoorPositions();
+    if (doorPositions.size() == 1) return doorPositions.getFirst();
+
+    int roomStartY = room.getRelativeTopLeft().getY();
+    int roomStartX = room.getRelativeTopLeft().getX();
+    int roomEndY = room.getRelativeTopLeft().getY() + room.getHeight() - 1;
+    int roomEndX = room.getRelativeTopLeft().getX() + room.getWidth() - 1;
+
+    Position result = doorPositions.getFirst();
+
+    for (Position doorPosition : doorPositions) {
+      if (doorPosition.getY() == roomStartY && side == WallSide.NORTH
+          || doorPosition.getY() == roomEndY && side == WallSide.SOUTH
+          || doorPosition.getX() == roomStartX && side == WallSide.WEST
+          || doorPosition.getX() == roomEndX && side == WallSide.EAST) {
+        result = doorPosition;
+        break;
       }
     }
-    if (best != null) return best;
-    return computeDoorLocal(room, side);
-  }
 
-  private boolean isOnWall(Room room, Position p, WallSide side) {
-    int left = room.getRelativeTopLeft().getX();
-    int top = room.getRelativeTopLeft().getY();
-    int right = left + room.getWidth() - 1;
-    int bottom = top + room.getHeight() - 1;
-    return switch (side) {
-      case WEST -> p.getX() == left && p.getY() >= top && p.getY() <= bottom;
-      case EAST -> p.getX() == right && p.getY() >= top && p.getY() <= bottom;
-      case NORTH -> p.getY() == top && p.getX() >= left && p.getX() <= right;
-      case SOUTH -> p.getY() == bottom && p.getX() >= left && p.getX() <= right;
-    };
-  }
-
-  private Position computeDoorLocal(Room room, WallSide side) {
-    int left = room.getRelativeTopLeft().getX();
-    int top = room.getRelativeTopLeft().getY();
-    int right = left + room.getWidth() - 1;
-    int bottom = top + room.getHeight() - 1;
-
-    int midX = left + room.getWidth() / 2;
-    int midY = top + room.getHeight() / 2;
-
-    int safeLeft = room.getWidth() >= 3 ? left + 1 : left;
-    int safeRight = room.getWidth() >= 3 ? right - 1 : right;
-    int safeTop = room.getHeight() >= 3 ? top + 1 : top;
-    int safeBottom = room.getHeight() >= 3 ? bottom - 1 : bottom;
-
-    return switch (side) {
-      case WEST -> new Position(left, clamp(midY, safeTop, safeBottom));
-      case EAST -> new Position(right, clamp(midY, safeTop, safeBottom));
-      case NORTH -> new Position(clamp(midX, safeLeft, safeRight), top);
-      case SOUTH -> new Position(clamp(midX, safeLeft, safeRight), bottom);
-    };
+    return result;
   }
 
   private Position toAbsolute(List<Sector> sectors, Room room, Position local) {
@@ -112,20 +74,8 @@ public class CorridorBuilder {
     return new Position(s.getStart().getX() + local.getX(), s.getStart().getY() + local.getY());
   }
 
-  private Position roomCenterAbs(List<Sector> sectors, Room room) {
-    Sector s = findSectorForRoom(sectors, room);
-    Position cLocal = room.getCenter();
-    if (s == null) return cLocal;
-    return new Position(s.getStart().getX() + cLocal.getX(), s.getStart().getY() + cLocal.getY());
-  }
-
   private Sector findSectorForRoom(List<Sector> sectors, Room room) {
     for (Sector s : sectors) if (s.getRoom() == room) return s;
     return null;
-  }
-
-  private int clamp(int v, int a, int b) {
-    if (a > b) return v;
-    return Math.max(a, Math.min(v, b));
   }
 }
