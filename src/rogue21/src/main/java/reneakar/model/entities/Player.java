@@ -5,6 +5,7 @@ import reneakar.model.entities.behaviors.MoveableCharacter;
 import reneakar.model.entities.enemies.Enemy;
 import reneakar.model.entities.enemies.Vampire;
 import reneakar.model.entities.items.Item;
+import reneakar.model.entities.items.Weapon;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
@@ -12,11 +13,13 @@ import java.util.List;
 
 public class Player extends Character implements AttackerCharacter, MoveableCharacter {
     private int maxHealth;
-    private final Backpack backpack;
+    private Backpack backpack;
+    private final Weapon currentWeapon;
 
     public Player(Position position, int maxHealth, int currentHealth, int agility, int strength) {
         super(position, currentHealth, agility, strength);
         this.maxHealth = maxHealth;
+        this.currentWeapon = null;
         this.backpack = new Backpack(9);
     }
 
