@@ -5,7 +5,6 @@ import reneakar.model.entities.items.Item;
 import reneakar.model.enums.CellType;
 import reneakar.model.valueobjects.DoorInfo;
 import reneakar.model.valueobjects.Position;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -33,10 +32,6 @@ public class Level {
 
     private static final int MIN_ROOM_WIDTH = 4;
     private static final int MIN_ROOM_HEIGHT = 4;
-
-
-
-
 
    public void generateLevel() {
        for (int y = 0; y < HEIGHT; y++) {
@@ -144,27 +139,20 @@ public class Level {
         }
     }
     private void connectTwoRooms(Room roomA, Room roomB) {
-
         DoorInfo doorAInfo = findDoorPosition(roomA, roomB);
         Position doorA = doorAInfo.getPosition();
         DoorInfo doorBInfo = findDoorPosition(roomB, roomA);
         Position doorB = doorBInfo.getPosition();
-
         if (!roomA.getDoorPositions().contains(doorA)) {
             roomA.addDoor(doorA);
         }
         if (!roomB.getDoorPositions().contains(doorB)) {
             roomB.addDoor(doorB);
         }
-
         boolean isHorizontal = doorAInfo.isHorizontal() || doorBInfo.isHorizontal();
-
-
         Corridor corridor = new Corridor(doorA, doorB, isHorizontal);
-
         corridors.add(corridor);
         applyCorridorToGrid(corridor);
-
     }
 
 
@@ -183,9 +171,7 @@ public class Level {
         int[][]roomPairs = {{1, 4}, {4, 7}};
         Random random = new Random();
         int[] roomPair = roomPairs[random.nextInt(2)];
-
         connectTwoRooms(rooms.get(roomPair[0]), rooms.get(roomPair[1]));
-
     }
 
     public void printLevel() {
@@ -204,10 +190,4 @@ public class Level {
             System.out.println();
         }
     }
-
-
-
-
-
-
 }
