@@ -1,0 +1,43 @@
+package reneakar.model.entities;
+
+import reneakar.model.enums.GameState;
+
+public class GameSession {
+    private Level currentLevel;
+    private final Player player;
+    private int currentLevelNumber;
+    private GameState gameState;
+
+    public GameSession(Player player) {
+        this.currentLevelNumber = 1;
+        this.player = player;
+        this.currentLevel = new Level(currentLevelNumber);
+        this.gameState = GameState.PLAYING;
+    }
+
+    public Level getCurrentLevel() {
+        return currentLevel;
+    }
+
+    public Player getPlayer() {
+        return player;
+    }
+
+    public int getCurrentLevelNumber() {
+        return currentLevelNumber;
+    }
+
+    public GameState getGameState() {
+        return gameState;
+    }
+
+    public void setGameState(GameState state) {
+        this.gameState = state;
+    }
+
+    public void nextLevel() {
+        currentLevelNumber++;
+        currentLevel = new Level(currentLevelNumber);
+    }
+}
+

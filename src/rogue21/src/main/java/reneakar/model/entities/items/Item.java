@@ -1,5 +1,6 @@
 package reneakar.model.entities.items;
 
+import reneakar.model.entities.Player;
 import reneakar.model.enums.ItemSubType;
 import reneakar.model.enums.ItemType;
 import reneakar.model.valueobjects.Position;
@@ -26,5 +27,7 @@ public abstract class Item {
     public ItemSubType getSubType() {
         return subType;
     }
+
+
 
 }

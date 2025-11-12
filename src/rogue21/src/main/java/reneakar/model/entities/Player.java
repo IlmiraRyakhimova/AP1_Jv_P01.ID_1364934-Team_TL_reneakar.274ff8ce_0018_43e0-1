@@ -5,17 +5,28 @@ import reneakar.model.entities.behaviors.MoveableCharacter;
 import reneakar.model.entities.enemies.Enemy;
 import reneakar.model.entities.enemies.Vampire;
 import reneakar.model.entities.items.Item;
+import reneakar.model.entities.items.Weapon;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
 public class Player extends Character implements AttackerCharacter, MoveableCharacter {
     private int maxHealth;
-    private final Backpack backpack;
+    private Backpack backpack;
+    private Weapon currentWeapon;
 
     public Player(Position position, int maxHealth, int currentHealth, int agility, int strength) {
         super(position, currentHealth, agility, strength);
         this.maxHealth = maxHealth;
+        this.currentWeapon = null;
         this.backpack = new Backpack(9);
+    }
+
+    public Weapon getCurrentWeapon() {
+        return this.currentWeapon;
+    }
+
+    public void setCurrentWeapon(Weapon weapon) {
+        this.currentWeapon = weapon;
     }
 
     public int getMaxHealth() {
@@ -27,57 +38,47 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
     }
 
     public Backpack getBackpack() {
-        return backpack;
+        return this.backpack;
     }
 
     public boolean pickItem(Item item) {
-        return backpack.addItem(item);
+        return this.backpack.addItem(item);
     }
 
     @Override
     public boolean canAttack(Character target) {
-        //надо реализовать
-        return false;
+        int subX = target.getPosition().getX() - getPosition().getX();
+        int subY = target.getPosition().getY() - getPosition().getY();
+        return -1 <= subX && subX <= 1 && -1 <= subY && subY <= 1;
     }
 
     @Override
-    public boolean probabilityAttack(Character character) {
-        return false;
+    public boolean probabilityAttack(Character target) {
+        return getAgility() > target.getAgility();
     }
 
-
-    // для вампира первая атака всегда идет мимо
     @Override
     public int calcDamage(Character target) {
-        Enemy enemy = (Enemy) target;
-
-        int damage = 0;
-        switch (enemy.getType()) {
-            case EnemyType.VAMPIRE: {
-                Vampire vampire = (Vampire) target;
-                if (vampire.isFirstAttack()) {
-                    vampire.setFirstAttack();
-                }
-            }
-            case EnemyType.ZOMBIE:
-            case EnemyType.SNAKEMAGE:
-            case EnemyType.OGRE:
-            case EnemyType.GHOST:
-            default:
-                break;
+        if (((Enemy) target).getType() == EnemyType.VAMPIRE && ((Vampire) target).isFirstAttack()) {
+            ((Vampire) target).setFirstAttack();
+            return 0;
         }
-
-        return damage;
+        if (currentWeapon != null) {
+            return getStrength() + currentWeapon.getStrengthBonus();
+        }
+        return getStrength();
     }
 
     @Override
     public void attack(Character target) {
-        target.setCurrentHealth(target.getCurrentHealth() - calcDamage(target));
+        if (canAttack(target)) {
+            target.setCurrentHealth(target.getCurrentHealth() - calcDamage(target));
+        }
     }
 
+    // TODO: работа с координатамми?
     @Override
     public boolean canMove(Position position) {
-        //реализовать
         return false;
     }
 
@@ -89,6 +90,5 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
     // пустой, не нужен для игрока
     @Override
     public void createMovePattern() {
-
     }
 }
