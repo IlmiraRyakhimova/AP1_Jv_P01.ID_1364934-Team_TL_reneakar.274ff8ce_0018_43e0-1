@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Random;
 import reneakar.model.entities.enemies.Enemy;
 import reneakar.model.entities.items.Item;
+import reneakar.model.enums.ItemType;
 import reneakar.model.services.levelgenerator.algorithms.connectors.RoomConnector;
 import reneakar.model.services.levelgenerator.generators.*;
 import reneakar.model.services.levelgenerator.strategies.ConnectorFactory;
@@ -57,26 +58,27 @@ public class Level {
     CorridorBuilder corridorBuilder = new CorridorBuilder();
     this.corridors = new ArrayList<>(corridorBuilder.buildCorridors(this.sectors, connections));
 
-    // 4) Проецируем все в сетку
-    assert this.grid != null;
-    rasterizer.applyRoomsAndDoors(this.grid, this.sectors);
-    rasterizer.applyCorridors(this.grid, this.corridors);
-
-    // 5) генерируем юнитов
+    // 4) генерируем юнитов
     List<Room> rooms = sectors.stream().map(Sector::getRoom).toList();
     this.startRoom = getStartRoom(rooms);
 
-    // 5.1 Размещаем игрока (определяет стартовую комнату)
+    // 4.1 Размещаем игрока (определяет стартовую комнату)
     PlayerSpawner playerSpawner = new PlayerSpawner();
     this.player = playerSpawner.spawnPlayer(sectors, startRoom);
 
-    // 5.2 Генерируем предметы (во всех комнатах)
+    // 4.2 Генерируем предметы (во всех комнатах)
     ItemGenerator itemGenerator = new ItemGenerator();
     this.items = new ArrayList<>(itemGenerator.generateItems(sectors));
 
-    // 5.3 Генерируем врагов (во всех комнатах кроме стартовой)
+    // 4.3 Генерируем врагов (во всех комнатах кроме стартовой)
     //    EnemyGenerator enemyGenerator = new EnemyGenerator();
     //    this.enemies = new ArrayList<>(enemyGenerator.generateEnemies(sectors, startRoom, level));
+
+    // 5) Проецируем все в сетку
+    assert this.grid != null;
+    rasterizer.applyRoomsAndDoors(this.grid, this.sectors);
+    rasterizer.applyCorridors(this.grid, this.corridors);
+    rasterizer.applyItems(this.grid, this.items);
   }
 
   private Room getStartRoom(List<Room> rooms) {
@@ -86,10 +88,8 @@ public class Level {
 
   // debug
   public void printLevel() {
-    if (grid == null || HEIGHT <= 0 || WIDTH <= 0) return;
-
-    for (int y = 1; y < HEIGHT - 1; y++) {
-      for (int x = 1; x < WIDTH - 1; x++) {
+    for (int y = 0; y < HEIGHT; y++) {
+      for (int x = 0; x < WIDTH; x++) {
         Cell currentCell = grid[y][x];
 
         // Проверяем, есть ли на клетке игрок
@@ -107,22 +107,19 @@ public class Level {
               Character occupant = currentCell.getOccupant();
               if (occupant instanceof Enemy) {
                 System.out.print('E'); // Враг
-              } else {
-                System.out.print('.'); // Пустой пол
               }
             } else {
               // Проверяем предметы (они могут быть на полу без occupant)
-              boolean hasItem = false;
-              if (items != null) {
-                for (Item item : items) {
-                  if (item.getPosition().equals(currentCell.getPosition())) {
-                    System.out.print('i'); // Предмет
-                    hasItem = true;
-                    break;
-                  }
+              if (currentCell.hasItem()) {
+                ItemType itemType = currentCell.getItem().getType();
+                switch (itemType) {
+                  case TREASURE -> System.out.print('T');
+                  case FOOD -> System.out.print('F');
+                  case ELIXIR -> System.out.print('X');
+                  case SCROLL -> System.out.print('S');
+                  case WEAPON -> System.out.print('W');
                 }
-              }
-              if (!hasItem) {
+              } else {
                 System.out.print('.'); // Пустой пол
               }
             }

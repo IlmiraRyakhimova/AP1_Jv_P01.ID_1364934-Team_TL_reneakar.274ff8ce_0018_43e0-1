@@ -2,10 +2,12 @@ package reneakar.model.services.levelgenerator.generators;
 
 import static reneakar.model.enums.CellType.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import reneakar.model.entities.Cell;
 import reneakar.model.entities.Room;
 import reneakar.model.entities.Sector;
+import reneakar.model.entities.items.Item;
 import reneakar.model.valueobjects.Position;
 
 public class GridRasterizer {
@@ -59,6 +61,23 @@ public class GridRasterizer {
         if (cur == reneakar.model.enums.CellType.NULL) {
           grid[y][x].setType(CORRIDOR);
         }
+      }
+    }
+  }
+
+  public void applyItems(Cell[][] grid, ArrayList<Item> items) {
+    final int WIDTH = grid[0].length;
+    final int HEIGHT = grid.length;
+
+    // Просто проходим по списку предметов и устанавливаем их в клетки
+    for (Item item : items) {
+      Position pos = item.getPosition();
+      int x = pos.getX();
+      int y = pos.getY();
+
+      // Проверяем границы
+      if (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT) {
+        grid[y][x].setItem(item);
       }
     }
   }
