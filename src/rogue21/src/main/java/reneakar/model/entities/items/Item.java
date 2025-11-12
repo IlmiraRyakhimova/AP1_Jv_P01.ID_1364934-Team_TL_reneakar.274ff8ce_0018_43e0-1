@@ -6,9 +6,9 @@ import reneakar.model.enums.ItemType;
 import reneakar.model.valueobjects.Position;
 
 public abstract class Item {
-    private Position position;
-    private ItemType type;
-    private ItemSubType subType;
+    private final Position position;
+    private final ItemType type;
+    private final ItemSubType subType;
 
     public Item(Position position, ItemType type, ItemSubType subType) {
         this.position = position;

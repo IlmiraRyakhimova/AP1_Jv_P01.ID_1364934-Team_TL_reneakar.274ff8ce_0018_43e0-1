@@ -1,5 +1,8 @@
-package reneakar.model.entities;
+package reneakar.model;
 
+import reneakar.datalayer.SaveManager;
+import reneakar.model.entities.Level;
+import reneakar.model.entities.Player;
 import reneakar.model.enums.GameState;
 
 public class GameSession {
@@ -7,12 +10,14 @@ public class GameSession {
     private final Player player;
     private int currentLevelNumber;
     private GameState gameState;
+    private SaveManager.Statistics statistics;
 
     public GameSession(Player player) {
         this.currentLevelNumber = 1;
         this.player = player;
         this.currentLevel = new Level(currentLevelNumber);
         this.gameState = GameState.PLAYING;
+        this.statistics = new SaveManager.Statistics();
     }
 
     public Level getCurrentLevel() {
@@ -31,13 +36,18 @@ public class GameSession {
         return gameState;
     }
 
+
     public void setGameState(GameState state) {
         this.gameState = state;
     }
 
+    public SaveManager.Statistics getStatistics() { return statistics; }
+
+
     public void nextLevel() {
         currentLevelNumber++;
         currentLevel = new Level(currentLevelNumber);
+        statistics.setLevelReached(currentLevelNumber);
     }
 }
 
