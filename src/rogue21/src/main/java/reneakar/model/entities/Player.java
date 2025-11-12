@@ -45,6 +45,8 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
         return this.backpack.addItem(item);
     }
 
+
+
     @Override
     public boolean canAttack(Character target) {
         int subX = target.getPosition().getX() - getPosition().getX();

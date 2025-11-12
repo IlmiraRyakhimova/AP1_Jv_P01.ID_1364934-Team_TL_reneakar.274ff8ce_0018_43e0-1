@@ -2,10 +2,12 @@ package reneakar.controller;
 
 import reneakar.datalayer.SaveManager;
 import reneakar.model.GameSession;
+import reneakar.model.entities.Cell;
 import reneakar.model.entities.Player;
 import reneakar.model.entities.behaviors.EquippableItem;
 import reneakar.model.entities.behaviors.UsableItem;
 import reneakar.model.entities.items.Item;
+import reneakar.model.enums.CellType;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.ItemType;
 import reneakar.model.valueobjects.Position;
@@ -36,7 +38,7 @@ public class GameController {
 
 
     public void nextLevel() {
-        final int MAX_LEVEL = 10; 
+        final int MAX_LEVEL = 10;
 
         if (session.getCurrentLevelNumber() >= MAX_LEVEL) {
             endGame(true);
@@ -244,7 +246,13 @@ public class GameController {
         }
     }
     public void checkLevelCompletion() {
-        // TODO: написать метод checkLevelCompletion();
+        Position playerPos = session.getPlayer().getPosition();
+        Cell currentCell = session.getCurrentLevel().getGrid()[playerPos.getX()][playerPos.getY()];
+
+        if(currentCell.getType() == CellType.EXITLEVEL) {
+            System.out.println("Вы прошли уровень!");
+            nextLevel();
+        }
     }
 
 

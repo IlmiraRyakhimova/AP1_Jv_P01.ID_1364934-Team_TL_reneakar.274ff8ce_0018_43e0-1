@@ -20,15 +20,22 @@ public class Level {
    private List <Item> items;
    private Cell[][] grid;
 
+
    public Level(int levelNumber) {
        this.levelNumber = levelNumber;
+
        this.rooms = new ArrayList<>();
        this.corridors = new ArrayList<>();
        this.enemies = new ArrayList<>();
        this.items = new ArrayList<>();
        this.grid = new Cell[HEIGHT][WIDTH];
+
        generateLevel();
    }
+
+    public Cell[][] getGrid() {
+        return grid;
+    }
 
     private static final int MIN_ROOM_WIDTH = 4;
     private static final int MIN_ROOM_HEIGHT = 4;
