@@ -2,13 +2,11 @@ package reneakar.model.entities;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import reneakar.model.entities.enemies.Enemy;
 import reneakar.model.entities.items.Item;
 import reneakar.model.services.levelgenerator.algorithms.connectors.RoomConnector;
-import reneakar.model.services.levelgenerator.generators.CorridorBuilder;
-import reneakar.model.services.levelgenerator.generators.DoorPositioner;
-import reneakar.model.services.levelgenerator.generators.GridRasterizer;
-import reneakar.model.services.levelgenerator.generators.SectorPartitioner;
+import reneakar.model.services.levelgenerator.generators.*;
 import reneakar.model.services.levelgenerator.strategies.ConnectorFactory;
 import reneakar.model.valueobjects.RoomConnection;
 
@@ -18,10 +16,15 @@ public class Level {
   private final int HEIGHT;
   private final int level;
 
+  // поля, отвечающие за генерацию подземелья
   private ArrayList<Sector> sectors = new ArrayList<>();
   private ArrayList<Corridor> corridors = new ArrayList<>();
+  // поля, отвечающие за генерацию сущностей
   private ArrayList<Enemy> enemies = new ArrayList<>();
   private ArrayList<Item> items = new ArrayList<>();
+  private Player player;
+  private Room startRoom;
+
   private Cell[][] grid; // grid[y][x]
 
   public Level(int WIDTH, int HEIGHT, int level) {
@@ -58,15 +61,50 @@ public class Level {
     assert this.grid != null;
     rasterizer.applyRoomsAndDoors(this.grid, this.sectors);
     rasterizer.applyCorridors(this.grid, this.corridors);
+
+    // 5) генерируем юнитов
+    List<Room> rooms = sectors.stream().map(Sector::getRoom).toList();
+    this.startRoom = getStartRoom(rooms);
+
+    PlayerSpawner playerSpawner = new PlayerSpawner();
+    this.player = playerSpawner.spawnPlayer(sectors, startRoom);
+
+
+  }
+
+  private Room getStartRoom(List<Room> rooms) {
+    Random rd = new Random();
+    return rooms.get(rd.nextInt(rooms.size() - 1));
   }
 
   // debug
   public void printLevel() {
     if (grid == null || HEIGHT <= 0 || WIDTH <= 0) return;
+
     for (int y = 1; y < HEIGHT - 1; y++) {
       for (int x = 1; x < WIDTH - 1; x++) {
-        switch (grid[y][x].getType()) {
-          case NULL, FLOOR -> System.out.print(' ');
+        Cell currentCell = grid[y][x];
+
+        // Проверяем, есть ли на клетке игрок
+        if (player != null && player.getPosition().equals(currentCell.getPosition())) {
+          System.out.print('@');
+          continue;
+        }
+
+        // Проверяем обычные типы клеток
+        switch (currentCell.getType()) {
+          case NULL -> System.out.print(' ');
+          case FLOOR, ROOMFLOOR -> {
+            // Проверяем, есть ли occupant на клетке
+            if (currentCell.hasOccupant()) {
+              Character occupant = currentCell.getOccupant();
+              if (occupant instanceof Enemy) {
+                System.out.print('E'); // Враг
+              }
+            } else {
+              System.out.print('.'); // Пустой пол
+            }
+          }
           case WALL -> System.out.print('#');
           case DOOR -> System.out.print('+');
           case CORRIDOR -> System.out.print('*');

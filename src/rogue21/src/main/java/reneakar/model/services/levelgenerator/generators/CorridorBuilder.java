@@ -1,6 +1,7 @@
 package reneakar.model.services.levelgenerator.generators;
 
 import static reneakar.model.utils.RogueUtils.getDoorWallSide;
+import static reneakar.model.utils.RogueUtils.toAbsolute;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -66,16 +67,5 @@ public class CorridorBuilder {
     }
 
     return result;
-  }
-
-  private Position toAbsolute(List<Sector> sectors, Room room, Position local) {
-    Sector s = findSectorForRoom(sectors, room);
-    if (s == null) return local;
-    return new Position(s.getStart().getX() + local.getX(), s.getStart().getY() + local.getY());
-  }
-
-  private Sector findSectorForRoom(List<Sector> sectors, Room room) {
-    for (Sector s : sectors) if (s.getRoom() == room) return s;
-    return null;
   }
 }
