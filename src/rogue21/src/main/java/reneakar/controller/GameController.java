@@ -36,10 +36,10 @@ public class GameController {
 
 
     public void nextLevel() {
-        final int MAX_LEVEL = 10; // или другое значение
+        final int MAX_LEVEL = 10; 
 
         if (session.getCurrentLevelNumber() >= MAX_LEVEL) {
-            endGame(true); // победа!
+            endGame(true);
             return;
         }
 
@@ -170,9 +170,8 @@ public class GameController {
             case 'a' -> movePlayer(Directions.LEFT);
             case 's' -> movePlayer(Directions.DOWN);
             case 'd' -> movePlayer(Directions.RIGHT);
-            case 'p' -> pauseGame();
+            case 'p', 'q' -> pauseGame();
             case 'r' -> restartGame();
-            case 'q' -> pauseGame();
             case 'i' -> showInventory();
             case 'c' -> showCharacterStats();
             case 'h' -> useItem(ItemType.WEAPON);
@@ -183,9 +182,9 @@ public class GameController {
         }
         checkLevelCompletion();
 
-            if (session.getPlayer().getCurrentHealth() <= 0) {
-                endGame(false);
-            }
+        if (session.getPlayer().getCurrentHealth() <= 0) {
+            endGame(false);
+        }
 
     }
 
@@ -226,6 +225,8 @@ public class GameController {
                 if (session.getPlayer().getCurrentWeapon() != null) {
                     session.getPlayer().getCurrentWeapon().unequip(session.getPlayer());
                     System.out.println("Оружие снято.");
+                } else {
+                    System.out.println("Оружие не экипировано.");
                 }
             } else {
                 Item item = items.get(choice - 1);
