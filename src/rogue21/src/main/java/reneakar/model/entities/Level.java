@@ -66,10 +66,17 @@ public class Level {
     List<Room> rooms = sectors.stream().map(Sector::getRoom).toList();
     this.startRoom = getStartRoom(rooms);
 
+    // 5.1 Размещаем игрока (определяет стартовую комнату)
     PlayerSpawner playerSpawner = new PlayerSpawner();
     this.player = playerSpawner.spawnPlayer(sectors, startRoom);
 
+    // 5.2 Генерируем предметы (во всех комнатах)
+    ItemGenerator itemGenerator = new ItemGenerator();
+    this.items = new ArrayList<>(itemGenerator.generateItems(sectors));
 
+    // 5.3 Генерируем врагов (во всех комнатах кроме стартовой)
+    //    EnemyGenerator enemyGenerator = new EnemyGenerator();
+    //    this.enemies = new ArrayList<>(enemyGenerator.generateEnemies(sectors, startRoom, level));
   }
 
   private Room getStartRoom(List<Room> rooms) {
@@ -100,9 +107,24 @@ public class Level {
               Character occupant = currentCell.getOccupant();
               if (occupant instanceof Enemy) {
                 System.out.print('E'); // Враг
+              } else {
+                System.out.print('.'); // Пустой пол
               }
             } else {
-              System.out.print('.'); // Пустой пол
+              // Проверяем предметы (они могут быть на полу без occupant)
+              boolean hasItem = false;
+              if (items != null) {
+                for (Item item : items) {
+                  if (item.getPosition().equals(currentCell.getPosition())) {
+                    System.out.print('i'); // Предмет
+                    hasItem = true;
+                    break;
+                  }
+                }
+              }
+              if (!hasItem) {
+                System.out.print('.'); // Пустой пол
+              }
             }
           }
           case WALL -> System.out.print('#');

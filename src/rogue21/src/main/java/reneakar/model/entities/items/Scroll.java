@@ -14,7 +14,8 @@ public class Scroll extends Item implements UsableItem {
 
     CharType type;
 
-    public Scroll(Position position, ItemSubType subType, int maxHealthEffect, int agilityEffect, int strengthEffect, CharType type) {
+    public Scroll(Position position, ItemSubType subType, int maxHealthEffect,
+                  int agilityEffect, int strengthEffect, CharType type) {
         super(position, ItemType.SCROLL, subType);
         this.maxHealthEffect = maxHealthEffect;
         this.agilityEffect = agilityEffect;
