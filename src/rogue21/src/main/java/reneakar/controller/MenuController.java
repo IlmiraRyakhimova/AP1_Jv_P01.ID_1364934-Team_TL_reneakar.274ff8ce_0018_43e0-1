@@ -1,6 +1,7 @@
 package reneakar.controller;
 
 import reneakar.datalayer.SaveManager;
+import reneakar.datalayer.Statistics;
 import reneakar.model.GameSession;
 import reneakar.model.entities.Player;
 import reneakar.model.valueobjects.Position;
@@ -94,7 +95,7 @@ public class MenuController {
         System.out.println("=== ТАБЛИЦА ЛИДЕРОВ ===");
 
         try {
-            List<SaveManager.Statistics> leaderboard = SaveManager.getLeaderboard();
+            List<Statistics> leaderboard = SaveManager.getLeaderboard();
 
             if (leaderboard.isEmpty()) {
                 System.out.println("Статистика пока пуста.");
@@ -103,7 +104,7 @@ public class MenuController {
                 System.out.println("---------------------------------------------------------------");
 
                 for (int i = 0; i < Math.min(10, leaderboard.size()); i++) {
-                    SaveManager.Statistics s = leaderboard.get(i);
+                    Statistics s = leaderboard.get(i);
                     System.out.printf("%5d | %9d | %7d | %5d | %3d | %8d | %6d%n",
                             i + 1, s.getTreasuresCollected(), s.getLevelReached(),
                             s.getEnemiesDefeated(), s.getFoodEaten(),
@@ -152,7 +153,7 @@ public class MenuController {
 
         System.out.println(won ? "\n=== ПОБЕДА! ===" : "\n=== ИГРА ОКОНЧЕНА ===");
         System.out.println("Ваша статистика:");
-        SaveManager.Statistics stats = gameController.getSession().getStatistics();
+        Statistics stats = gameController.getSession().getStatistics();
         System.out.println("Достигнутый уровень: " + stats.getLevelReached());
         System.out.println("Собрано сокровищ: " + stats.getTreasuresCollected());
         System.out.println("Врагов побеждено: " + stats.getEnemiesDefeated());
@@ -186,6 +187,10 @@ public class MenuController {
 
         running = false;
         scanner.close();
+    }
+    //debug
+    public void run() {
+        showMainMenu();
     }
 
 }
