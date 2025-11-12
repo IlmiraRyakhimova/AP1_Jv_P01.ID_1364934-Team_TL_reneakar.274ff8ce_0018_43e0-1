@@ -4,6 +4,9 @@ import reneakar.model.entities.Character;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
+
+// TODO: нужен рефакторинг поскольку некоторые функции имеют одинаковую логику по всех дочерних классах
+//      а может и не нужен так как это будет пересекаться с игроком
 public abstract class Enemy extends Character {
     private EnemyType type;
     private int hostility;
