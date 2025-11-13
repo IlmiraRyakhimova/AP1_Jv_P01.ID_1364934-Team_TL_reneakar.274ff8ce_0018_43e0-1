@@ -195,7 +195,6 @@ public class MenuController {
     }
     //debug
     public void run() {
-        // Инициализируем Front и показываем стартовый экран
         front.startFront();
         showMainMenu();
     }
