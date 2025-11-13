@@ -6,6 +6,7 @@ import reneakar.model.GameSession;
 import reneakar.model.entities.Player;
 import reneakar.model.valueobjects.Position;
 import reneakar.model.enums.GameState;
+import reneakar.presentation.Front;
 
 import java.io.IOException;
 import java.util.List;
@@ -15,37 +16,41 @@ public class MenuController {
     private GameSession session;
     private final Scanner scanner = new Scanner(System.in);
     private boolean running = true;
+    private Front front;
 
     public MenuController() {
         this.session = null;
+        this.front = new Front();
+    }
+    
+    public MenuController(Front front) {
+        this.session = null;
+        this.front = front;
     }
 
     public void showMainMenu() {
+        front.showScreen(Front.ScreenType.START);
+        
         while (running) {
-            System.out.println("=== ROGUE - ГЛАВНОЕ МЕНЮ ===");
-            System.out.println("1 - Новая игра");
-            System.out.println("2 - Загрузить игру");
-            System.out.println("3 - Таблица лидеров");
-            System.out.println("4 - Выйти из игры");
-            System.out.print("Выберите опцию: ");
-
-            String input = scanner.nextLine();
-            handleMainMenuInput(input);
-        }
-    }
-
-    private void handleMainMenuInput(String input) {
-        switch (input.trim()) {
-            case "1" -> startNewGame();
-            case "2" -> loadGame();
-            case "3" -> showLeaderboard();
-            case "4" -> exitGame();
-            default -> {
-                System.out.println("Неверный ввод. Попробуйте снова.");
-                System.out.println();
+            int selectedOption = front.waitForMenuInput();
+            
+            if (selectedOption >= 0) {
+                handleMainMenuSelection(selectedOption);
             }
         }
     }
+    
+    private void handleMainMenuSelection(int option) {
+        switch (option) {
+            case 0 -> startNewGame();
+            case 1 -> loadGame();
+            case 2 -> showLeaderboard();
+            case 3 -> exitGame();
+            default -> {}
+        }
+    }
+
+
 
     private void startNewGame() {
         System.out.println("Запуск новой игры...");
@@ -190,6 +195,8 @@ public class MenuController {
     }
     //debug
     public void run() {
+        // Инициализируем Front и показываем стартовый экран
+        front.startFront();
         showMainMenu();
     }
 

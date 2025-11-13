@@ -38,17 +38,20 @@ public class Front {
             tg = screen.newTextGraphics();
             initScreens();
             
-            currentScreen = deathScreen;
+            currentScreen = startScreen;
             currentScreen.render();
             
-            try {
-                Thread.sleep(10000);
-            } catch (Exception e) {
-                
-            }
-            
-            screen.stopScreen();
         } catch (IOException e){
+            System.out.println(e);
+        }
+    }
+    
+    public void stopFront() {
+        try {
+            if (screen != null) {
+                screen.stopScreen();
+            }
+        } catch (IOException e) {
             System.out.println(e);
         }
     }
@@ -74,5 +77,45 @@ public class Front {
                 currentScreen = deathScreen;
         }
         currentScreen.render();
+    }
+    
+    public int waitForMenuInput() {
+        try {
+            com.googlecode.lanterna.input.KeyStroke keyStroke = screen.readInput();
+            
+            if (keyStroke == null) {
+                return -1;
+            }
+            
+            int currentSelected = startScreen.getSelectedButton();
+            int buttonsCount = startScreen.getButtonsCount();
+            
+            switch (keyStroke.getKeyType()) {
+                case ArrowLeft:
+                    currentSelected = (currentSelected - 1 + buttonsCount) % buttonsCount;
+                    startScreen.setSelectedButton(currentSelected);
+                    startScreen.render();
+                    return -1;
+                    
+                case ArrowRight:
+                    currentSelected = (currentSelected + 1) % buttonsCount;
+                    startScreen.setSelectedButton(currentSelected);
+                    startScreen.render();
+                    return -1;
+                    
+                case Enter:
+                    return startScreen.getSelectedButton();
+                    
+                case Escape:
+                    return 3; // Выход
+                    
+                default:
+                    return -1;
+            }
+            
+        } catch (IOException e) {
+            System.out.println(e);
+            return -1;
+        }
     }
 }
