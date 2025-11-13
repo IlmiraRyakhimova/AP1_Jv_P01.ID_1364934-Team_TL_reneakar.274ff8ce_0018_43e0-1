@@ -1,10 +1,13 @@
 package reneakar;
 
-import reneakar.presentation.Front;
+import reneakar.controller.MenuController;
+import reneakar.model.entities.Level;
+
+import java.awt.*;
 
 public class Main {
     public static void main(String[] args) {
-        Front front = new Front();
-        front.startFront();
+        MenuController menuController = new MenuController();
+        menuController.run();
     }
 }
