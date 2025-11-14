@@ -11,7 +11,7 @@ import reneakar.model.valueobjects.Position;
 
 public class Player extends Character implements AttackerCharacter, MoveableCharacter {
     private int maxHealth;
-    private Backpack backpack;
+    private final Backpack backpack;
     private Weapon currentWeapon;
 
     public Player(Position position, int maxHealth, int currentHealth, int agility, int strength) {
@@ -44,6 +44,8 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
     public boolean pickItem(Item item) {
         return this.backpack.addItem(item);
     }
+
+
 
     @Override
     public boolean canAttack(Character target) {

@@ -55,7 +55,7 @@ public class GameController {
 
     public void pauseGame() {
         session.setGameState(GameState.PAUSE);
-        showPauseMenu();
+        // ?? showPauseMenu();
     }
 
     public void resumeGame() {
@@ -104,13 +104,13 @@ public class GameController {
         Position newPosition = direction.move(player.getPosition());
         if (player.canMove(newPosition)) {
             player.move(newPosition);
-            Cell currentCell = session.getCurrentLevel().getGrid()[newPosition.getX()][newPosition.getY()];
-            if (currentCell.hasItem()) {
-                Item item = currentCell.getItem();
-                player.getBackpack().addItem(item);
-                currentCell.setItem(null);
-                System.out.println("Вы подобрали: " + item);
-            }
+//            Cell currentCell = session.getCurrentLevel().getGrid()[newPosition.getX()][newPosition.getY()];
+//            if (currentCell.hasItem()) {
+//                Item item = currentCell.getItem();
+//                player.getBackpack().addItem(item);
+//                currentCell.setItem(null);
+//                System.out.println("Вы подобрали: " + item);
+//            }
         }
 
 
@@ -188,6 +188,8 @@ public class GameController {
             case 's' -> movePlayer(Directions.DOWN);
             case 'd' -> movePlayer(Directions.RIGHT);
             case 'p' -> pauseGame();
+//            case 'p', 'q' -> pauseGame();
+            case 'r' -> restartGame();
             case 'i' -> showInventory();
             case 'c' -> showCharacterStats();
             case 'h' -> useItem(ItemType.WEAPON);
@@ -263,7 +265,7 @@ public class GameController {
         Position playerPos = session.getPlayer().getPosition();
         Cell currentCell = session.getCurrentLevel().getGrid()[playerPos.getX()][playerPos.getY()];
 
-        if (currentCell.getType() == CellType.EXITLEVEL) {
+        if(currentCell.getType() == CellType.EXITLEVEL) {
             System.out.println("Вы прошли уровень!");
             nextLevel();
         }
