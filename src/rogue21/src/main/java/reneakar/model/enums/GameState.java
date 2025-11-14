@@ -5,5 +5,6 @@ public enum GameState {
     PLAYING,
     PAUSE,
     GAMEWON,
-    GAMEOVER
+    GAMEOVER,
+    EXIT
 }

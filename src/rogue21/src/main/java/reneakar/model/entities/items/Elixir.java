@@ -19,8 +19,7 @@ public class Elixir extends Item implements UsableItem {
     CharType tempType;
     int timer;
 
-    public Elixir(Position position, ItemSubType subType, int tempMaxHealthEffect,
-                  int tempAgilityEffect, int tempStrengthEffect, int duration, CharType tempType) {
+    public Elixir(Position position, ItemSubType subType, int tempMaxHealthEffect, int tempAgilityEffect, int tempStrengthEffect, int duration, CharType tempType) {
         super(position, ItemType.ELIXIR, subType);
         this.tempMaxHealthEffect = tempMaxHealthEffect;
         this.tempAgilityEffect = tempAgilityEffect;

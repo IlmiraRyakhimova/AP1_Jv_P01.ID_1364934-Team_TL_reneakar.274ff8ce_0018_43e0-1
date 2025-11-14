@@ -41,7 +41,11 @@ public class Level {
     buildLevel(connectorName);
   }
 
-  private void buildLevel(String connectorName) {
+    public Cell[][] getGrid() {
+        return grid;
+    }
+
+    private void buildLevel(String connectorName) {
     // 1) Пустая сетка
     GridRasterizer rasterizer = new GridRasterizer();
     this.grid = rasterizer.initializeGrid(WIDTH, HEIGHT);
