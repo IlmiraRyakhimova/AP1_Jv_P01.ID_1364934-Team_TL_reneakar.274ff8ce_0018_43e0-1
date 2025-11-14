@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import reneakar.model.entities.enemies.Enemy;
+import reneakar.model.entities.enemies.Zombie;
 import reneakar.model.entities.items.Item;
 import reneakar.model.enums.ItemType;
 import reneakar.model.services.levelgenerator.algorithms.connectors.RoomConnector;
@@ -41,11 +42,11 @@ public class Level {
     buildLevel(connectorName);
   }
 
-    public Cell[][] getGrid() {
-        return grid;
-    }
+  public Cell[][] getGrid() {
+    return grid;
+  }
 
-    private void buildLevel(String connectorName) {
+  private void buildLevel(String connectorName) {
     // 1) Пустая сетка
     GridRasterizer rasterizer = new GridRasterizer();
     this.grid = rasterizer.initializeGrid(WIDTH, HEIGHT);
@@ -75,14 +76,15 @@ public class Level {
     this.items = new ArrayList<>(itemGenerator.generateItems(sectors));
 
     // 4.3 Генерируем врагов (во всех комнатах кроме стартовой)
-    //    EnemyGenerator enemyGenerator = new EnemyGenerator();
-    //    this.enemies = new ArrayList<>(enemyGenerator.generateEnemies(sectors, startRoom, level));
+    EnemyGenerator enemyGenerator = new EnemyGenerator();
+    this.enemies = new ArrayList<>(enemyGenerator.generateEnemies(sectors, startRoom, level));
 
     // 5) Проецируем все в сетку
     assert this.grid != null;
     rasterizer.applyRoomsAndDoors(this.grid, this.sectors);
     rasterizer.applyCorridors(this.grid, this.corridors);
     rasterizer.applyItems(this.grid, this.items);
+    rasterizer.applyEnemies(this.grid, this.enemies);
   }
 
   private Room getStartRoom(List<Room> rooms) {
@@ -109,19 +111,19 @@ public class Level {
             // Проверяем, есть ли occupant на клетке
             if (currentCell.hasOccupant()) {
               Character occupant = currentCell.getOccupant();
-              if (occupant instanceof Enemy) {
-                System.out.print('E'); // Враг
+              if (occupant instanceof Zombie) {
+                System.out.print('Z'); // Враг
               }
             } else {
               // Проверяем предметы (они могут быть на полу без occupant)
               if (currentCell.hasItem()) {
                 ItemType itemType = currentCell.getItem().getType();
                 switch (itemType) {
-                  case TREASURE -> System.out.print('T');
-                  case FOOD -> System.out.print('F');
-                  case ELIXIR -> System.out.print('X');
-                  case SCROLL -> System.out.print('S');
-                  case WEAPON -> System.out.print('W');
+                  case TREASURE -> System.out.print('t');
+                  case FOOD -> System.out.print('f');
+                  case ELIXIR -> System.out.print('x');
+                  case SCROLL -> System.out.print('s');
+                  case WEAPON -> System.out.print('w');
                 }
               } else {
                 System.out.print('.'); // Пустой пол

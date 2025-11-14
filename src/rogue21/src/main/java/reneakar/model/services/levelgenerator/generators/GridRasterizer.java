@@ -7,6 +7,7 @@ import java.util.List;
 import reneakar.model.entities.Cell;
 import reneakar.model.entities.Room;
 import reneakar.model.entities.Sector;
+import reneakar.model.entities.enemies.Enemy;
 import reneakar.model.entities.items.Item;
 import reneakar.model.valueobjects.Position;
 
@@ -78,6 +79,22 @@ public class GridRasterizer {
       // Проверяем границы
       if (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT) {
         grid[y][x].setItem(item);
+      }
+    }
+  }
+
+  public void applyEnemies(Cell[][] grid, ArrayList<Enemy> enemies) {
+    final int WIDTH = grid[0].length;
+    final int HEIGHT = grid.length;
+
+    for (Enemy enemy : enemies) {
+      Position pos = enemy.getPosition();
+      int x = pos.getX();
+      int y = pos.getY();
+
+      // Проверяем границы
+      if (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT) {
+        grid[y][x].setOccupant(enemy);
       }
     }
   }

@@ -1,12 +1,13 @@
 package reneakar.model.services.levelgenerator.generators;
 
+import static reneakar.model.utils.RogueUtils.toAbsolute;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import reneakar.model.entities.Room;
 import reneakar.model.entities.Sector;
-import reneakar.model.entities.enemies.Enemy;
-import reneakar.model.entities.enemies.Ogre;
+import reneakar.model.entities.enemies.*;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.utils.RogueUtils;
 import reneakar.model.valueobjects.Position;
@@ -32,33 +33,24 @@ public class EnemyGenerator {
     for (int i = 0; i < sectors.size(); i++) {
       Sector sector = sectors.get(i);
       Room room = sector.getRoom();
-      if (room == null) continue;
 
       // ПРОПУСКАЕМ стартовую комнату - там игрок!
-      if (room == startRoom) {
-        continue;
-      }
+      if (room == startRoom) continue;
 
       // Генерируем 1-2 врагов на комнату (из code-sample)
       int enemiesCount = 1 + random.nextInt(2); // 1 или 2
 
       for (int j = 0; j < enemiesCount; j++) {
-        try {
-          // Получаем случайную свободную позицию
-          Position enemyPosition = RogueUtils.getRandomEmptyCellPosition(room);
+        // Получаем случайную свободную позицию
+        Position enemyPosition = RogueUtils.getRandomEmptyCellPosition(room);
+        Position absEnemyPosition = toAbsolute(sectors, room, enemyPosition);
+        // Определяем тип врага по сложности
+        //        EnemyType enemyType = selectEnemyByDifficulty(i, dungeonLevel);
+        EnemyType enemyType = EnemyType.ZOMBIE;
 
-          // Определяем тип врага по сложности
-          EnemyType enemyType = selectEnemyByDifficulty(i, dungeonLevel);
-
-          // Создаем врага соответствующего типа
-          Enemy enemy = createEnemy(enemyType, enemyPosition);
-          allEnemies.add(enemy);
-
-        } catch (IllegalStateException e) {
-          // Если нет свободных клеток - пропускаем этого врага
-          System.out.println("Warning: Could not place enemy in room - no free cells");
-          break;
-        }
+        // Создаем врага соответствующего типа
+        Enemy enemy = createEnemy(enemyType, absEnemyPosition);
+        allEnemies.add(enemy);
       }
     }
 
@@ -87,7 +79,11 @@ public class EnemyGenerator {
   /** Создает конкретный экземпляр врага по типу. Маппинг EnemyType → класс врага */
   private Enemy createEnemy(EnemyType type, Position position) {
     return switch (type) {
-      case ZOMBIE, VAMPIRE, GHOST, OGRE, SNAKEMAGE -> new Ogre(position);
+      case ZOMBIE -> new Zombie(position);
+      case VAMPIRE -> new Vampire(position);
+      case GHOST -> new Ghost(position);
+      case OGRE -> new Ogre(position);
+      case SNAKEMAGE -> new SnakeMage(position);
     };
   }
 }

@@ -1,13 +1,11 @@
 package reneakar;
 
-import reneakar.controller.MenuController;
-import reneakar.model.entities.Level;
-
 import java.awt.*;
+import reneakar.model.entities.Level;
 
 public class Main {
     public static void main(String[] args) {
-        MenuController menuController = new MenuController();
-        menuController.run();
+        Level level = new Level(80,22, 1);
+        level.printLevel();
     }
 }
