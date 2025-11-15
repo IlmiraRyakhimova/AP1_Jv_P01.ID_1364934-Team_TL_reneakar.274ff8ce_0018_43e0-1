@@ -4,8 +4,11 @@ import reneakar.model.entities.Character;
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.MoveableCharacter;
 import reneakar.model.enums.CharScale;
+import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
+
+import java.nio.file.DirectoryStream;
 
 import static java.lang.Math.max;
 
@@ -49,6 +52,28 @@ public class SnakeMage extends Enemy implements AttackerCharacter, MoveableChara
 
     @Override
     public void createMovePattern() {
-
+        Directions direction = Directions.LEFT_UP;
+        for (int i = 0; i < MAX_MOVEMENTS; ++i) {
+            Position newPosition = direction.move(getPosition());
+            boolean flagCanMove = this.canMove(newPosition);
+            switch (direction) {
+                case Directions.LEFT_UP: {
+                    direction = flagCanMove ? Directions.RIGHT_UP : Directions.LEFT_DOWN;
+                    break;
+                }
+                case Directions.RIGHT_UP: {
+                    direction = flagCanMove ? Directions.LEFT_UP : Directions.RIGHT_DOWN;
+                    break;
+                }
+                case Directions.RIGHT_DOWN: {
+                    direction = flagCanMove ? Directions.LEFT_DOWN : Directions.RIGHT_UP;
+                    break;
+                }
+                case Directions.LEFT_DOWN: {
+                    direction = flagCanMove ? Directions.RIGHT_DOWN : Directions.LEFT_UP;
+                    break;
+                }
+            }
+        }
     }
 }
