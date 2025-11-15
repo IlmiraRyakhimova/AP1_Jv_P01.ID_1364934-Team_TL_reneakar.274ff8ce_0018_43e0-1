@@ -72,7 +72,9 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
                 }
                 newPosition = direction.move(getPosition());
             }
-            move(newPosition);
+            if (canMove(newPosition)) {
+                move(newPosition);
+            }
         }
     }
 
