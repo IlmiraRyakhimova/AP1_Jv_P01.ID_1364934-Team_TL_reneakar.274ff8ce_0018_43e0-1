@@ -1,5 +1,6 @@
 package reneakar.model.entities.enemies;
 
+import reneakar.model.entities.Cell;
 import reneakar.model.entities.Character;
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.MoveableCharacter;
@@ -7,6 +8,8 @@ import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.enums.CharScale;
 import reneakar.model.valueobjects.Position;
+
+import java.util.List;
 
 import static java.lang.Math.max;
 
@@ -41,9 +44,13 @@ public class Zombie extends Enemy implements AttackerCharacter, MoveableCharacte
         target.setCurrentHealth(max(0, target.getCurrentHealth() - calcDamage(target)));
     }
 
-    // TODO: работа с координатамми?
     @Override
-    public boolean canMove(Position position) {
+    public boolean canMove(List<Cell> cells, Position position) {
+        for (Cell cell : cells) {
+            if (cell.getPosition().equals(position)) {
+                return cell.isPassable();
+            }
+        }
         return false;
     }
 
@@ -52,18 +59,34 @@ public class Zombie extends Enemy implements AttackerCharacter, MoveableCharacte
         setPosition(position);
     }
 
-    /*
-       Паттерн: выбирается рандомное направление движения,
-       в том числе и отсутствие изменения позиции (направление CURRENT)
-     */
     @Override
-    public void createMovePattern() {
-        for (int i = 0; i < MAX_MOVEMENTS; ++i) {
-            Directions direction = Directions.getRandom();
-            Position newPosition = direction.move(getPosition());
-            if (canMove(newPosition)) {
-                move(newPosition);
-            }
+    public void step(List<Cell> cells, Position targetPosition) {
+        Position newPosition;
+        if (this.isChasingPlayer()) {
+            newPosition = followPattern(cells);
+        } else {
+            newPosition = chasingPlayer(cells, targetPosition);
         }
+        move(newPosition);
+    }
+
+    @Override
+    public Position chasingPlayer(List<Cell> cells, Position playerPosition) {
+        return null;
+    }
+
+    /*
+    Паттерн: выбирается рандомное направление движения,
+    в том числе и отсутствие изменения позиции (направление CURRENT)
+    */
+    @Override
+    public Position followPattern(List<Cell> cells) {
+        Directions newDirection = Directions.getRandom();
+        Position newPosition = newDirection.move(getPosition());
+        if (canMove(cells, newPosition)) {
+            this.setDirection(newDirection);
+            return newPosition;
+        }
+        return this.getPosition();
     }
 }

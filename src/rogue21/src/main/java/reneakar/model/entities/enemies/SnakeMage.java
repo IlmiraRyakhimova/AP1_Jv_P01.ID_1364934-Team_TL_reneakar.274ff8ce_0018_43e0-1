@@ -1,5 +1,6 @@
 package reneakar.model.entities.enemies;
 
+import reneakar.model.entities.Cell;
 import reneakar.model.entities.Character;
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.MoveableCharacter;
@@ -9,7 +10,9 @@ import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
 import java.nio.file.DirectoryStream;
+import java.util.List;
 
+import static java.lang.Math.ceil;
 import static java.lang.Math.max;
 
 public class SnakeMage extends Enemy implements AttackerCharacter, MoveableCharacter {
@@ -41,7 +44,12 @@ public class SnakeMage extends Enemy implements AttackerCharacter, MoveableChara
     }
 
     @Override
-    public boolean canMove(Position position) {
+    public boolean canMove(List<Cell> cells, Position position) {
+        for (Cell cell : cells) {
+            if (cell.getPosition().equals(position)) {
+                return cell.isPassable();
+            }
+        }
         return false;
     }
 
@@ -51,29 +59,62 @@ public class SnakeMage extends Enemy implements AttackerCharacter, MoveableChara
     }
 
     @Override
-    public void createMovePattern() {
-        Directions direction = Directions.LEFT_UP;
-        for (int i = 0; i < MAX_MOVEMENTS; ++i) {
-            Position newPosition = direction.move(getPosition());
-            boolean flagCanMove = this.canMove(newPosition);
-            switch (direction) {
-                case Directions.LEFT_UP: {
-                    direction = flagCanMove ? Directions.RIGHT_UP : Directions.LEFT_DOWN;
-                    break;
-                }
-                case Directions.RIGHT_UP: {
-                    direction = flagCanMove ? Directions.LEFT_UP : Directions.RIGHT_DOWN;
-                    break;
-                }
-                case Directions.RIGHT_DOWN: {
-                    direction = flagCanMove ? Directions.LEFT_DOWN : Directions.RIGHT_UP;
-                    break;
-                }
-                case Directions.LEFT_DOWN: {
-                    direction = flagCanMove ? Directions.RIGHT_DOWN : Directions.LEFT_UP;
-                    break;
+    public void step(List<Cell> cells, Position targetPosition) {
+        Position newPosition;
+        if (this.isChasingPlayer()) {
+            newPosition = followPattern(cells);
+        } else {
+            newPosition = chasingPlayer(cells, targetPosition);
+        }
+        move(newPosition);
+    }
+
+    @Override
+    public Position chasingPlayer(List<Cell> cells, Position playerPosition) {
+        return null;
+    }
+
+    public Position checkNewDirections(List<Cell> cells, Directions newDirection1, Directions newDirection2) {
+        Position newPosition = newDirection1.move(this.getPosition());
+        if (canMove(cells, newPosition)) {
+            this.setDirection(newDirection1);
+            return newPosition;
+        }
+        if (newDirection2 == null) {
+            return null;
+        }
+        newPosition = newDirection2.move(this.getPosition());
+        if (canMove(cells, newPosition)) {
+            this.setDirection(newDirection2);
+            return newPosition;
+        }
+        return this.getPosition();
+    }
+
+    @Override
+    public Position followPattern(List<Cell> cells) {
+        switch (this.getDirection()) {
+            case Directions.LEFT_UP: {
+                return checkNewDirections(cells, Directions.RIGHT_UP, Directions.LEFT_DOWN);
+            }
+            case Directions.RIGHT_UP: {
+                return checkNewDirections(cells, Directions.LEFT_UP, Directions.RIGHT_DOWN);
+            }
+            case Directions.RIGHT_DOWN: {
+                return checkNewDirections(cells, Directions.LEFT_DOWN, Directions.RIGHT_UP);
+            }
+            case Directions.LEFT_DOWN: {
+                return checkNewDirections(cells, Directions.RIGHT_DOWN, Directions.LEFT_UP);
+            }
+            case Directions.CURRENT: {
+                for (Directions curDirection : Directions.values()) {
+                    Position newPosition = checkNewDirections(cells, curDirection, null);
+                    if (newPosition != null) {
+                        return newPosition;
+                    }
                 }
             }
         }
+        return this.getPosition();
     }
 }
