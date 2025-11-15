@@ -9,6 +9,8 @@ import reneakar.model.entities.items.Weapon;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
+import java.util.List;
+
 public class Player extends Character implements AttackerCharacter, MoveableCharacter {
     private int maxHealth;
     private Backpack backpack;
@@ -76,9 +78,13 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
         }
     }
 
-    // TODO: работа с координатамми?
     @Override
-    public boolean canMove(Position position) {
+    public boolean canMove(List<Cell> cells, Position position) {
+        for (Cell cell : cells) {
+            if (cell.getPosition().equals(position)) {
+                return cell.isPassable();
+            }
+        }
         return false;
     }
 
@@ -87,8 +93,10 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
         setPosition(position);
     }
 
-    // пустой, не нужен для игрока
     @Override
-    public void createMovePattern() {
+    public void step(List<Cell> cells, Position playerPosition) {
+        if (canMove(cells, playerPosition)) {
+            move(playerPosition);
+        }
     }
 }
