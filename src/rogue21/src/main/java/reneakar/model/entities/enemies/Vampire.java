@@ -72,6 +72,12 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
         move(newPosition);
     }
 
+    /*
+    Когда начинается преследование игрока,
+    все монстры двигаются по одному паттерну,
+    кратчайшим путем по соседним клеткам в сторону игрока.
+     */
+
     @Override
     public Position chasingPlayer(List<Cell> cells, Position playerPosition) {
         return null;
