@@ -5,6 +5,7 @@ import reneakar.model.entities.Character;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
+import reneakar.model.entities.Cell;
 
 import java.util.List;
 

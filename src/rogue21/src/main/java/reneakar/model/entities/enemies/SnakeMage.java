@@ -4,6 +4,7 @@ import reneakar.model.entities.Cell;
 import reneakar.model.entities.Character;
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.MoveableCharacter;
+import reneakar.model.entities.enemies.algorithms.Graph;
 import reneakar.model.enums.CharScale;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
@@ -57,19 +58,33 @@ public class SnakeMage extends Enemy implements AttackerCharacter, MoveableChara
     @Override
     public void step(List<Cell> cells, Position playerPosition) {
         Position newPosition;
-        if (this.isChasingPlayer()) {
+        if (!this.isChasingPlayer()) {
             newPosition = followPattern(cells);
         } else {
             newPosition = chasingPlayer(cells, playerPosition);
+            if (newPosition == null) {
+                newPosition = this.getPosition();
+            }
         }
         move(newPosition);
     }
 
     @Override
     public Position chasingPlayer(List<Cell> cells, Position playerPosition) {
-        return null;
-    }
+        Graph cellsGraph = new Graph(cells);
+        Cell playerCell = null, thisCell = null;
+        for (Cell cell : cells) {
+            if (cell.getPosition().equals(playerPosition)) {
+                playerCell = cell;
+            }
+            if (cell.getPosition().equals(this.getPosition())) {
+                thisCell = cell;
+            }
+        }
 
+        List<Cell> path = cellsGraph.getPath(thisCell, playerCell);
+        return path.get(1).getPosition();
+    }
     public Position checkNewDirections(List<Cell> cells, Directions newDirection1, Directions newDirection2) {
         Position newPosition = newDirection1.move(this.getPosition());
         if (canMove(cells, newPosition)) {

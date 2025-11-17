@@ -5,6 +5,7 @@ import reneakar.model.entities.Character;
 import reneakar.model.entities.Player;
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.MoveableCharacter;
+import reneakar.model.entities.enemies.algorithms.Graph;
 import reneakar.model.enums.CharScale;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
@@ -61,17 +62,33 @@ public class Ogre extends Enemy implements AttackerCharacter, MoveableCharacter 
     @Override
     public void step(List<Cell> cells, Position playerPosition) {
         Position newPosition;
-        if (this.isChasingPlayer()) {
+        if (!this.isChasingPlayer()) {
             newPosition = followPattern(cells);
         } else {
             newPosition = chasingPlayer(cells, playerPosition);
+            if (newPosition == null) {
+                newPosition = this.getPosition();
+            }
         }
         move(newPosition);
     }
 
+    // TODO: огр двигается на 2 клетки вперед
     @Override
     public Position chasingPlayer(List<Cell> cells, Position playerPosition) {
-        return null;
+        Graph cellsGraph = new Graph(cells);
+        Cell playerCell = null, thisCell = null;
+        for (Cell cell : cells) {
+            if (cell.getPosition().equals(playerPosition)) {
+                playerCell = cell;
+            }
+            if (cell.getPosition().equals(this.getPosition())) {
+                thisCell = cell;
+            }
+        }
+
+        List<Cell> path = cellsGraph.getPath(thisCell, playerCell);
+        return path.get(2).getPosition();
     }
 
     @Override
