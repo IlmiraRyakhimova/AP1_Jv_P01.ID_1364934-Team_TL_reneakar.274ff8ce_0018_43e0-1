@@ -15,8 +15,7 @@ import java.util.List;
 import static java.lang.Math.max;
 
 public class Ghost extends Enemy implements AttackerCharacter, MoveableCharacter {
-
-    public final int STEP = 4;
+    private boolean isVisible = true;
 
     public Ghost(Position position) {
         super(EnemyType.GHOST, position, CharScale.LOW.getScale(), CharScale.HIGH.getScale(), CharScale.LOW.getScale(), CharScale.LOW.getScale());
@@ -97,6 +96,7 @@ public class Ghost extends Enemy implements AttackerCharacter, MoveableCharacter
     public Position followPattern(List<Cell> cells) {
         Directions newDirection = Directions.getRandom();
         Position newPosition = getPosition();
+        int STEP = 4;
         for (int j = 0; j < STEP; ++j) {
             newPosition = newDirection.move(getPosition());
         }
@@ -106,4 +106,13 @@ public class Ghost extends Enemy implements AttackerCharacter, MoveableCharacter
         }
         return this.getPosition();
     }
+
+    public void changeVisibility() {
+        this.isVisible = !this.isVisible;
+    }
+
+    public boolean isVisible() {
+        return this.isVisible;
+    }
+
 }
