@@ -38,6 +38,6 @@ public enum Directions {
     }
 
     public Position move(Position position) {
-        return new Position(position.getX() + dx, position.getY() + dy);
+        return new Position(position.x() + dx, position.y() + dy);
     }
 }

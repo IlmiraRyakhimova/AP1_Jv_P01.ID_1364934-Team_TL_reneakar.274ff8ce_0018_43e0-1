@@ -22,8 +22,8 @@ public class Ogre extends Enemy implements AttackerCharacter, MoveableCharacter 
 
     @Override
     public boolean canAttack(Character target) {
-        int subX = target.getPosition().getX() - getPosition().getX();
-        int subY = target.getPosition().getY() - getPosition().getY();
+        int subX = target.getPosition().x() - getPosition().x();
+        int subY = target.getPosition().y() - getPosition().y();
         return this.isEvenAttack() && -1 <= subX && subX <= 1 && -1 <= subY && subY <= 1;
     }
 

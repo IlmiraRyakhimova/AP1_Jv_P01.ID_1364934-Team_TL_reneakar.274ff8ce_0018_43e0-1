@@ -38,8 +38,8 @@ public class DoorPositioner {
 
   // Локальная позиция двери на выбранной стене (избегаем углов)
   private Position getDoorPosition(Room room, WallSide side) {
-    int left = room.getRelativeTopLeft().getX();
-    int top = room.getRelativeTopLeft().getY();
+    int left = room.getRelativeTopLeft().x();
+    int top = room.getRelativeTopLeft().y();
     int right = left + room.getWidth() - 1;
     int bottom = top + room.getHeight() - 1;
 

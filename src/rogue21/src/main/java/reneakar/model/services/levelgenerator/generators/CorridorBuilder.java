@@ -49,18 +49,18 @@ public class CorridorBuilder {
     List<Position> doorPositions = room.getDoorPositions();
     if (doorPositions.size() == 1) return doorPositions.getFirst();
 
-    int roomStartY = room.getRelativeTopLeft().getY();
-    int roomStartX = room.getRelativeTopLeft().getX();
-    int roomEndY = room.getRelativeTopLeft().getY() + room.getHeight() - 1;
-    int roomEndX = room.getRelativeTopLeft().getX() + room.getWidth() - 1;
+    int roomStartY = room.getRelativeTopLeft().y();
+    int roomStartX = room.getRelativeTopLeft().x();
+    int roomEndY = room.getRelativeTopLeft().y() + room.getHeight() - 1;
+    int roomEndX = room.getRelativeTopLeft().x() + room.getWidth() - 1;
 
     Position result = doorPositions.getFirst();
 
     for (Position doorPosition : doorPositions) {
-      if (doorPosition.getY() == roomStartY && side == WallSide.NORTH
-          || doorPosition.getY() == roomEndY && side == WallSide.SOUTH
-          || doorPosition.getX() == roomStartX && side == WallSide.WEST
-          || doorPosition.getX() == roomEndX && side == WallSide.EAST) {
+      if (doorPosition.y() == roomStartY && side == WallSide.NORTH
+          || doorPosition.y() == roomEndY && side == WallSide.SOUTH
+          || doorPosition.x() == roomStartX && side == WallSide.WEST
+          || doorPosition.x() == roomEndX && side == WallSide.EAST) {
         result = doorPosition;
         break;
       }

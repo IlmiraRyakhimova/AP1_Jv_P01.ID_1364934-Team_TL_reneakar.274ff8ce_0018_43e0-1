@@ -17,29 +17,29 @@ public class Corridor {
   }
 
   private void createCorridor(Position start, Position end, boolean horizontalFirst) {
-    int x = start.getX();
-    int y = start.getY();
-    int dx = Integer.compare(end.getX(), x);
-    int dy = Integer.compare(end.getY(), y);
+    int x = start.x();
+    int y = start.y();
+    int dx = Integer.compare(end.x(), x);
+    int dy = Integer.compare(end.y(), y);
 
     if (horizontalFirst) {
-      int pathX = start.getX() - end.getX();
+      int pathX = start.x() - end.x();
 
-      while (x != end.getX() + pathX / 2) {
+      while (x != end.x() + pathX / 2) {
         x += dx;
         Position p = new Position(x, y);
         if (!p.equals(start) && !p.equals(end)) {
           cells.add(new Cell(CellType.CORRIDOR, p));
         }
       }
-      while (y != end.getY()) {
+      while (y != end.y()) {
         y += dy;
         Position p = new Position(x, y);
         if (!p.equals(start) && !p.equals(end)) {
           cells.add(new Cell(CellType.CORRIDOR, p));
         }
       }
-      while (x != end.getX()) {
+      while (x != end.x()) {
         x += dx;
         Position p = new Position(x, y);
         if (!p.equals(start) && !p.equals(end)) {
@@ -47,23 +47,23 @@ public class Corridor {
         }
       }
     } else {
-      int pathY = start.getY() - end.getY();
+      int pathY = start.y() - end.y();
 
-      while (y != end.getY() + pathY / 2) {
+      while (y != end.y() + pathY / 2) {
         y += dy;
         Position p = new Position(x, y);
         if (!p.equals(start) && !p.equals(end)) {
           cells.add(new Cell(CellType.CORRIDOR, p));
         }
       }
-      while (x != end.getX()) {
+      while (x != end.x()) {
         x += dx;
         Position p = new Position(x, y);
         if (!p.equals(start) && !p.equals(end)) {
           cells.add(new Cell(CellType.CORRIDOR, p));
         }
       }
-      while (y != end.getY()) {
+      while (y != end.y()) {
         y += dy;
         Position p = new Position(x, y);
         if (!p.equals(start) && !p.equals(end)) {

@@ -17,13 +17,13 @@ public class KruskalConnector implements RoomConnector {
     Position absTL = r.getAbsoluteTopLeft();
     Position relTL = r.getRelativeTopLeft();
     Position cRel = r.getCenter();
-    int dx = cRel.getX() - relTL.getX();
-    int dy = cRel.getY() - relTL.getY();
-    return new Position(absTL.getX() + dx, absTL.getY() + dy);
+    int dx = cRel.x() - relTL.x();
+    int dy = cRel.y() - relTL.y();
+    return new Position(absTL.x() + dx, absTL.y() + dy);
   }
 
   private static int manhattan(Position a, Position b) {
-    return Math.abs(a.getX() - b.getX()) + Math.abs(a.getY() - b.getY());
+    return Math.abs(a.x() - b.x()) + Math.abs(a.y() - b.y());
   }
 
   @Override

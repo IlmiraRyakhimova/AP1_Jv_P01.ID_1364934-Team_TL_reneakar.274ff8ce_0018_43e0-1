@@ -41,15 +41,15 @@ public class Room {
   }
 
   public void createRoom() {
-    for (int x = relativeTopLeft.getX(); x < relativeTopLeft.getX() + width; x++) {
-      for (int y = relativeTopLeft.getY(); y < relativeTopLeft.getY() + height; y++) {
+    for (int x = relativeTopLeft.x(); x < relativeTopLeft.x() + width; x++) {
+      for (int y = relativeTopLeft.y(); y < relativeTopLeft.y() + height; y++) {
 
         CellType cellType;
 
-        if (x == relativeTopLeft.getX()
-            || x == relativeTopLeft.getX() + width - 1
-            || y == relativeTopLeft.getY()
-            || y == relativeTopLeft.getY() + height - 1) {
+        if (x == relativeTopLeft.x()
+            || x == relativeTopLeft.x() + width - 1
+            || y == relativeTopLeft.y()
+            || y == relativeTopLeft.y() + height - 1) {
           cellType = CellType.WALL;
         } else {
           cellType = CellType.FLOOR;
@@ -69,26 +69,26 @@ public class Room {
   }
 
   public Position getCenter() {
-    return new Position(relativeTopLeft.getX() + width / 2, relativeTopLeft.getY() + height / 2);
+    return new Position(relativeTopLeft.x() + width / 2, relativeTopLeft.y() + height / 2);
   }
 
   public boolean containsPosition(Position position) {
-    return position.getX() >= relativeTopLeft.getX()
-        && position.getX() < relativeTopLeft.getX() + width
-        && position.getY() >= relativeTopLeft.getY()
-        && position.getY() < relativeTopLeft.getY() + height;
+    return position.x() >= relativeTopLeft.x()
+        && position.x() < relativeTopLeft.x() + width
+        && position.y() >= relativeTopLeft.y()
+        && position.y() < relativeTopLeft.y() + height;
   }
 
   public boolean isOnBorder(Position position) {
     if (!containsPosition(position)) return false;
-    int left = relativeTopLeft.getX();
-    int top = relativeTopLeft.getY();
+    int left = relativeTopLeft.x();
+    int top = relativeTopLeft.y();
     int right = left + width - 1;
     int bottom = top + height - 1;
-    return position.getX() == left
-        || position.getX() == right
-        || position.getY() == top
-        || position.getY() == bottom;
+    return position.x() == left
+        || position.x() == right
+        || position.y() == top
+        || position.y() == bottom;
   }
 
   public void addDoor(Position doorPosition) {

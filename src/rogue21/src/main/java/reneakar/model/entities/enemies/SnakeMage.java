@@ -17,8 +17,8 @@ public class SnakeMage extends Enemy implements AttackerCharacter, MoveableChara
 
     @Override
     public boolean canAttack(Character target) {
-        int subX = target.getPosition().getX() - getPosition().getX();
-        int subY = target.getPosition().getY() - getPosition().getY();
+        int subX = target.getPosition().x() - getPosition().x();
+        int subY = target.getPosition().y() - getPosition().y();
         return -1 <= subX && subX <= 1 && -1 <= subY && subY <= 1;
     }
 

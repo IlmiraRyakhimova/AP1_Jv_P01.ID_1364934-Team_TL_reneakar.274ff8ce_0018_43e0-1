@@ -16,10 +16,6 @@ import reneakar.model.enums.ItemType;
 import reneakar.model.valueobjects.Position;
 import reneakar.model.enums.GameState;
 
-import java.io.IOException;
-import java.util.List;
-import java.util.Scanner;
-
 public class GameController {
     private GameSession session;
     private final Scanner scanner = new Scanner(System.in);
@@ -263,7 +259,7 @@ public class GameController {
     }
     public void checkLevelCompletion() {
         Position playerPos = session.getPlayer().getPosition();
-        Cell currentCell = session.getCurrentLevel().getGrid()[playerPos.getX()][playerPos.getY()];
+        Cell currentCell = session.getCurrentLevel().getGrid()[playerPos.x()][playerPos.y()];
 
         if(currentCell.getType() == CellType.EXITLEVEL) {
             System.out.println("Вы прошли уровень!");

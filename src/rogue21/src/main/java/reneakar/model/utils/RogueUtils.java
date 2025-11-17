@@ -20,17 +20,17 @@ public class RogueUtils {
     // Получаем абсолютные позиции центров секторов
     Position centerA =
         new Position(
-            sectorA.getStart().getX() + sectorA.getWidth() / 2,
-            sectorA.getStart().getY() + sectorA.getHeight() / 2);
+            sectorA.getStart().x() + sectorA.getWidth() / 2,
+            sectorA.getStart().y() + sectorA.getHeight() / 2);
 
     Position centerB =
         new Position(
-            sectorB.getStart().getX() + sectorB.getWidth() / 2,
-            sectorB.getStart().getY() + sectorB.getHeight() / 2);
+            sectorB.getStart().x() + sectorB.getWidth() / 2,
+            sectorB.getStart().y() + sectorB.getHeight() / 2);
 
     // Вычисляем разницу между центрами
-    int deltaX = centerB.getX() - centerA.getX();
-    int deltaY = centerB.getY() - centerA.getY();
+    int deltaX = centerB.x() - centerA.x();
+    int deltaY = centerB.y() - centerA.y();
 
     // Определяем главное направление (по большей разнице)
     if (Math.abs(deltaX) > Math.abs(deltaY)) {
@@ -56,7 +56,7 @@ public class RogueUtils {
   public static Position toAbsolute(List<Sector> sectors, Room room, Position local) {
     Sector s = findSectorForRoom(sectors, room);
     if (s == null) return local;
-    return new Position(s.getStart().getX() + local.getX(), s.getStart().getY() + local.getY());
+    return new Position(s.getStart().x() + local.x(), s.getStart().y() + local.y());
   }
 
   public static Sector findSectorForRoom(List<Sector> sectors, Room room) {

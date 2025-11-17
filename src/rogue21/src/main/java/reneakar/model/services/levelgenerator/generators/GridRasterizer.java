@@ -28,16 +28,16 @@ public class GridRasterizer {
     int W = grid[0].length;
 
     for (Sector sec : sectors) {
-      int startX = sec.getStart().getX();
-      int startY = sec.getStart().getY();
+      int startX = sec.getStart().x();
+      int startY = sec.getStart().y();
 
       Room room = sec.getRoom();
       if (room == null) continue;
 
       List<Cell> cells = room.getCells();
       for (Cell cell : cells) {
-        int x = startX + cell.getPosition().getX();
-        int y = startY + cell.getPosition().getY();
+        int x = startX + cell.getPosition().x();
+        int y = startY + cell.getPosition().y();
         if (x >= 0 && x < W && y >= 0 && y < H) {
           grid[y][x].setType(cell.getType());
         }
@@ -50,8 +50,8 @@ public class GridRasterizer {
     int H = grid.length, W = grid[0].length;
     for (var c : corridors) {
       for (var corridorCell : c.getCells()) {
-        int x = corridorCell.getPosition().getX();
-        int y = corridorCell.getPosition().getY();
+        int x = corridorCell.getPosition().x();
+        int y = corridorCell.getPosition().y();
         if (x < 0 || x >= W || y < 0 || y >= H) continue;
 
         var cur = grid[y][x].getType();
@@ -73,8 +73,8 @@ public class GridRasterizer {
     // Просто проходим по списку предметов и устанавливаем их в клетки
     for (Item item : items) {
       Position pos = item.getPosition();
-      int x = pos.getX();
-      int y = pos.getY();
+      int x = pos.x();
+      int y = pos.y();
 
       // Проверяем границы
       if (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT) {
@@ -89,8 +89,8 @@ public class GridRasterizer {
 
     for (Enemy enemy : enemies) {
       Position pos = enemy.getPosition();
-      int x = pos.getX();
-      int y = pos.getY();
+      int x = pos.x();
+      int y = pos.y();
 
       // Проверяем границы
       if (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT) {

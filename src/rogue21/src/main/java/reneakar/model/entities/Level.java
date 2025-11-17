@@ -147,10 +147,10 @@ public class Level {
       System.out.printf(
           "Сектор %d: Sector[%d,%d -> %d,%d] (размер: %dx%d)%n",
           i,
-          sector.getStart().getX(),
-          sector.getStart().getY(),
-          sector.getEnd().getX(),
-          sector.getEnd().getY(),
+          sector.getStart().x(),
+          sector.getStart().y(),
+          sector.getEnd().x(),
+          sector.getEnd().y(),
           sector.getWidth(),
           sector.getHeight());
     }
