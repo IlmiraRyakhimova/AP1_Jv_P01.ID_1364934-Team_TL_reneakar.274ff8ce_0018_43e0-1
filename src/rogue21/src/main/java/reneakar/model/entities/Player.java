@@ -49,9 +49,7 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
 
     @Override
     public boolean canAttack(Character target) {
-        int subX = target.getPosition().getX() - getPosition().getX();
-        int subY = target.getPosition().getY() - getPosition().getY();
-        return -1 <= subX && subX <= 1 && -1 <= subY && subY <= 1;
+        return this.getPosition().isNeighborsWith(target.getPosition());
     }
 
     @Override

@@ -1,6 +1,5 @@
 package reneakar.model.entities.enemies.algorithms;
 import reneakar.model.entities.Cell;
-import reneakar.model.valueobjects.Position;
 
 import java.util.*;
 
@@ -12,7 +11,7 @@ public class Graph {
         this.cells = cells;
         for (Cell cell1 : cells) {
             for (Cell cell2 : cells) {
-                if (cell1.isPassable() && cell2.isPassable() && cell1.isNeighbors(cell2)) {
+                if (cell1.isPassable() && cell2.isPassable() && cell1.isNeighborsWith(cell2)) {
                     graph.put(cell1, new ArrayList<>());
                     graph.get(cell1).add(cell2);
                 }

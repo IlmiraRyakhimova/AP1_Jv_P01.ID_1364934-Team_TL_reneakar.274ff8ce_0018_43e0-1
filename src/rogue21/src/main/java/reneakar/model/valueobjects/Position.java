@@ -27,6 +27,12 @@ public class Position {
         return x == position.x && y == position.y;
     }
 
+    public boolean isNeighborsWith(Position other) {
+        int subX = this.getX() - other.getX();
+        int subY = this.getY() - other.getY();
+        return -1 <= subX && subX <= 1 && -1 <= subY && subY <= 1;
+    }
+
     @Override
     public int hashCode() {
         return Objects.hash(x, y);

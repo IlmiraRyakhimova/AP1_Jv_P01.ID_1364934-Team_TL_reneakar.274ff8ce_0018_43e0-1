@@ -9,10 +9,8 @@ import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
-import java.nio.file.DirectoryStream;
 import java.util.List;
 
-import static java.lang.Math.ceil;
 import static java.lang.Math.max;
 
 public class SnakeMage extends Enemy implements AttackerCharacter, MoveableCharacter {
@@ -23,9 +21,7 @@ public class SnakeMage extends Enemy implements AttackerCharacter, MoveableChara
 
     @Override
     public boolean canAttack(Character target) {
-        int subX = target.getPosition().getX() - getPosition().getX();
-        int subY = target.getPosition().getY() - getPosition().getY();
-        return -1 <= subX && subX <= 1 && -1 <= subY && subY <= 1;
+        return this.getPosition().isNeighborsWith(target.getPosition());
     }
 
     @Override
