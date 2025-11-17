@@ -2,6 +2,7 @@ package reneakar.model.entities.enemies;
 
 import reneakar.model.entities.Cell;
 import reneakar.model.entities.Character;
+import reneakar.model.entities.Player;
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.MoveableCharacter;
 import reneakar.model.entities.enemies.algorithms.Graph;
@@ -127,5 +128,9 @@ public class SnakeMage extends Enemy implements AttackerCharacter, MoveableChara
             }
         }
         return this.getPosition();
+    }
+
+    public void putPlayerToSleep(Player player) {
+        player.sleep();
     }
 }

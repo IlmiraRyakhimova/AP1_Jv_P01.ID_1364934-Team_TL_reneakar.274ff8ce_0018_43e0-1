@@ -15,6 +15,7 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
     private int maxHealth;
     private Backpack backpack;
     private Weapon currentWeapon;
+    private boolean sleeping = false; // змей-маг может усыпить игрока
 
     public Player(Position position, int maxHealth, int currentHealth, int agility, int strength) {
         super(position, currentHealth, agility, strength);
@@ -96,5 +97,13 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
         if (canMove(cells, playerPosition)) {
             move(playerPosition);
         }
+    }
+
+    public void sleep() {
+        this.sleeping = true;
+    }
+
+    public void unsleep() {
+        this.sleeping = false;
     }
 }
