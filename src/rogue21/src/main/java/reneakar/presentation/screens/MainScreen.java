@@ -5,6 +5,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.screen.Screen;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import reneakar.model.GameSession;
 import reneakar.model.entities.Backpack;
@@ -56,9 +57,10 @@ public class MainScreen extends GameScreen {
 
     clearScreen();
     drawInstructions();
+    drawGameLogs(session);
     drawGrid(grid, player);
     drawStatusBar(session);
-    drawInventory(player.getBackpack());
+    drawInventory(player.getBackpack(), player);
     if (session.getGameState() == GameState.PAUSE) drawPause(grid);
 
     try {
@@ -68,7 +70,7 @@ public class MainScreen extends GameScreen {
     }
   }
 
-  private void drawInventory(Backpack backpack) {
+  private void drawInventory(Backpack backpack, Player player) {
     int invX = WIDTH - OFFSET_X + 2;
     int invY = OFFSET_Y;
     int invWidth = 24;
@@ -95,6 +97,14 @@ public class MainScreen extends GameScreen {
 
       for (int i = 0; i < items.size() && currentY < invY + invHeight - 2; i++) {
         Item item = items.get(i);
+
+        // Проверяем, выбран ли этот предмет
+        boolean isSelected = (i == player.getSelectedInventoryIndex());
+
+        // Если выбран - рисуем маркер
+        if (isSelected) {
+          printText(invX + 1, currentY, COLOR_YELLOW, COLOR_BLACK, "►");
+        }
 
         // Символ и цвет предмета
         char symbol = getItemSymbol(item.getType());
@@ -182,19 +192,114 @@ public class MainScreen extends GameScreen {
         case STRENGTH -> "+" + elixir.getTempStrengthEffect() + " сила";
       };
     } else if (item instanceof Scroll scroll) {
-        return switch (scroll.getCharType()) {
-            case AGILITY -> "+" + scroll.getAgilityEffect() + " ловк.";
-            case MAXHEALTH -> "+" + scroll.getMaxHealthEffect() + " макс.HP";
-            case STRENGTH -> "+" + scroll.getStrengthEffect() + " сила";
-        };
+      return switch (scroll.getCharType()) {
+        case AGILITY -> "+" + scroll.getAgilityEffect() + " ловк.";
+        case MAXHEALTH -> "+" + scroll.getMaxHealthEffect() + " макс.HP";
+        case STRENGTH -> "+" + scroll.getStrengthEffect() + " сила";
+      };
     }
     return "";
   }
 
   private void drawInstructions() {
     String instructions =
-        "WASD - Движение. P - пауза. I - инвентарь. Q - выход. R - начать заново.";
+        "WASD - движение | ↑↓ - выбор предмета | E - использовать | P - пауза | Q - выход";
     printText(OFFSET_X, 4, COLOR_WHITE, COLOR_BLACK, instructions);
+  }
+
+  private void drawGameLogs(GameSession session) {
+    int logX = 2;
+    int logY = OFFSET_Y;
+    int logWidth = OFFSET_X - 4;
+    int logHeight = GAME_HEIGHT;
+
+    // Рисуем рамку логов
+    drawLogsBorder(logX, logY, logWidth, logHeight);
+
+    // Заголовок
+    String title = "┤ СОБЫТИЯ ├";
+    printText(logX + (logWidth - title.length()) / 2, logY, COLOR_GREEN, COLOR_BLACK, title);
+
+    // Отрисовываем сообщения
+    List<String> logs = session.getGameLogs();
+    int currentY = logY + 2;
+
+    for (int i = 0; i < logs.size() && currentY < logY + logHeight - 2; i++) {
+      String log = logs.get(i);
+
+      // Определяем цвет в зависимости от содержания
+      TextColor logColor = getLogColor(log);
+
+      // Разбиваем длинные строки
+      List<String> wrappedLines = wrapText(log, logWidth - 4);
+      for (String line : wrappedLines) {
+        if (currentY >= logY + logHeight - 2) break;
+        printText(logX + 2, currentY, logColor, COLOR_BLACK, line);
+        currentY++;
+      }
+      currentY++; // Пустая строка между логами
+    }
+  }
+
+  private void drawLogsBorder(int x, int y, int width, int height) {
+    // Верхняя граница
+    printText(x, y, COLOR_GREEN, COLOR_BLACK, "┌" + "─".repeat(width - 2) + "┐");
+
+    // Боковые границы
+    for (int i = 1; i < height - 1; i++) {
+      printText(x, y + i, COLOR_GREEN, COLOR_BLACK, "│");
+      printText(x + width - 1, y + i, COLOR_GREEN, COLOR_BLACK, "│");
+    }
+
+    // Нижняя граница
+    printText(x, y + height - 1, COLOR_GREEN, COLOR_BLACK, "└" + "─".repeat(width - 2) + "┘");
+  }
+
+  private TextColor getLogColor(String log) {
+    if (log.contains("подобрали") || log.contains("получили")) {
+      return COLOR_YELLOW;
+    } else if (log.contains("урон") || log.contains("умер") || log.contains("погиб")) {
+      return COLOR_RED;
+    } else if (log.contains("использовали")
+        || log.contains("увеличено")
+        || log.contains("восстановлено")) {
+      return COLOR_CYAN;
+    } else if (log.contains("убили") || log.contains("победили")) {
+      return COLOR_GREEN;
+    }
+    return COLOR_WHITE;
+  }
+
+  private List<String> wrapText(String text, int maxWidth) {
+    List<String> lines = new ArrayList<>();
+    if (text.length() <= maxWidth) {
+      lines.add(text);
+      return lines;
+    }
+
+    String[] words = text.split(" ");
+    StringBuilder currentLine = new StringBuilder();
+
+    for (String word : words) {
+      if (currentLine.length() + word.length() + 1 <= maxWidth) {
+        if (currentLine.length() > 0) currentLine.append(" ");
+        currentLine.append(word);
+      } else {
+        if (currentLine.length() > 0) {
+          lines.add(currentLine.toString());
+          currentLine = new StringBuilder(word);
+        } else {
+          lines.add(word.substring(0, maxWidth));
+          currentLine = new StringBuilder(word.substring(maxWidth));
+        }
+      }
+    }
+
+    if (currentLine.length() > 0) {
+      lines.add(currentLine.toString());
+    }
+
+    return lines;
   }
 
   private void drawPause(Cell[][] grid) {

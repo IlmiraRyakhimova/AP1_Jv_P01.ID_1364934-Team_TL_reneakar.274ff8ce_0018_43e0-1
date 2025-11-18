@@ -20,40 +20,34 @@ import static reneakar.presentation.screens.GameScreen.HEIGHT;
 import static reneakar.presentation.screens.GameScreen.WIDTH;
 
 public class Front {
-    public enum ScreenType {
-        START, MAIN, INVENTORY, DEATH
-    }
-
     private Terminal terminal;
     private Screen screen;
     private TextGraphics tg;
-
     private StartScreen startScreen;
     private MainScreen mainScreen;
     private InventeryScreen inventeryScreen;
     private DeathScreen deathScreen;
     private GameScreen currentScreen;
 
-
     public void startFront() {
         try {
             DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory();
             terminalFactory.setInitialTerminalSize(new TerminalSize(WIDTH, HEIGHT));
-            
+
             terminal = terminalFactory.createTerminal();
             screen = new TerminalScreen(terminal);
             screen.startScreen();
             tg = screen.newTextGraphics();
             initScreens();
-            
+
             currentScreen = startScreen;
             currentScreen.render();
-            
+
         } catch (IOException e){
             System.out.println(e);
         }
     }
-    
+
     public void stopFront() {
         try {
             if (screen != null) {
@@ -63,14 +57,14 @@ public class Front {
             System.out.println(e);
         }
     }
-    
+
     private void initScreens() {
         startScreen = new StartScreen(screen, tg);
         mainScreen = new MainScreen(screen, tg);
         inventeryScreen = new InventeryScreen(screen, tg);
         deathScreen = new DeathScreen(screen, tg);
     }
-    
+
     public void showScreen(ScreenType screenType) {
         switch (screenType) {
             case START:
@@ -86,41 +80,41 @@ public class Front {
         }
         currentScreen.render();
     }
-    
+
     public int waitForMenuInput() {
         try {
             com.googlecode.lanterna.input.KeyStroke keyStroke = screen.readInput();
-            
+
             if (keyStroke == null) {
                 return -1;
             }
-            
+
             int currentSelected = startScreen.getSelectedButton();
             int buttonsCount = startScreen.getButtonsCount();
-            
+
             switch (keyStroke.getKeyType()) {
                 case ArrowLeft:
                     currentSelected = (currentSelected - 1 + buttonsCount) % buttonsCount;
                     startScreen.setSelectedButton(currentSelected);
                     startScreen.render();
                     return -1;
-                    
+
                 case ArrowRight:
                     currentSelected = (currentSelected + 1) % buttonsCount;
                     startScreen.setSelectedButton(currentSelected);
                     startScreen.render();
                     return -1;
-                    
+
                 case Enter:
                     return startScreen.getSelectedButton();
-                    
+
                 case Escape:
                     return 3; // Выход
-                    
+
                 default:
                     return -1;
             }
-            
+
         } catch (IOException e) {
             System.out.println(e);
             return -1;
@@ -132,7 +126,7 @@ public class Front {
             ((MainScreen) currentScreen).render(session);
         }
     }
-    
+
     /**
      * Ожидает ввод игрока и преобразует KeyStroke в символ команды
      * @return символ команды (w, a, s, d, p, i, h, j, k, e, q) или '\0' при ошибке
@@ -141,26 +135,32 @@ public class Front {
         if (!(currentScreen instanceof MainScreen)) {
             return '\0';
         }
-        
+
         MainScreen mainScreen = (MainScreen) currentScreen;
         com.googlecode.lanterna.input.KeyStroke keyStroke = mainScreen.waitForInput();
-        
+
         if (keyStroke == null) {
             return '\0';
         }
-        
+
         // Преобразуем KeyStroke в символ команды
         switch (keyStroke.getKeyType()) {
+            case ArrowUp:
+                return '^';  // символ для "предыдущий предмет"
+            case ArrowDown:
+                return 'v';  // символ для "следующий предмет"
             case Character:
                 char ch = keyStroke.getCharacter();
                 // Возвращаем символ в нижнем регистре для единообразия
                 return Character.toLowerCase(ch);
-                
             case Escape:
                 return 'q'; // Escape = выход
-                
             default:
                 return '\0'; // Неизвестная клавиша
         }
+    }
+
+    public enum ScreenType {
+        START, MAIN, INVENTORY, DEATH
     }
 }

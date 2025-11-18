@@ -28,6 +28,8 @@ public class Food extends Item implements UsableItem {
     public void use(Player player) {
         if (this.canUse(player)) {
             player.setCurrentHealth(player.getCurrentHealth() + healthRestore);
+        } else {
+            player.setCurrentHealth(player.getMaxHealth());
         }
     }
 }

@@ -73,11 +73,12 @@ public class ItemGenerator {
 
   private Elixir createRandomElixir(Position position) {
     List<ItemSubType> elixirSubTypes = getSubtypesFor(ELIXIR);
-    ItemSubType subType = elixirSubTypes.get(random.nextInt(elixirSubTypes.size()));
+    int type = random.nextInt(elixirSubTypes.size());
+    ItemSubType subType = elixirSubTypes.get(type);
 
     // Выбираем случайную характеристику для усиления
-    CharType[] charTypes = {CharType.MAXHEALTH, CharType.AGILITY, CharType.STRENGTH};
-    CharType tempType = charTypes[random.nextInt(charTypes.length)];
+    CharType[] charTypes = {CharType.MAXHEALTH, CharType.STRENGTH, CharType.AGILITY};
+    CharType tempType = charTypes[type];
 
     return new Elixir(
         position,

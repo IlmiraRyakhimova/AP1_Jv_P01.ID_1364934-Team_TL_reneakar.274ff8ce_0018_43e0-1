@@ -52,10 +52,7 @@ public class Elixir extends Item implements UsableItem {
 
     @Override
     public void use(Player player) {
-        CharType[] characteristics = CharType.values();
-        int index = ThreadLocalRandom.current().nextInt(characteristics.length);
-        tempType = characteristics[index];
-        switch (characteristics[index]) {
+        switch (tempType) {
             case MAXHEALTH -> {
                 player.setMaxHealth(player.getMaxHealth() + tempMaxHealthEffect);
                 player.setCurrentHealth(player.getCurrentHealth() + tempMaxHealthEffect);

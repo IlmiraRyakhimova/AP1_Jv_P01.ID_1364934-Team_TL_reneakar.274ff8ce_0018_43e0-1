@@ -4,6 +4,8 @@ import reneakar.datalayer.Statistics;
 import reneakar.model.entities.Level;
 import reneakar.model.entities.Player;
 import reneakar.model.enums.GameState;
+import java.util.ArrayList;
+import java.util.List;
 
 public class GameSession {
   private final Player player;
@@ -11,6 +13,8 @@ public class GameSession {
   private int currentLevelNumber;
   private GameState gameState;
   private Statistics statistics;
+  private final List<String> gameLogs;
+  private static final int MAX_LOGS = 10;
 
   public GameSession() {
     this.currentLevelNumber = 1;
@@ -18,6 +22,8 @@ public class GameSession {
     this.player = currentLevel.getPlayer();
     this.gameState = GameState.PLAYING;
     this.statistics = new Statistics();
+    this.gameLogs = new ArrayList<>();
+    addLog("Игра началась! Удачи!");
   }
 
   public Level getCurrentLevel() {
@@ -48,5 +54,17 @@ public class GameSession {
     currentLevelNumber++;
     currentLevel = new Level(80, 22, currentLevelNumber);
     statistics.setLevelReached(currentLevelNumber);
+    addLog("Вы перешли на уровень " + currentLevelNumber);
+  }
+
+  public void addLog(String message) {
+    gameLogs.add(0, message); // Добавляем в начало списка
+    if (gameLogs.size() > MAX_LOGS) {
+      gameLogs.remove(gameLogs.size() - 1); // Удаляем самый старый
+    }
+  }
+
+  public List<String> getGameLogs() {
+    return new ArrayList<>(gameLogs);
   }
 }

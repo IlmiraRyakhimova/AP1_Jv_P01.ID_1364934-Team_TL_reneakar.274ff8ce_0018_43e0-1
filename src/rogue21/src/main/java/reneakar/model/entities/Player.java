@@ -1,7 +1,11 @@
 package reneakar.model.entities;
 
+import java.util.Arrays;
+import java.util.List;
 import reneakar.model.entities.behaviors.AttackerCharacter;
+import reneakar.model.entities.behaviors.EquippableItem;
 import reneakar.model.entities.behaviors.MoveableCharacter;
+import reneakar.model.entities.behaviors.UsableItem;
 import reneakar.model.entities.enemies.Enemy;
 import reneakar.model.entities.enemies.Vampire;
 import reneakar.model.entities.items.Item;
@@ -9,19 +13,48 @@ import reneakar.model.entities.items.Weapon;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
-import java.util.List;
-
 public class Player extends Character implements AttackerCharacter, MoveableCharacter {
-    private int maxHealth;
     private final Backpack backpack;
+    private int maxHealth;
     private Weapon currentWeapon;
     private boolean sleeping = false; // змей-маг может усыпить игрока
+    private int selectedInventoryIndex = 0;
 
     public Player(Position position, int maxHealth, int currentHealth, int agility, int strength) {
         super(position, currentHealth, agility, strength);
         this.maxHealth = maxHealth;
         this.currentWeapon = null;
         this.backpack = new Backpack(9);
+    }
+
+    public int getSelectedInventoryIndex() {
+        return selectedInventoryIndex;
+    }
+
+    public void setSelectedInventoryIndex(int selectedInventoryIndex) {
+        this.selectedInventoryIndex = selectedInventoryIndex;
+    }
+
+    public void selectNextItem() {
+        int size = backpack.getItems().size();
+        if (size > 0) {
+            selectedInventoryIndex = (selectedInventoryIndex + 1) % size;
+        }
+    }
+
+    public void selectPreviousItem() {
+        int size = backpack.getItems().size();
+        if (size > 0) {
+            selectedInventoryIndex = (selectedInventoryIndex - 1 + size) % size;
+        }
+    }
+
+    public Item getSelectedItem() {
+        List<Item> items = backpack.getItems();
+        if (items.isEmpty() || selectedInventoryIndex >= items.size()) {
+            return null;
+        }
+        return items.get(selectedInventoryIndex);
     }
 
     public Weapon getCurrentWeapon() {
@@ -109,5 +142,14 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
 
     public boolean canTakeItem() {
         return backpack.getSize() != backpack.getCapacity();
+    }
+
+    public void equip(EquippableItem item, Cell[][] grid)  {
+        if(item.canEquip(this)) item.equip(this);
+        else item.unequip(Arrays.stream(grid).flatMap(Arrays::stream).toList(), this);
+    }
+
+    public void use(UsableItem item) {
+        item.use(this);
     }
 }

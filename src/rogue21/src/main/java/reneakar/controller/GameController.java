@@ -11,15 +11,15 @@ import reneakar.model.entities.Cell;
 import reneakar.model.entities.Player;
 import reneakar.model.entities.behaviors.EquippableItem;
 import reneakar.model.entities.behaviors.UsableItem;
-import reneakar.model.entities.items.Item;
+import reneakar.model.entities.items.*;
 import reneakar.model.enums.CellType;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.GameState;
 import reneakar.model.enums.ItemType;
+import reneakar.model.enums.ItemSubType;
 import reneakar.model.valueobjects.Position;
 
 public class GameController {
-    private final Scanner scanner = new Scanner(System.in);
     private GameSession session;
 
     public GameController(GameSession session) {
@@ -52,7 +52,6 @@ public class GameController {
 
     public void pauseGame() {
         session.setGameState(GameState.PAUSE);
-        // ?? showPauseMenu();
     }
 
     public void resumeGame() {
@@ -110,7 +109,8 @@ public class GameController {
             if (newCell.hasItem() && player.canTakeItem()) {
                 Item item = newCell.getItem();
                 player.getBackpack().addItem(item);
-                System.out.println("Вы подобрали: " + item);
+                String itemName = getItemDisplayName(item);
+                session.addLog("Вы подобрали: " + itemName);
 
                 newCell.setItem(null);
             }
@@ -132,13 +132,6 @@ public class GameController {
         System.out.println("r - Начать заново");
         System.out.println("m - Главное меню");
         System.out.println("q - Выйти из игры");
-    }
-
-    private void showInventory() {
-        System.out.println("=== ИНВЕНТАРЬ ===");
-        session.getPlayer().getBackpack().getItems().forEach(item ->
-                System.out.println("- " + item.getType() + " " + item.getSubType())
-        );
     }
 
     private void handlePauseMenuInput(char input) {
@@ -179,11 +172,9 @@ public class GameController {
             case 'd' -> movePlayer(Directions.RIGHT);
             case 'p' -> pauseGame();
 //            case 'p', 'q' -> pauseGame();
-            case 'r' -> restartGame();
-            case 'h' -> useItem(ItemType.WEAPON);
-            case 'j' -> useItem(ItemType.FOOD);
-            case 'k' -> useItem(ItemType.ELIXIR);
-            case 'e' -> useItem(ItemType.SCROLL);
+            case '^' -> session.getPlayer().selectPreviousItem();
+            case 'v' -> session.getPlayer().selectNextItem();
+            case 'e' -> useSelectedItem();
             default -> {}
         }
         checkLevelCompletion();
@@ -194,63 +185,24 @@ public class GameController {
 
     }
 
-    private void useItem(ItemType type) {
-        List<Item> items = session.getPlayer().getBackpack().getItems().stream()
-                .filter(item -> item.getType() == type)
-                .toList();
-        if (items.isEmpty()) {
-            System.out.println("Нет предметов этого типа.");
+    private void useSelectedItem() {
+        Item item = session.getPlayer().getSelectedItem();
+
+        if (item == null) {
+            session.addLog("Инвентарь пуст!");
             return;
         }
-        System.out.println("Выберите предмет (" + (type == ItemType.WEAPON ? "0-" : "1-") + items.size() + "):");
-        for (int i = 0; i < items.size(); i++) {
-            System.out.println((i + 1) + ": " + items.get(i));
-        }
-        if (type == ItemType.WEAPON) {
-            System.out.println("0: Убрать оружие из рук");
-        }
 
-        int choice;
-        do {
-            String playerInput = scanner.nextLine();
-            if (playerInput.isBlank()) {
-                System.out.println("Некорректный ввод. Попробуйте снова.");
-                choice = -1;
-                continue;
-            }
-            try {
-                choice = Integer.parseInt(playerInput);
-            } catch (NumberFormatException e) {
-                System.out.println("Некорректный ввод. Попробуйте снова.");
-                choice = -1;
-            }
-        } while (choice < 0 || choice > items.size());
 
-        if (type == ItemType.WEAPON) {
-            if (choice == 0) {
-                if (session.getPlayer().getCurrentWeapon() != null) {
-                    // нужно получить List<Cell> cells
-                    session.getPlayer().getCurrentWeapon().unequip(Arrays.stream(session.getCurrentLevel().getGrid())
-                            .flatMap(Arrays::stream)
-                            .toList() ,session.getPlayer());
-                    System.out.println("Оружие снято.");
-                } else {
-                    System.out.println("Оружие не экипировано.");
-                }
-            } else {
-                Item item = items.get(choice - 1);
-                if (item instanceof EquippableItem) {
-                    ((EquippableItem) item).equip(session.getPlayer());
-                }
-            }
-        } else {
-            if (choice >= 1) {
-                Item item = items.get(choice - 1);
-                if (item instanceof UsableItem) {
-                    ((UsableItem) item).use(session.getPlayer());
-                }
-            }
+        // Используем предмет в зависимости от типа
+        switch (item.getType()) {
+            case WEAPON -> session.getPlayer().equip((Weapon) item, session.getCurrentLevel().getGrid());
+            case FOOD ->session.getPlayer().use((Food) item);
+            case ELIXIR -> session.getPlayer().use((Elixir) item);
+            case SCROLL -> session.getPlayer().use((Scroll) item);
+            case TREASURE -> session.addLog("Сокровище нельзя использовать");
         }
+        session.getPlayer().getBackpack().removeItem(item);
     }
     public void checkLevelCompletion() {
         Position playerPos = session.getPlayer().getPosition();
@@ -260,6 +212,26 @@ public class GameController {
             System.out.println("Вы прошли уровень!");
             nextLevel();
         }
+    }
+
+    private String getItemDisplayName(Item item) {
+        return switch (item.getSubType()) {
+            case GOLD_COINS -> "Золотые монеты";
+            case SILVER_BARS -> "Серебряные слитки";
+            case DIAMOND -> "Алмаз";
+            case BREAD -> "Хлеб";
+            case APPLE -> "Яблоко";
+            case MEAT -> "Мясо";
+            case HEALTH_ELIXIR -> "Эликсир здоровья";
+            case STRENGTH_ELIXIR -> "Эликсир силы";
+            case AGILITY_ELIXIR -> "Эликсир ловкости";
+            case HEALTH_SCROLL -> "Свиток здоровья";
+            case STRENGTH_SCROLL -> "Свиток силы";
+            case AGILITY_SCROLL -> "Свиток ловкости";
+            case SWORD -> "Меч";
+            case DAGGER -> "Кинжал";
+            case STAFF -> "Посох";
+        };
     }
 
 

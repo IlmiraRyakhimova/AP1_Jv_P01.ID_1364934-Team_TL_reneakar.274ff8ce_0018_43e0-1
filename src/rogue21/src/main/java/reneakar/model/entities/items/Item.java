@@ -27,7 +27,4 @@ public abstract class Item {
     public ItemSubType getSubType() {
         return subType;
     }
-
-
-
 }
