@@ -137,17 +137,8 @@ public class GameController {
     private void showInventory() {
         System.out.println("=== ИНВЕНТАРЬ ===");
         session.getPlayer().getBackpack().getItems().forEach(item ->
-                System.out.println("- " + item.getType())
+                System.out.println("- " + item.getType() + " " + item.getSubType())
         );
-    }
-
-    private void showCharacterStats() {
-        Player player = session.getPlayer();
-        System.out.println("=== ХАРАКТЕРИСТИКИ ===");
-        System.out.println("Здоровье: " + player.getCurrentHealth() + "/" + player.getMaxHealth());
-        System.out.println("Сила: " + player.getStrength());
-        System.out.println("Ловкость: " + player.getAgility());
-        System.out.println("Уровень: " + session.getCurrentLevelNumber());
     }
 
     private void handlePauseMenuInput(char input) {
@@ -190,12 +181,11 @@ public class GameController {
 //            case 'p', 'q' -> pauseGame();
             case 'r' -> restartGame();
             case 'i' -> showInventory();
-            case 'c' -> showCharacterStats();
             case 'h' -> useItem(ItemType.WEAPON);
             case 'j' -> useItem(ItemType.FOOD);
             case 'k' -> useItem(ItemType.ELIXIR);
             case 'e' -> useItem(ItemType.SCROLL);
-            default -> System.out.println("Неизвестная команда. Нажмите 'p' для помощи.");
+            default -> {}
         }
         checkLevelCompletion();
 

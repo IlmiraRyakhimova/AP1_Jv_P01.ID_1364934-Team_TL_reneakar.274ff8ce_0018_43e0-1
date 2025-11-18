@@ -14,6 +14,7 @@ import reneakar.model.entities.items.Item;
 import reneakar.model.entities.items.Treasure;
 import reneakar.model.enums.CellType;
 import reneakar.model.enums.EnemyType;
+import reneakar.model.enums.GameState;
 import reneakar.model.enums.ItemType;
 import reneakar.model.valueobjects.Position;
 
@@ -21,13 +22,13 @@ public class MainScreen extends GameScreen {
   // Размеры игрового поля (фиксированные)
   private static final int GAME_WIDTH = 80;
   private static final int GAME_HEIGHT = 24;
-  
+
   // Вычисляем смещения для центрирования
   private static final int OFFSET_X = (WIDTH - GAME_WIDTH) / 2;
   private static final int OFFSET_Y = (HEIGHT - GAME_HEIGHT) / 2;
-  
+
   private static final int STATUS_BAR_Y = OFFSET_Y + GAME_HEIGHT + 4;
-  
+
   public MainScreen(Screen screen, TextGraphics tg) {
     super(screen, tg);
   }
@@ -56,35 +57,63 @@ public class MainScreen extends GameScreen {
     Player player = session.getPlayer();
 
     clearScreen();
+    drawInstructions();
     drawGrid(grid, player);
     drawStatusBar(session);
-    
+    if (session.getGameState() == GameState.PAUSE) drawPause(grid);
+
     try {
       screen.refresh();
     } catch (IOException e) {
       System.out.println(e);
     }
   }
-  
+
+  private void drawInstructions() {
+    String instructions =
+        "WASD - Движение. P - пауза. I - инвентарь. Q - выход. R - начать заново.";
+    printText(OFFSET_X, 4, COLOR_WHITE, COLOR_BLACK, instructions);
+  }
+
+  private void drawPause(Cell[][] grid) {
+    final int HEIGHT = grid.length;
+    final int WIDTH = grid[0].length;
+
+    final int PAUSE_LAYOUT = WIDTH / 5;
+    final int PAUSE_GAP = 4;
+
+    for (int y = PAUSE_GAP; y < HEIGHT - PAUSE_GAP; ++y) {
+      for (int x = PAUSE_LAYOUT; x < PAUSE_LAYOUT * 2; ++x) {
+        printText(x + OFFSET_X, y + OFFSET_Y, COLOR_WHITE, COLOR_WHITE, String.valueOf('#'));
+      }
+    }
+
+    for (int y = PAUSE_GAP; y < HEIGHT - PAUSE_GAP; ++y) {
+      for (int x = PAUSE_LAYOUT * 3; x < PAUSE_LAYOUT * 4; ++x) {
+        printText(x + OFFSET_X, y + OFFSET_Y, COLOR_WHITE, COLOR_WHITE, String.valueOf('#'));
+      }
+    }
+  }
+
   private void drawGrid(Cell[][] grid, Player player) {
     int height = Math.min(grid.length, GAME_HEIGHT);
     int width = Math.min(grid[0].length, GAME_WIDTH);
-    
+
     for (int y = 0; y < height; y++) {
       for (int x = 0; x < width; x++) {
         Cell cell = grid[y][x];
         Position cellPos = cell.getPosition();
-        
+
         // Проверяем, находится ли игрок на этой клетке
         if (player.getPosition().equals(cellPos)) {
           printText(x + OFFSET_X, y + OFFSET_Y, COLOR_YELLOW, COLOR_BLACK, "@");
           continue;
         }
-        
+
         // Определяем что отрисовывать
         char symbol = ' ';
         TextColor color = COLOR_WHITE;
-        
+
         // Приоритет: occupant (враги) > предметы > статичные объекты
         if (cell.hasOccupant()) {
           Character occupant = cell.getOccupant();
@@ -101,12 +130,12 @@ public class MainScreen extends GameScreen {
           symbol = getCellTypeSymbol(cell.getType());
           color = getCellTypeColor(cell.getType());
         }
-        
+
         printText(x + OFFSET_X, y + OFFSET_Y, color, COLOR_BLACK, String.valueOf(symbol));
       }
     }
   }
-  
+
   private char getEnemySymbol(EnemyType type) {
     return switch (type) {
       case ZOMBIE -> 'Z';
@@ -116,7 +145,7 @@ public class MainScreen extends GameScreen {
       case SNAKEMAGE -> 'S';
     };
   }
-  
+
   private TextColor getEnemyColor(EnemyType type) {
     return switch (type) {
       case ZOMBIE -> COLOR_GREEN;
@@ -126,7 +155,7 @@ public class MainScreen extends GameScreen {
       case SNAKEMAGE -> COLOR_PURPLE;
     };
   }
-  
+
   private char getItemSymbol(ItemType type) {
     return switch (type) {
       case TREASURE -> '$';
@@ -136,7 +165,7 @@ public class MainScreen extends GameScreen {
       case WEAPON -> ')';
     };
   }
-  
+
   private TextColor getItemColor(ItemType type) {
     return switch (type) {
       case TREASURE -> COLOR_YELLOW;
@@ -146,7 +175,7 @@ public class MainScreen extends GameScreen {
       case WEAPON -> COLOR_ORANGE;
     };
   }
-  
+
   private char getCellTypeSymbol(CellType type) {
     return switch (type) {
       case WALL -> '#';
@@ -157,7 +186,7 @@ public class MainScreen extends GameScreen {
       default -> ' ';
     };
   }
-  
+
   private TextColor getCellTypeColor(CellType type) {
     return switch (type) {
       case WALL -> COLOR_GREY;
@@ -168,11 +197,11 @@ public class MainScreen extends GameScreen {
       default -> COLOR_BLACK;
     };
   }
-  
+
   private void drawStatusBar(GameSession session) {
     Player player = session.getPlayer();
     int levelNum = session.getCurrentLevelNumber();
-    
+
     // Подсчитываем общее количество золота из сокровищ в рюкзаке
     int totalGold = 0;
     for (Item item : player.getBackpack().getItems()) {
@@ -180,21 +209,21 @@ public class MainScreen extends GameScreen {
         totalGold += ((Treasure) item).getValue();
       }
     }
-    
+
     // Формируем строку статуса
-    String status = String.format(
-      "Уровень: %d | HP: %d/%d | Золото: %d | Сила: %d | Ловкость: %d",
-      levelNum,
-      player.getCurrentHealth(),
-      player.getMaxHealth(),
-      totalGold,
-      player.getStrength(),
-      player.getAgility()
-    );
-    
+    String status =
+        String.format(
+            "Уровень: %d | HP: %d/%d | Золото: %d | Сила: %d | Ловкость: %d",
+            levelNum,
+            player.getCurrentHealth(),
+            player.getMaxHealth(),
+            totalGold,
+            player.getStrength(),
+            player.getAgility());
+
     // Отрисовываем статус-бар
     printText(OFFSET_X, STATUS_BAR_Y, COLOR_WHITE, COLOR_BLACK, status);
-    
+
     // Отрисовываем HP с цветом в зависимости от процента здоровья
     double healthPercent = (double) player.getCurrentHealth() / player.getMaxHealth();
     TextColor hpColor;
@@ -205,13 +234,14 @@ public class MainScreen extends GameScreen {
     } else {
       hpColor = COLOR_GREEN;
     }
-    
+
     String hpText = String.format("HP: %d/%d", player.getCurrentHealth(), player.getMaxHealth());
     printText(OFFSET_X + 13, STATUS_BAR_Y, hpColor, COLOR_BLACK, hpText);
   }
-  
+
   /**
    * Ожидает ввод с клавиатуры и возвращает нажатую клавишу
+   *
    * @return KeyStroke или null при ошибке
    */
   public KeyStroke waitForInput() {
