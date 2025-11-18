@@ -12,13 +12,13 @@ import reneakar.model.entities.behaviors.UsableItem;
 import reneakar.model.entities.items.Item;
 import reneakar.model.enums.CellType;
 import reneakar.model.enums.Directions;
+import reneakar.model.enums.GameState;
 import reneakar.model.enums.ItemType;
 import reneakar.model.valueobjects.Position;
-import reneakar.model.enums.GameState;
 
 public class GameController {
-    private GameSession session;
     private final Scanner scanner = new Scanner(System.in);
+    private GameSession session;
 
     public GameController(GameSession session) {
         this.session = session;
@@ -31,7 +31,6 @@ public class GameController {
     public void startGame() {
         if (session != null) {
             session.setGameState(GameState.PLAYING);
-            session.getCurrentLevel().printLevel();
         }
     }
 
@@ -75,7 +74,7 @@ public class GameController {
     }
 
     private void restartGame() {
-        this.session = new GameSession(new Player(new Position(0, 0), 100, 100, 10, 15));
+        this.session = new GameSession();
         startGame();
     }
 
@@ -108,10 +107,6 @@ public class GameController {
 //                System.out.println("Вы подобрали: " + item);
 //            }
         }
-
-
-
-
     }
 
     private void showPauseMenu() {
@@ -166,7 +161,6 @@ public class GameController {
 
     public void handleInput(char input) {
         input = Character.toLowerCase(input);
-
         if (session.getGameState() == GameState.PAUSE) {
             handlePauseMenuInput(input);
             return;
@@ -259,7 +253,7 @@ public class GameController {
     }
     public void checkLevelCompletion() {
         Position playerPos = session.getPlayer().getPosition();
-        Cell currentCell = session.getCurrentLevel().getGrid()[playerPos.x()][playerPos.y()];
+        Cell currentCell = session.getCurrentLevel().getGrid()[playerPos.y()][playerPos.x()];
 
         if(currentCell.getType() == CellType.EXITLEVEL) {
             System.out.println("Вы прошли уровень!");

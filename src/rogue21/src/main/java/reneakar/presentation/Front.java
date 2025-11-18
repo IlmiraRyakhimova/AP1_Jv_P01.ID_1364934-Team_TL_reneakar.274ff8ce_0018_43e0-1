@@ -2,12 +2,14 @@ package reneakar.presentation;
 
 import java.io.IOException;
 
+import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 
+import reneakar.model.GameSession;
 import reneakar.presentation.screens.DeathScreen;
 import reneakar.presentation.screens.GameScreen;
 import reneakar.presentation.screens.InventeryScreen;
@@ -32,7 +34,10 @@ public class Front {
 
     public void startFront() {
         try {
-            terminal = new DefaultTerminalFactory().createTerminal();
+            DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory();
+            terminalFactory.setInitialTerminalSize(new TerminalSize(120, 36));
+            
+            terminal = terminalFactory.createTerminal();
             screen = new TerminalScreen(terminal);
             screen.startScreen();
             tg = screen.newTextGraphics();
@@ -116,6 +121,43 @@ public class Front {
         } catch (IOException e) {
             System.out.println(e);
             return -1;
+        }
+    }
+
+    public void updateMainScreen(GameSession session) {
+        if (currentScreen instanceof MainScreen) {
+            ((MainScreen) currentScreen).render(session);
+        }
+    }
+    
+    /**
+     * Ожидает ввод игрока и преобразует KeyStroke в символ команды
+     * @return символ команды (w, a, s, d, p, i, h, j, k, e, q) или '\0' при ошибке
+     */
+    public char waitForGameInput() {
+        if (!(currentScreen instanceof MainScreen)) {
+            return '\0';
+        }
+        
+        MainScreen mainScreen = (MainScreen) currentScreen;
+        com.googlecode.lanterna.input.KeyStroke keyStroke = mainScreen.waitForInput();
+        
+        if (keyStroke == null) {
+            return '\0';
+        }
+        
+        // Преобразуем KeyStroke в символ команды
+        switch (keyStroke.getKeyType()) {
+            case Character:
+                char ch = keyStroke.getCharacter();
+                // Возвращаем символ в нижнем регистре для единообразия
+                return Character.toLowerCase(ch);
+                
+            case Escape:
+                return 'q'; // Escape = выход
+                
+            default:
+                return '\0'; // Неизвестная клавиша
         }
     }
 }

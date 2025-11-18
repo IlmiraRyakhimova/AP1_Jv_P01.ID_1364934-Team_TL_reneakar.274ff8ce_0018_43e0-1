@@ -42,6 +42,10 @@ public class Level {
     buildLevel(connectorName);
   }
 
+  public Player getPlayer() {
+    return player;
+  }
+
   public Cell[][] getGrid() {
     return grid;
   }

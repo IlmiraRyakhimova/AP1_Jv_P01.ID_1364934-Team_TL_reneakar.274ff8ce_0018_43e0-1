@@ -5,25 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ae0516dc-388d-4451-b286-55e74e736c63" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/controller/GameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/controller/GameController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Corridor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Corridor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/controller/MenuController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/controller/MenuController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/GameSession.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/GameSession.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Level.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Level.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Room.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Room.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Sector.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Sector.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Ogre.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Ogre.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/SnakeMage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/SnakeMage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Vampire.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Vampire.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Zombie.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Zombie.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/enums/Directions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/enums/Directions.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/algorithms/connectors/KruskalConnector.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/algorithms/connectors/KruskalConnector.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/algorithms/connectors/PrimConnector.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/algorithms/connectors/PrimConnector.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/CorridorBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/CorridorBuilder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/DoorPositioner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/DoorPositioner.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/GridRasterizer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/GridRasterizer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/utils/RogueUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/utils/RogueUtils.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/valueobjects/DoorInfo.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/valueobjects/Position.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/valueobjects/Position.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/PlayerSpawner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/PlayerSpawner.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/presentation/Front.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/presentation/Front.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/GameScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/GameScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/MainScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/MainScreen.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -47,6 +37,7 @@
     "Application.Main.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "spinnetc__sandbox",
     "kotlin-language-version-configured": "true",
@@ -93,7 +84,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1763404822884</updated>
-      <workItem from="1763404837203" duration="510000" />
+      <workItem from="1763404837203" duration="13380000" />
     </task>
     <servers />
   </component>

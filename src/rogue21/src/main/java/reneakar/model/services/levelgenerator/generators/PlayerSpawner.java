@@ -15,6 +15,6 @@ public class PlayerSpawner {
 
     Position absSpawnPosition = toAbsolute(sectors, startRoom, spawnPosition);
 
-    return new Player(absSpawnPosition, 1, 1, 1, 1);
+    return new Player(absSpawnPosition, 100, 100, 10, 15);
   }
 }
