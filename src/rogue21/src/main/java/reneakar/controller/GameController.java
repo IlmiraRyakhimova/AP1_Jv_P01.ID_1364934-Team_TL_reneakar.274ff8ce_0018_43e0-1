@@ -1,6 +1,8 @@
 package reneakar.controller;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 import reneakar.datalayer.SaveManager;
@@ -95,9 +97,15 @@ public class GameController {
     }
 
     private void movePlayer(Directions direction) {
+        List<Cell> cells = new ArrayList<>();
+        Cell[][] grid = session.getCurrentLevel().getGrid();
+        for (Cell[] row : grid) {
+            cells.addAll(Arrays.asList(row));
+        }
+
         Player player = session.getPlayer();
         Position newPosition = direction.move(player.getPosition());
-        if (player.canMove(newPosition)) {
+    if (player.canMove(cells, newPosition)) {
             player.move(newPosition);
 //            Cell currentCell = session.getCurrentLevel().getGrid()[newPosition.getX()][newPosition.getY()];
 //            if (currentCell.hasItem()) {
@@ -231,7 +239,10 @@ public class GameController {
         if (type == ItemType.WEAPON) {
             if (choice == 0) {
                 if (session.getPlayer().getCurrentWeapon() != null) {
-                    session.getPlayer().getCurrentWeapon().unequip(session.getPlayer());
+                    // нужно получить List<Cell> cells
+                    session.getPlayer().getCurrentWeapon().unequip(Arrays.stream(session.getCurrentLevel().getGrid())
+                            .flatMap(Arrays::stream)
+                            .toList() ,session.getPlayer());
                     System.out.println("Оружие снято.");
                 } else {
                     System.out.println("Оружие не экипировано.");

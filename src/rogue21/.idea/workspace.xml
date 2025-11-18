@@ -7,13 +7,8 @@
     <list default="true" id="ae0516dc-388d-4451-b286-55e74e736c63" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/controller/GameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/controller/GameController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/controller/MenuController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/controller/MenuController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/GameSession.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/GameSession.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Level.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Level.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/PlayerSpawner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/PlayerSpawner.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/presentation/Front.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/presentation/Front.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/GameScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/GameScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/MainScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/MainScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/enums/Directions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/enums/Directions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/valueobjects/Position.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/valueobjects/Position.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -84,7 +79,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1763404822884</updated>
-      <workItem from="1763404837203" duration="13380000" />
+      <workItem from="1763404837203" duration="14879000" />
     </task>
     <servers />
   </component>
