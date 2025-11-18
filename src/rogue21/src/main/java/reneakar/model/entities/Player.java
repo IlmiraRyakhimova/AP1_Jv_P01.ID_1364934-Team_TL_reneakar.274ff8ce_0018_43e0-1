@@ -9,10 +9,13 @@ import reneakar.model.entities.items.Weapon;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
+import java.util.List;
+
 public class Player extends Character implements AttackerCharacter, MoveableCharacter {
     private int maxHealth;
     private final Backpack backpack;
     private Weapon currentWeapon;
+    private boolean sleeping = false; // змей-маг может усыпить игрока
 
     public Player(Position position, int maxHealth, int currentHealth, int agility, int strength) {
         super(position, currentHealth, agility, strength);
@@ -45,13 +48,9 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
         return this.backpack.addItem(item);
     }
 
-
-
     @Override
     public boolean canAttack(Character target) {
-        int subX = target.getPosition().x() - getPosition().x();
-        int subY = target.getPosition().y() - getPosition().y();
-        return -1 <= subX && subX <= 1 && -1 <= subY && subY <= 1;
+        return this.getPosition().isNeighborsWith(target.getPosition());
     }
 
     @Override
@@ -78,9 +77,13 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
         }
     }
 
-    // TODO: работа с координатамми?
     @Override
-    public boolean canMove(Position position) {
+    public boolean canMove(List<Cell> cells, Position position) {
+        for (Cell cell : cells) {
+            if (cell.getPosition().equals(position)) {
+                return cell.isPassable();
+            }
+        }
         return false;
     }
 
@@ -89,8 +92,18 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
         setPosition(position);
     }
 
-    // пустой, не нужен для игрока
     @Override
-    public void createMovePattern() {
+    public void step(List<Cell> cells, Position playerPosition) {
+        if (canMove(cells, playerPosition)) {
+            move(playerPosition);
+        }
+    }
+
+    public void sleep() {
+        this.sleeping = true;
+    }
+
+    public void unsleep() {
+        this.sleeping = false;
     }
 }

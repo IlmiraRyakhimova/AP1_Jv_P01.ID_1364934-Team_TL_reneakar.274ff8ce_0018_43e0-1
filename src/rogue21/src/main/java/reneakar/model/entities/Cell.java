@@ -51,7 +51,11 @@ public class Cell {
     return item;
   }
 
-  public void setItem(Item newItem) {
-    this.item = newItem;
-  }
+    public void setItem(Item newItem) {
+        this.item = newItem;
+    }
+
+    public boolean isNeighborsWith(Cell other) {
+        return this.getPosition().isNeighborsWith(other.getPosition());
+    }
 }

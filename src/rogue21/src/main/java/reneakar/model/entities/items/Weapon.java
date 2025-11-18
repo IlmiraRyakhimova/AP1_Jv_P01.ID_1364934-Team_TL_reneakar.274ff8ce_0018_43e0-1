@@ -1,10 +1,13 @@
 package reneakar.model.entities.items;
 
+import reneakar.model.entities.Cell;
 import reneakar.model.entities.Player;
 import reneakar.model.entities.behaviors.EquippableItem;
 import reneakar.model.enums.ItemSubType;
 import reneakar.model.enums.ItemType;
 import reneakar.model.valueobjects.Position;
+
+import java.util.List;
 
 public class Weapon extends Item implements EquippableItem {
     private final int strengthBonus;
@@ -32,21 +35,22 @@ public class Weapon extends Item implements EquippableItem {
     @Override
     public void equip(Player player) {
         player.getBackpack().removeItem(this);
-        if (player.getCurrentWeapon() != null) {
-            unequip(player);
-        }
         this.isEquipped = true;
         player.setCurrentWeapon(this);
     }
 
     @Override
-    public void unequip(Player player) {
+    public Position unequip(List<Cell> cells, Player player) {
         this.isEquipped = false;
         player.setCurrentWeapon(null);
         if (!player.pickItem(this)) {
-            // TODO: оружие падает на соседюнюю клетку
-            //      пока не очень понятно как просовывать размеры комнат в обекты
+            for (Cell cell : cells) {
+                if (cell.getPosition().isNeighborsWith(player.getPosition())) {
+                    return cell.getPosition();
+                }
+            }
         }
+        return null; // если нет клетки на которую можно скинуть оружие
     }
 }
 

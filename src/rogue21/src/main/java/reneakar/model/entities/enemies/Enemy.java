@@ -1,8 +1,13 @@
 package reneakar.model.entities.enemies;
 
+import reneakar.model.entities.Cell;
 import reneakar.model.entities.Character;
+import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
+import reneakar.model.entities.Cell;
+
+import java.util.List;
 
 
 // TODO: нужен рефакторинг поскольку некоторые функции имеют одинаковую логику по всех дочерних классах
@@ -10,6 +15,8 @@ import reneakar.model.valueobjects.Position;
 public abstract class Enemy extends Character {
     private EnemyType type;
     private int hostility;
+    private Directions direction;
+    private boolean chasing;
 
     public static final int MAX_MOVEMENTS = 10;
 
@@ -17,6 +24,8 @@ public abstract class Enemy extends Character {
         super(position, currentHealth, agility, strength);
         this.type = type;
         this.hostility = hostility;
+        this.direction = Directions.CURRENT;
+        this.chasing = false;
     }
 
     public int getHostility() {
@@ -33,5 +42,29 @@ public abstract class Enemy extends Character {
 
     public void setType(EnemyType newType) {
         this.type = newType;
+    }
+
+    public Directions getDirection() {
+        return this.direction;
+    }
+
+    public void setDirection(Directions direction) {
+        this.direction = direction;
+    }
+
+    public boolean isChasingPlayer() {
+        return chasing;
+    }
+
+    public void setChasingPlayer() {
+        this.chasing = true;
+    }
+
+    public Position followPattern(List<Cell> cells) {
+        return this.getPosition();
+    }
+
+    public Position chasingPlayer(List<Cell> cells, Position playerPosition) {
+        return this.getPosition();
     }
 }

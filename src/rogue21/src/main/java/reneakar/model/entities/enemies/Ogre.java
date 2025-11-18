@@ -1,13 +1,17 @@
 package reneakar.model.entities.enemies;
 
+import reneakar.model.entities.Cell;
 import reneakar.model.entities.Character;
 import reneakar.model.entities.Player;
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.MoveableCharacter;
+import reneakar.model.entities.enemies.algorithms.Graph;
 import reneakar.model.enums.CharScale;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
+
+import java.util.List;
 
 import static java.lang.Math.max;
 
@@ -22,9 +26,7 @@ public class Ogre extends Enemy implements AttackerCharacter, MoveableCharacter 
 
     @Override
     public boolean canAttack(Character target) {
-        int subX = target.getPosition().x() - getPosition().x();
-        int subY = target.getPosition().y() - getPosition().y();
-        return this.isEvenAttack() && -1 <= subX && subX <= 1 && -1 <= subY && subY <= 1;
+        return this.getPosition().isNeighborsWith(target.getPosition());
     }
 
     @Override
@@ -43,7 +45,12 @@ public class Ogre extends Enemy implements AttackerCharacter, MoveableCharacter 
     }
 
     @Override
-    public boolean canMove(Position position) {
+    public boolean canMove(List<Cell> cells, Position position) {
+        for (Cell cell : cells) {
+            if (cell.getPosition().equals(position)) {
+                return cell.isPassable();
+            }
+        }
         return false;
     }
 
@@ -53,15 +60,46 @@ public class Ogre extends Enemy implements AttackerCharacter, MoveableCharacter 
     }
 
     @Override
-    public void createMovePattern() {
-        for (int i = 0; i < MAX_MOVEMENTS; ++i) {
-            Directions direction = Directions.getRandom();
-            // огр ходит на 2 клетки вперед
-            Position newPosition = direction.move(direction.move(getPosition()));
-            if (canMove(newPosition)) {
-                move(newPosition);
+    public void step(List<Cell> cells, Position playerPosition) {
+        Position newPosition;
+        if (!this.isChasingPlayer()) {
+            newPosition = followPattern(cells);
+        } else {
+            newPosition = chasingPlayer(cells, playerPosition);
+            if (newPosition == null) {
+                newPosition = this.getPosition();
             }
         }
+        move(newPosition);
+    }
+
+    // TODO: огр двигается на 2 клетки вперед
+    @Override
+    public Position chasingPlayer(List<Cell> cells, Position playerPosition) {
+        Graph cellsGraph = new Graph(cells);
+        Cell playerCell = null, thisCell = null;
+        for (Cell cell : cells) {
+            if (cell.getPosition().equals(playerPosition)) {
+                playerCell = cell;
+            }
+            if (cell.getPosition().equals(this.getPosition())) {
+                thisCell = cell;
+            }
+        }
+
+        List<Cell> path = cellsGraph.getPath(thisCell, playerCell);
+        return path.get(2).getPosition();
+    }
+
+    @Override
+    public Position followPattern(List<Cell> cells) {
+        Directions newDirection = Directions.getRandom();
+        Position newPosition = newDirection.move(newDirection.move(getPosition()));
+        if (canMove(cells, newPosition)) {
+            this.setDirection(newDirection);
+            return newPosition;
+        }
+        return this.getPosition();
     }
 
     public boolean isEvenAttack() {
