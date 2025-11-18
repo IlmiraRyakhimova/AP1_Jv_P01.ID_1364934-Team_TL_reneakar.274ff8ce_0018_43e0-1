@@ -106,4 +106,8 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
     public void unsleep() {
         this.sleeping = false;
     }
+
+    public boolean canTakeItem() {
+        return backpack.getSize() != backpack.getCapacity();
+    }
 }

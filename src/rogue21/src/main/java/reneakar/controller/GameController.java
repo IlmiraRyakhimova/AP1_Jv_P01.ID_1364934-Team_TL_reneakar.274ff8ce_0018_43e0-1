@@ -107,7 +107,7 @@ public class GameController {
         Position newPosition = direction.move(player.getPosition());
     if (player.canMove(cells, newPosition)) {
             Cell newCell = grid[newPosition.y()][newPosition.x()];
-            if (newCell.hasItem()) {
+            if (newCell.hasItem() && player.canTakeItem()) {
                 Item item = newCell.getItem();
                 player.getBackpack().addItem(item);
                 System.out.println("Вы подобрали: " + item);
