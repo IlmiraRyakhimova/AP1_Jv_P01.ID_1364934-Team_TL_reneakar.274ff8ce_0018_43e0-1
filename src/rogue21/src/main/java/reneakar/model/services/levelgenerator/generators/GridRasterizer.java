@@ -67,8 +67,8 @@ public class GridRasterizer {
   }
 
   public void applyItems(Cell[][] grid, ArrayList<Item> items) {
-    final int WIDTH = grid[0].length;
     final int HEIGHT = grid.length;
+    final int WIDTH = grid[0].length;
 
     // Просто проходим по списку предметов и устанавливаем их в клетки
     for (Item item : items) {

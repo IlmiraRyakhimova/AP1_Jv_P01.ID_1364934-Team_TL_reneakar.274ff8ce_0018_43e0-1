@@ -6,6 +6,7 @@ import java.util.Random;
 import reneakar.model.entities.Cell;
 import reneakar.model.entities.Room;
 import reneakar.model.entities.Sector;
+import reneakar.model.enums.CellType;
 import reneakar.model.enums.WallSide;
 import reneakar.model.valueobjects.Position;
 
@@ -46,7 +47,9 @@ public class RogueUtils {
     List<Cell> cells = room.getCells();
     List<Cell> emptyCells = new ArrayList<>();
 
-    for (Cell cell : cells) if (cell.isPassable()) emptyCells.add(cell);
+    for (Cell cell : cells)
+      if (cell.isPassable() && cell.getType() != CellType.DOOR && !cell.hasItem())
+        emptyCells.add(cell);
 
     Random rd = new Random();
 

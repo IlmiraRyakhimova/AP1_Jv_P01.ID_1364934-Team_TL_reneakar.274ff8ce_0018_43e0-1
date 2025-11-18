@@ -8,7 +8,7 @@ import com.googlecode.lanterna.screen.Screen;
 public abstract class GameScreen {
     protected static final TextColor COLOR_WHITE = new TextColor.RGB(255, 255, 255);
     protected static final TextColor COLOR_BLACK = new TextColor.RGB(0, 0, 0);
-    protected static final TextColor COLOR_GREY = new TextColor.RGB(180, 180, 180);
+    protected static final TextColor COLOR_GREY = new TextColor.RGB(150, 150, 150);
     protected static final TextColor COLOR_PURPLE = new TextColor.RGB(255, 0, 255);
     protected static final TextColor COLOR_YELLOW = new TextColor.RGB(255, 255, 0);
     protected static final TextColor COLOR_LIGHT_GRAY = new TextColor.RGB(192, 192, 192);

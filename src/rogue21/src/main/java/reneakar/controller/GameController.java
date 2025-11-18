@@ -106,14 +106,15 @@ public class GameController {
         Player player = session.getPlayer();
         Position newPosition = direction.move(player.getPosition());
     if (player.canMove(cells, newPosition)) {
+            Cell newCell = grid[newPosition.y()][newPosition.x()];
+            if (newCell.hasItem()) {
+                Item item = newCell.getItem();
+                player.getBackpack().addItem(item);
+                System.out.println("Вы подобрали: " + item);
+
+                newCell.setItem(null);
+            }
             player.move(newPosition);
-//            Cell currentCell = session.getCurrentLevel().getGrid()[newPosition.getX()][newPosition.getY()];
-//            if (currentCell.hasItem()) {
-//                Item item = currentCell.getItem();
-//                player.getBackpack().addItem(item);
-//                currentCell.setItem(null);
-//                System.out.println("Вы подобрали: " + item);
-//            }
         }
     }
 

@@ -16,7 +16,7 @@ public class Cell {
   }
 
   public boolean isPassable() {
-    return type != CellType.WALL && type != CellType.DOOR && !hasOccupant() && !hasItem();
+    return type != CellType.WALL && type != CellType.NULL && !hasOccupant();
   }
 
   public boolean hasItem() {
