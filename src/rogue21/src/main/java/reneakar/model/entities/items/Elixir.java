@@ -17,6 +17,11 @@ public class Elixir extends Item implements UsableItem {
     int tempStrengthEffect;
 
     CharType tempType;
+
+    public CharType getTempType() {
+        return tempType;
+    }
+
     int timer;
 
     public Elixir(Position position, ItemSubType subType, int tempMaxHealthEffect, int tempAgilityEffect, int tempStrengthEffect, int duration, CharType tempType) {
@@ -51,14 +56,14 @@ public class Elixir extends Item implements UsableItem {
         int index = ThreadLocalRandom.current().nextInt(characteristics.length);
         tempType = characteristics[index];
         switch (characteristics[index]) {
-            case MAXHEALTH: {
+            case MAXHEALTH -> {
                 player.setMaxHealth(player.getMaxHealth() + tempMaxHealthEffect);
                 player.setCurrentHealth(player.getCurrentHealth() + tempMaxHealthEffect);
             }
-            case AGILITY: {
+            case AGILITY -> {
                 player.setAgility(player.getAgility() + tempAgilityEffect);
             }
-            case STRENGTH: {
+            case STRENGTH -> {
                 player.setStrength(player.getStrength() + tempStrengthEffect);
             }
         }
@@ -73,12 +78,15 @@ public class Elixir extends Item implements UsableItem {
                 if (player.getCurrentHealth() <= 0) {
                     player.setCurrentHealth(CharScale.LOW.getScale());
                 }
+                break;
             }
             case AGILITY: {
                 player.setAgility(player.getAgility() - tempAgilityEffect);
+                break;
             }
             case STRENGTH: {
                 player.setStrength(player.getStrength() - tempStrengthEffect);
+                break;
             }
         }
         tempType = null;

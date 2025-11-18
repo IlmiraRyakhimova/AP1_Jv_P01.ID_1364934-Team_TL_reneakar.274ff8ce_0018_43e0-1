@@ -12,8 +12,7 @@ import reneakar.model.entities.Cell;
 import reneakar.model.entities.Character;
 import reneakar.model.entities.Player;
 import reneakar.model.entities.enemies.*;
-import reneakar.model.entities.items.Item;
-import reneakar.model.entities.items.Treasure;
+import reneakar.model.entities.items.*;
 import reneakar.model.enums.*;
 import reneakar.model.valueobjects.Position;
 
@@ -70,32 +69,126 @@ public class MainScreen extends GameScreen {
   }
 
   private void drawInventory(Backpack backpack) {
-    printText(WIDTH - OFFSET_X, OFFSET_Y, COLOR_WHITE, COLOR_BLACK, "Инвентарь:");
+    int invX = WIDTH - OFFSET_X + 2;
+    int invY = OFFSET_Y;
+    int invWidth = 24;
+    int invHeight = GAME_HEIGHT;
+
+    // Рисуем рамку инвентаря
+    drawInventoryBorder(invX, invY, invWidth, invHeight);
+
+    // Заголовок
+    String title = "┤ ИНВЕНТАРЬ ├";
+    printText(invX + (invWidth - title.length()) / 2, invY, COLOR_CYAN, COLOR_BLACK, title);
+
+    // Счётчик предметов
+    String counter = String.format("[%d/%d]", backpack.getSize(), backpack.getCapacity());
+    printText(invX + invWidth - counter.length() - 1, invY, COLOR_YELLOW, COLOR_BLACK, counter);
 
     List<Item> items = backpack.getItems();
-    int step = 2;
 
     if (items.isEmpty()) {
-      printText(WIDTH - OFFSET_X, HEIGHT / 3, COLOR_WHITE, COLOR_BLACK, "Тут пусто...");
-      printText(WIDTH - OFFSET_X, HEIGHT / 3 * 2, COLOR_WHITE, COLOR_BLACK, "Как у меня в желудке");
+      printText(invX + 3, invY + invHeight / 2 - 1, COLOR_GREY, COLOR_BLACK, "Рюкзак пуст...");
+      printText(invX + 2, invY + invHeight / 2, COLOR_GREY, COLOR_BLACK, "Как и мой желудок");
     } else {
-      for (int i = 0; i < items.size(); ++i) {
-        printText(
-            WIDTH - OFFSET_X,
-            OFFSET_Y + step + i * step,
-            COLOR_WHITE,
-            COLOR_BLACK,
-            String.valueOf(items.get(i)));
+      int currentY = invY + 2;
+
+      for (int i = 0; i < items.size() && currentY < invY + invHeight - 2; i++) {
+        Item item = items.get(i);
+
+        // Символ и цвет предмета
+        char symbol = getItemSymbol(item.getType());
+        TextColor color = getItemColor(item.getType());
+
+        // Рисуем иконку
+        printText(invX + 2, currentY, color, COLOR_BLACK, String.valueOf(symbol));
+
+        // Название типа
+        String itemName = getItemName(item);
+        printText(invX + 4, currentY, COLOR_WHITE, COLOR_BLACK, itemName);
+
+        // Дополнительная информация
+        String details = getItemDetails(item);
+        if (!details.isEmpty()) {
+          printText(invX + 3, currentY + 1, COLOR_LIGHT_GRAY, COLOR_BLACK, details);
+          currentY += 3;
+        } else {
+          currentY += 2;
+        }
       }
 
-      if (items.size() == backpack.getCapacity())
-        printText(
-            WIDTH - OFFSET_X,
-            OFFSET_Y + step + backpack.getCapacity() * step,
-            COLOR_RED,
-            COLOR_BLACK,
-            "ИНВЕНТАРЬ ПЕРЕПОЛНЕН!!");
+      // Предупреждение о переполнении
+      if (backpack.isFull()) {
+        printText(invX + 2, invY + invHeight - 2, COLOR_RED, COLOR_BLACK, "! ПЕРЕПОЛНЕН !");
+      }
     }
+  }
+
+  private void drawInventoryBorder(int x, int y, int width, int height) {
+    // Верхняя граница
+    printText(x, y, COLOR_CYAN, COLOR_BLACK, "┌" + "─".repeat(width - 2) + "┐");
+
+    // Боковые границы
+    for (int i = 1; i < height - 1; i++) {
+      printText(x, y + i, COLOR_CYAN, COLOR_BLACK, "│");
+      printText(x + width - 1, y + i, COLOR_CYAN, COLOR_BLACK, "│");
+    }
+
+    // Нижняя граница
+    printText(x, y + height - 1, COLOR_CYAN, COLOR_BLACK, "└" + "─".repeat(width - 2) + "┘");
+  }
+
+  private String getItemName(Item item) {
+    return switch (item.getSubType()) {
+      // Treasure subtypes
+      case GOLD_COINS -> "Золотые монеты";
+      case SILVER_BARS -> "Серебряные слитки";
+      case DIAMOND -> "Алмаз";
+
+      // Food subtypes
+      case BREAD -> "Хлеб";
+      case APPLE -> "Яблоко";
+      case MEAT -> "Мясо";
+
+      // Elixir subtypes
+      case HEALTH_ELIXIR -> "Эликсир здоровья";
+      case STRENGTH_ELIXIR -> "Эликсир силы";
+      case AGILITY_ELIXIR -> "Эликсир ловкости";
+
+      // Scroll subtypes
+      case HEALTH_SCROLL -> "Свиток здоровья";
+      case STRENGTH_SCROLL -> "Свиток силы";
+      case AGILITY_SCROLL -> "Свиток ловкости";
+
+      // Weapon subtypes
+      case SWORD -> "Меч";
+      case DAGGER -> "Кинжал";
+      case STAFF -> "Посох";
+    };
+  }
+
+  private String getItemDetails(Item item) {
+    if (item instanceof Treasure treasure) {
+      return String.format("+%d золота", treasure.getValue());
+    } else if (item instanceof Weapon weapon) {
+      return String.format(
+          "+%d сила%s", weapon.getStrengthBonus(), weapon.isEquipped() ? " [E]" : "");
+    } else if (item instanceof Food food) {
+      return String.format("+%d HP", food.getHealthRestore());
+    } else if (item instanceof Elixir elixir) {
+      return switch (elixir.getTempType()) {
+        case AGILITY -> "+" + elixir.getTempAgilityEffect() + " ловк.";
+        case MAXHEALTH -> "+" + elixir.getTempMaxHealthEffect() + " макс.HP";
+        case STRENGTH -> "+" + elixir.getTempStrengthEffect() + " сила";
+      };
+    } else if (item instanceof Scroll scroll) {
+        return switch (scroll.getCharType()) {
+            case AGILITY -> "+" + scroll.getAgilityEffect() + " ловк.";
+            case MAXHEALTH -> "+" + scroll.getMaxHealthEffect() + " макс.HP";
+            case STRENGTH -> "+" + scroll.getStrengthEffect() + " сила";
+        };
+    }
+    return "";
   }
 
   private void drawInstructions() {
