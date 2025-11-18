@@ -8,7 +8,7 @@ import reneakar.model.enums.ItemType;
 import reneakar.model.valueobjects.Position;
 
 public class Scroll extends Item implements UsableItem {
-    CharType type;
+    CharType charType;
     private int maxHealthEffect;
     private int agilityEffect;
     private int strengthEffect;
@@ -18,11 +18,11 @@ public class Scroll extends Item implements UsableItem {
         this.maxHealthEffect = maxHealthEffect;
         this.agilityEffect = agilityEffect;
         this.strengthEffect = strengthEffect;
-        this.type = type;
+        this.charType = type;
     }
 
     public CharType getCharType() {
-        return type;
+        return charType;
     }
 
     public int getMaxHealthEffect() {
@@ -44,17 +44,15 @@ public class Scroll extends Item implements UsableItem {
 
     @Override
     public void use(Player player) {
-        switch (type) {
+        switch (charType) {
             case MAXHEALTH -> {
                 player.setMaxHealth(player.getMaxHealth() + maxHealthEffect);
                 player.setCurrentHealth(player.getCurrentHealth() + maxHealthEffect);
             }
-            case AGILITY -> {
+            case AGILITY ->
                 player.setAgility(player.getAgility() + agilityEffect);
-            }
-            case STRENGTH -> {
+            case STRENGTH ->
                 player.setStrength(player.getStrength() + strengthEffect);
-            }
         }
     }
 }

@@ -12,7 +12,6 @@ import com.googlecode.lanterna.terminal.Terminal;
 import reneakar.model.GameSession;
 import reneakar.presentation.screens.DeathScreen;
 import reneakar.presentation.screens.GameScreen;
-import reneakar.presentation.screens.InventeryScreen;
 import reneakar.presentation.screens.StartScreen;
 import reneakar.presentation.screens.MainScreen;
 
@@ -25,7 +24,6 @@ public class Front {
     private TextGraphics tg;
     private StartScreen startScreen;
     private MainScreen mainScreen;
-    private InventeryScreen inventeryScreen;
     private DeathScreen deathScreen;
     private GameScreen currentScreen;
 
@@ -61,7 +59,6 @@ public class Front {
     private void initScreens() {
         startScreen = new StartScreen(screen, tg);
         mainScreen = new MainScreen(screen, tg);
-        inventeryScreen = new InventeryScreen(screen, tg);
         deathScreen = new DeathScreen(screen, tg);
     }
 
@@ -73,8 +70,6 @@ public class Front {
             case MAIN:
                 currentScreen = mainScreen;
                 break;
-            case INVENTORY:
-                currentScreen = inventeryScreen;
             case DEATH:
                 currentScreen = deathScreen;
         }

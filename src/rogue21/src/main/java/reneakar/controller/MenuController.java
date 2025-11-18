@@ -50,6 +50,9 @@ public class MenuController {
     GameController gameController = new GameController(session);
 
     runGameLoop(gameController);
+    
+    // Возвращаемся в главное меню после выхода из игры
+    front.showScreen(Front.ScreenType.START);
   }
 
   private void loadGame() {
@@ -68,6 +71,9 @@ public class MenuController {
       System.out.println();
 
       runGameLoop(gameController);
+      
+      // Возвращаемся в главное меню после выхода из игры
+      front.showScreen(Front.ScreenType.START);
 
     } catch (IOException e) {
       System.out.println("Ошибка загрузки: " + e.getMessage());
@@ -129,10 +135,6 @@ public class MenuController {
 
       if (gameController.getSession().getPlayer().getCurrentHealth() <= 0) {
         gameController.endGame(false);
-        break;
-      }
-
-      if (gameController.getSession().getGameState() == GameState.MENU) {
         break;
       }
     }
