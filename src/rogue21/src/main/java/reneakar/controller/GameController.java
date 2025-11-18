@@ -180,7 +180,6 @@ public class GameController {
             case 'p' -> pauseGame();
 //            case 'p', 'q' -> pauseGame();
             case 'r' -> restartGame();
-            case 'i' -> showInventory();
             case 'h' -> useItem(ItemType.WEAPON);
             case 'j' -> useItem(ItemType.FOOD);
             case 'k' -> useItem(ItemType.ELIXIR);

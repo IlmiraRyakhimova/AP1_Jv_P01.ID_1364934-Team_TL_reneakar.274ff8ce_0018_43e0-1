@@ -5,17 +5,16 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.screen.Screen;
 import java.io.IOException;
+import java.util.List;
 import reneakar.model.GameSession;
+import reneakar.model.entities.Backpack;
 import reneakar.model.entities.Cell;
 import reneakar.model.entities.Character;
 import reneakar.model.entities.Player;
 import reneakar.model.entities.enemies.*;
 import reneakar.model.entities.items.Item;
 import reneakar.model.entities.items.Treasure;
-import reneakar.model.enums.CellType;
-import reneakar.model.enums.EnemyType;
-import reneakar.model.enums.GameState;
-import reneakar.model.enums.ItemType;
+import reneakar.model.enums.*;
 import reneakar.model.valueobjects.Position;
 
 public class MainScreen extends GameScreen {
@@ -60,12 +59,42 @@ public class MainScreen extends GameScreen {
     drawInstructions();
     drawGrid(grid, player);
     drawStatusBar(session);
+    drawInventory(player.getBackpack());
     if (session.getGameState() == GameState.PAUSE) drawPause(grid);
 
     try {
       screen.refresh();
     } catch (IOException e) {
       System.out.println(e);
+    }
+  }
+
+  private void drawInventory(Backpack backpack) {
+    printText(WIDTH - OFFSET_X, OFFSET_Y, COLOR_WHITE, COLOR_BLACK, "Инвентарь:");
+
+    List<Item> items = backpack.getItems();
+    int step = 2;
+
+    if (items.isEmpty()) {
+      printText(WIDTH - OFFSET_X, HEIGHT / 3, COLOR_WHITE, COLOR_BLACK, "Тут пусто...");
+      printText(WIDTH - OFFSET_X, HEIGHT / 3 * 2, COLOR_WHITE, COLOR_BLACK, "Как у меня в желудке");
+    } else {
+      for (int i = 0; i < items.size(); ++i) {
+        printText(
+            WIDTH - OFFSET_X,
+            OFFSET_Y + step + i * step,
+            COLOR_WHITE,
+            COLOR_BLACK,
+            String.valueOf(items.get(i)));
+      }
+
+      if (items.size() == backpack.getCapacity())
+        printText(
+            WIDTH - OFFSET_X,
+            OFFSET_Y + step + backpack.getCapacity() * step,
+            COLOR_RED,
+            COLOR_BLACK,
+            "ИНВЕНТАРЬ ПЕРЕПОЛНЕН!!");
     }
   }
 

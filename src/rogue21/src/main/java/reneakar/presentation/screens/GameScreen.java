@@ -18,8 +18,8 @@ public abstract class GameScreen {
     protected static final TextColor COLOR_CYAN = new TextColor.RGB(0, 255, 255);
     protected static final TextColor COLOR_ORANGE = new TextColor.RGB(255, 140, 0);
     
-    protected static final int WIDTH = 120;
-    protected static final int HEIGHT = 36;
+    public static final int WIDTH = 136;
+    public static final int HEIGHT = 36;
     
     protected Screen screen;
     protected TextGraphics tg;

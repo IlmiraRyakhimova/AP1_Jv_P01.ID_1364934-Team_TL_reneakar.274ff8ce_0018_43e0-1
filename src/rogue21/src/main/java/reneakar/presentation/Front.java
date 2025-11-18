@@ -16,6 +16,9 @@ import reneakar.presentation.screens.InventeryScreen;
 import reneakar.presentation.screens.StartScreen;
 import reneakar.presentation.screens.MainScreen;
 
+import static reneakar.presentation.screens.GameScreen.HEIGHT;
+import static reneakar.presentation.screens.GameScreen.WIDTH;
+
 public class Front {
     public enum ScreenType {
         START, MAIN, INVENTORY, DEATH
@@ -35,7 +38,7 @@ public class Front {
     public void startFront() {
         try {
             DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory();
-            terminalFactory.setInitialTerminalSize(new TerminalSize(120, 36));
+            terminalFactory.setInitialTerminalSize(new TerminalSize(WIDTH, HEIGHT));
             
             terminal = terminalFactory.createTerminal();
             screen = new TerminalScreen(terminal);
