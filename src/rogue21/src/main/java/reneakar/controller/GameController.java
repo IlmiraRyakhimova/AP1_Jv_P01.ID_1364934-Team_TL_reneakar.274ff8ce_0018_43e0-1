@@ -41,7 +41,6 @@ public class GameController {
 
     session.nextLevel();
     saveProgress();
-    session.getCurrentLevel().printLevel();
   }
 
   public void pauseGame() {
@@ -189,15 +188,12 @@ public class GameController {
     switch (item.getType()) {
       case WEAPON -> {
         Weapon weapon = (Weapon) item;
-        
+
         if (weapon.isEquipped()) {
           // Если оружие уже экипировано - снимаем его
           weapon.unequip(
-              Arrays.stream(session.getCurrentLevel().getGrid())
-                  .flatMap(Arrays::stream)
-                  .toList(),
-              session.getPlayer()
-          );
+              Arrays.stream(session.getCurrentLevel().getGrid()).flatMap(Arrays::stream).toList(),
+              session.getPlayer());
           session.addLog("Снято: " + getItemDisplayName(weapon));
         } else {
           // Иначе экипируем
@@ -222,22 +218,22 @@ public class GameController {
         int oldMaxHealth = session.getPlayer().getMaxHealth();
         int oldStrength = session.getPlayer().getStrength();
         int oldAgility = session.getPlayer().getAgility();
-        
+
         elixir.use(session.getPlayer());
-        
+
         session.addLog("Использовано: " + getItemDisplayName(elixir));
-        
+
         // Логируем изменения
         int healthDiff = session.getPlayer().getCurrentHealth() - oldHealth;
         int maxHealthDiff = session.getPlayer().getMaxHealth() - oldMaxHealth;
         int strengthDiff = session.getPlayer().getStrength() - oldStrength;
         int agilityDiff = session.getPlayer().getAgility() - oldAgility;
-        
+
         if (healthDiff > 0) session.addLog("Здоровье: +" + healthDiff);
         if (maxHealthDiff > 0) session.addLog("Макс. HP: +" + maxHealthDiff);
         if (strengthDiff > 0) session.addLog("Сила: +" + strengthDiff);
         if (agilityDiff > 0) session.addLog("Ловкость: +" + agilityDiff);
-        
+
         session.getPlayer().getBackpack().removeItem(item);
       }
       case SCROLL -> {
@@ -245,20 +241,20 @@ public class GameController {
         int oldMaxHealth = session.getPlayer().getMaxHealth();
         int oldStrength = session.getPlayer().getStrength();
         int oldAgility = session.getPlayer().getAgility();
-        
+
         scroll.use(session.getPlayer());
-        
+
         session.addLog("Использовано: " + getItemDisplayName(scroll));
-        
+
         // Логируем изменения
         int maxHealthDiff = session.getPlayer().getMaxHealth() - oldMaxHealth;
         int strengthDiff = session.getPlayer().getStrength() - oldStrength;
         int agilityDiff = session.getPlayer().getAgility() - oldAgility;
-        
+
         if (maxHealthDiff > 0) session.addLog("Макс. HP: +" + maxHealthDiff);
         if (strengthDiff > 0) session.addLog("Сила: +" + strengthDiff);
         if (agilityDiff > 0) session.addLog("Ловкость: +" + agilityDiff);
-        
+
         session.getPlayer().getBackpack().removeItem(item);
       }
       case TREASURE -> session.addLog("Сокровище нельзя использовать");
@@ -270,7 +266,7 @@ public class GameController {
     Cell currentCell = session.getCurrentLevel().getGrid()[playerPos.y()][playerPos.x()];
 
     if (currentCell.getType() == CellType.EXITLEVEL) {
-      System.out.println("Вы прошли уровень!");
+      session.addLog("Вы прошли уровень!");
       nextLevel();
     }
   }
@@ -294,36 +290,35 @@ public class GameController {
       case STAFF -> "Посох";
     };
   }
-  
+
   private void dropSelectedItem() {
     Item item = session.getPlayer().getSelectedItem();
-    
+
     if (item == null) {
       session.addLog("Нечего выбрасывать!");
       return;
     }
-    
+
     Position dropPos;
     Cell[][] grid = session.getCurrentLevel().getGrid();
-    
+
     if (item instanceof Weapon weapon) {
       // Для оружия используем специальный метод
-      dropPos = weapon.dropToGround(
-          Arrays.stream(grid).flatMap(Arrays::stream).toList(),
-          session.getPlayer()
-      );
-      
+      dropPos =
+          weapon.dropToGround(
+              Arrays.stream(grid).flatMap(Arrays::stream).toList(), session.getPlayer());
+
       // Оружие уже удалено из рюкзака в dropToGround()
     } else {
       // Для остальных предметов - просто ищем свободную клетку
       dropPos = findNearestFreeCell();
-      
+
       if (dropPos != null) {
         // Удаляем из рюкзака
         session.getPlayer().getBackpack().removeItem(item);
       }
     }
-    
+
     if (dropPos != null) {
       // Размещаем на карте
       grid[dropPos.y()][dropPos.x()].setItem(item);
@@ -332,33 +327,32 @@ public class GameController {
       session.addLog("Нет места для выбрасывания!");
     }
   }
-  
+
   private Position findNearestFreeCell() {
     Player player = session.getPlayer();
     Cell[][] grid = session.getCurrentLevel().getGrid();
-    
+
     // Проверяем соседние клетки
-    int[][] directions = {{0,1}, {1,0}, {0,-1}, {-1,0}};
-    
+    int[][] directions = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+
     for (int[] dir : directions) {
       int newX = player.getPosition().x() + dir[0];
       int newY = player.getPosition().y() + dir[1];
-      
-      if (newX >= 0 && newX < grid[0].length && 
-          newY >= 0 && newY < grid.length) {
+
+      if (newX >= 0 && newX < grid[0].length && newY >= 0 && newY < grid.length) {
         Cell cell = grid[newY][newX];
         if (!cell.hasItem() && cell.isPassable()) {
           return new Position(newX, newY);
         }
       }
     }
-    
+
     // Если нет свободной - под игроком
     Cell playerCell = grid[player.getPosition().y()][player.getPosition().x()];
     if (!playerCell.hasItem()) {
       return player.getPosition();
     }
-    
+
     return null;
   }
 }

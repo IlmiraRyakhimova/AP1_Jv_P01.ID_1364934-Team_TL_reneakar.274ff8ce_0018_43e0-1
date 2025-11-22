@@ -4,9 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import reneakar.model.entities.enemies.Enemy;
-import reneakar.model.entities.enemies.Zombie;
 import reneakar.model.entities.items.Item;
-import reneakar.model.enums.ItemType;
 import reneakar.model.services.levelgenerator.algorithms.connectors.RoomConnector;
 import reneakar.model.services.levelgenerator.generators.*;
 import reneakar.model.services.levelgenerator.strategies.ConnectorFactory;
@@ -42,6 +40,14 @@ public class Level {
     buildLevel(connectorName);
   }
 
+  public Level(int WIDTH, int HEIGHT, int level, Player player) {
+    this.WIDTH = WIDTH;
+    this.HEIGHT = HEIGHT;
+    this.level = level;
+    this.player = player;
+    buildLevel("KRUSKAL");
+  }
+
   public Player getPlayer() {
     return player;
   }
@@ -72,7 +78,7 @@ public class Level {
     this.startRoom = getStartRoom(rooms);
 
     // 4.1 Размещаем игрока (определяет стартовую комнату)
-    PlayerSpawner playerSpawner = new PlayerSpawner();
+    PlayerSpawner playerSpawner = new PlayerSpawner(player);
     this.player = playerSpawner.spawnPlayer(sectors, startRoom);
 
     // 4.2 Генерируем предметы (во всех комнатах)
@@ -109,53 +115,5 @@ public class Level {
   private Room getStartRoom(List<Room> rooms) {
     Random rd = new Random();
     return rooms.get(rd.nextInt(rooms.size() - 1));
-  }
-
-  // debug
-  public void printLevel() {
-    for (int y = 0; y < HEIGHT; y++) {
-      for (int x = 0; x < WIDTH; x++) {
-        Cell currentCell = grid[y][x];
-
-        // Проверяем, есть ли на клетке игрок
-        if (player != null && player.getPosition().equals(currentCell.getPosition())) {
-          System.out.print('@');
-          continue;
-        }
-
-        // Проверяем обычные типы клеток
-        switch (currentCell.getType()) {
-          case NULL -> System.out.print(' ');
-          case FLOOR, ROOMFLOOR -> {
-            // Проверяем, есть ли occupant на клетке
-            if (currentCell.hasOccupant()) {
-              Character occupant = currentCell.getOccupant();
-              if (occupant instanceof Zombie) {
-                System.out.print('Z'); // Враг
-              }
-            } else {
-              // Проверяем предметы (они могут быть на полу без occupant)
-              if (currentCell.hasItem()) {
-                ItemType itemType = currentCell.getItem().getType();
-                switch (itemType) {
-                  case TREASURE -> System.out.print('t');
-                  case FOOD -> System.out.print('f');
-                  case ELIXIR -> System.out.print('x');
-                  case SCROLL -> System.out.print('s');
-                  case WEAPON -> System.out.print('w');
-                }
-              } else {
-                System.out.print('.'); // Пустой пол
-              }
-            }
-          }
-          case WALL -> System.out.print('#');
-          case DOOR -> System.out.print('+');
-          case CORRIDOR -> System.out.print('*');
-          default -> System.out.print('?');
-        }
-      }
-      System.out.println();
-    }
   }
 }

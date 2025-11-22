@@ -52,7 +52,7 @@ public class GameSession {
 
   public void nextLevel() {
     currentLevelNumber++;
-    currentLevel = new Level(80, 22, currentLevelNumber);
+    currentLevel = new Level(80, 24, currentLevelNumber, player);
     statistics.setLevelReached(currentLevelNumber);
     addLog("Вы перешли на уровень " + currentLevelNumber);
   }
