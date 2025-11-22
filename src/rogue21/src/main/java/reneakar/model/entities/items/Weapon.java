@@ -34,23 +34,44 @@ public class Weapon extends Item implements EquippableItem {
 
     @Override
     public void equip(Player player) {
-        player.getBackpack().removeItem(this);
+        // Экипируем оружие (оно остаётся в рюкзаке!)
         this.isEquipped = true;
         player.setCurrentWeapon(this);
+        // Добавляем бонус к силе
+        player.setStrength(player.getStrength() + strengthBonus);
     }
 
     @Override
     public Position unequip(List<Cell> cells, Player player) {
+        // Снимаем оружие (оно остаётся в рюкзаке!)
         this.isEquipped = false;
         player.setCurrentWeapon(null);
-        if (!player.pickItem(this)) {
-            for (Cell cell : cells) {
-                if (cell.getPosition().isNeighborsWith(player.getPosition())) {
-                    return cell.getPosition();
-                }
+        // Убираем бонус силы
+        player.setStrength(player.getStrength() - strengthBonus);
+        return null;
+    }
+    
+    // Метод для выбрасывания оружия на землю
+    public Position dropToGround(List<Cell> cells, Player player) {
+        // 1. Снимаем если экипировано
+        if (this.isEquipped) {
+            unequip(cells, player);
+        }
+        
+        // 2. Удаляем из рюкзака
+        player.getBackpack().removeItem(this);
+        
+        // 3. Ищем свободную соседнюю клетку
+        for (Cell cell : cells) {
+            if (cell.getPosition().isNeighborsWith(player.getPosition()) 
+                && !cell.hasItem() 
+                && cell.isPassable()) {
+                return cell.getPosition();
             }
         }
-        return null; // если нет клетки на которую можно скинуть оружие
+        
+        // 4. Если нет свободной - под игроком
+        return player.getPosition();
     }
 }
 

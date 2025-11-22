@@ -64,6 +64,25 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
     public void setCurrentWeapon(Weapon weapon) {
         this.currentWeapon = weapon;
     }
+    
+    // Метод для экипировки оружия
+    public void equip(Weapon weapon, Cell[][] grid) {
+        // 1. Проверяем, есть ли уже экипированное оружие
+        Weapon currentWeapon = getCurrentWeapon();
+        
+        if (currentWeapon != null && currentWeapon != weapon) {
+            // Снимаем текущее оружие
+            currentWeapon.unequip(
+                java.util.Arrays.stream(grid).flatMap(java.util.Arrays::stream).toList(), 
+                this
+            );
+        }
+        
+        // 2. Экипируем новое оружие (если оно не то же самое)
+        if (currentWeapon != weapon) {
+            weapon.equip(this);
+        }
+    }
 
     public int getMaxHealth() {
         return maxHealth;
@@ -97,9 +116,7 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
             ((Vampire) target).setFirstAttack();
             return 0;
         }
-        if (currentWeapon != null) {
-            return getStrength() + currentWeapon.getStrengthBonus();
-        }
+        // Бонус оружия уже включен в getStrength() после экипировки
         return getStrength();
     }
 

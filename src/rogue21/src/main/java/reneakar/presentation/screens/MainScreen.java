@@ -203,7 +203,7 @@ public class MainScreen extends GameScreen {
 
   private void drawInstructions() {
     String instructions =
-        "WASD - движение | ↑↓ - выбор предмета | E - использовать | P - пауза | Q - выход";
+        "WASD - движение | ↑↓ - выбор | E - использовать | X - выбросить | P - пауза | Q - выход";
     printText(OFFSET_X, 4, COLOR_WHITE, COLOR_BLACK, instructions);
   }
 
@@ -437,15 +437,18 @@ public class MainScreen extends GameScreen {
       }
     }
 
+    Weapon currentWeapon = player.getCurrentWeapon();
+    int currentWeaponBonus = currentWeapon == null ? 0 : currentWeapon.getStrengthBonus();
     // Формируем строку статуса
     String status =
         String.format(
-            "Уровень: %d | HP: %d/%d | Золото: %d | Сила: %d | Ловкость: %d",
+            "Уровень: %d | HP: %d/%d | Золото: %d | Сила: %d + %d | Ловкость: %d",
             levelNum,
             player.getCurrentHealth(),
             player.getMaxHealth(),
             totalGold,
             player.getStrength(),
+            currentWeaponBonus,
             player.getAgility());
 
     // Отрисовываем статус-бар
