@@ -8,9 +8,9 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/saves/current_session.json" beforeDir="false" afterPath="$PROJECT_DIR$/saves/current_session.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/controller/GameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/controller/GameController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/GameSession.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/GameSession.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Level.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Level.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/PlayerSpawner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/PlayerSpawner.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/controller/MenuController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/controller/MenuController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Corridor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Corridor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/presentation/Front.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/presentation/Front.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -94,7 +94,8 @@
       <workItem from="1763426821154" duration="179000" />
       <workItem from="1763462387042" duration="2630000" />
       <workItem from="1763465553575" duration="821000" />
-      <workItem from="1763818339130" duration="7218000" />
+      <workItem from="1763818339130" duration="10573000" />
+      <workItem from="1763839827132" duration="2281000" />
     </task>
     <servers />
   </component>

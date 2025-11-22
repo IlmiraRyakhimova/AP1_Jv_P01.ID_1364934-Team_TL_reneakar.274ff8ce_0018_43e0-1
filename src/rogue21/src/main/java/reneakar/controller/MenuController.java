@@ -6,9 +6,7 @@ import java.util.Scanner;
 import reneakar.datalayer.SaveManager;
 import reneakar.datalayer.Statistics;
 import reneakar.model.GameSession;
-import reneakar.model.entities.Player;
 import reneakar.model.enums.GameState;
-import reneakar.model.valueobjects.Position;
 import reneakar.presentation.Front;
 
 public class MenuController {
@@ -50,7 +48,7 @@ public class MenuController {
     GameController gameController = new GameController(session);
 
     runGameLoop(gameController);
-    
+
     // Возвращаемся в главное меню после выхода из игры
     front.showScreen(Front.ScreenType.START);
   }
@@ -71,7 +69,7 @@ public class MenuController {
       System.out.println();
 
       runGameLoop(gameController);
-      
+
       // Возвращаемся в главное меню после выхода из игры
       front.showScreen(Front.ScreenType.START);
 
@@ -116,7 +114,7 @@ public class MenuController {
   private void runGameLoop(GameController gameController) {
     front.showScreen(Front.ScreenType.MAIN);
     gameController.startGame();
-    
+
     // Первоначальная отрисовка игрового поля
     front.updateMainScreen(gameController.getSession());
 
@@ -128,7 +126,7 @@ public class MenuController {
 
       if (input != '\0') {
         gameController.handleInput(input);
-        
+
         // Обновляем экран после каждого действия игрока
         front.updateMainScreen(gameController.getSession());
       }
@@ -169,8 +167,7 @@ public class MenuController {
   }
 
   private void exitGame() {
-    System.out.println("Выход из игры...");
-
+    // Сохраняем прогресс если есть активная сессия
     if (session != null
         && (session.getGameState() == GameState.PLAYING
             || session.getGameState() == GameState.PAUSE)) {
@@ -182,8 +179,19 @@ public class MenuController {
       }
     }
 
+    // Показываем прощальный экран
+    front.showScreen(Front.ScreenType.GOODBYE);
+
+    try {
+      // Даем пользователю время посмотреть на прощальное сообщение
+      Thread.sleep(3000);
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+    }
+
     running = false;
     scanner.close();
+    front.stopFront();
   }
 
   // debug

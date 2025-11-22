@@ -8,10 +8,6 @@ import reneakar.model.valueobjects.Position;
 public class Corridor {
   private final List<Cell> cells = new ArrayList<>();
 
-  public Corridor(Position start, Position end) {
-    this(start, end, true);
-  }
-
   public Corridor(Position start, Position end, boolean horizontalFirst) {
     createCorridor(start, end, horizontalFirst);
   }

@@ -1,6 +1,7 @@
 package reneakar.presentation;
 
-import java.io.IOException;
+import static reneakar.presentation.screens.GameScreen.HEIGHT;
+import static reneakar.presentation.screens.GameScreen.WIDTH;
 
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -8,15 +9,13 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
-
+import java.io.IOException;
 import reneakar.model.GameSession;
 import reneakar.presentation.screens.DeathScreen;
 import reneakar.presentation.screens.GameScreen;
-import reneakar.presentation.screens.StartScreen;
+import reneakar.presentation.screens.GoodbyeScreen;
 import reneakar.presentation.screens.MainScreen;
-
-import static reneakar.presentation.screens.GameScreen.HEIGHT;
-import static reneakar.presentation.screens.GameScreen.WIDTH;
+import reneakar.presentation.screens.StartScreen;
 
 public class Front {
     private Terminal terminal;
@@ -25,6 +24,7 @@ public class Front {
     private StartScreen startScreen;
     private MainScreen mainScreen;
     private DeathScreen deathScreen;
+    private GoodbyeScreen goodbyeScreen;
     private GameScreen currentScreen;
 
     public void startFront() {
@@ -42,7 +42,9 @@ public class Front {
             currentScreen.render();
 
         } catch (IOException e){
-            System.out.println(e);
+            e.printStackTrace();
+            // Если инициализация не удалась, пытаемся корректно закрыть
+            stopFront();
         }
     }
 
@@ -52,7 +54,15 @@ public class Front {
                 screen.stopScreen();
             }
         } catch (IOException e) {
-            System.out.println(e);
+            e.printStackTrace();
+        }
+        
+        try {
+            if (terminal != null) {
+                terminal.close();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
@@ -60,6 +70,7 @@ public class Front {
         startScreen = new StartScreen(screen, tg);
         mainScreen = new MainScreen(screen, tg);
         deathScreen = new DeathScreen(screen, tg);
+        goodbyeScreen = new GoodbyeScreen(screen, tg);
     }
 
     public void showScreen(ScreenType screenType) {
@@ -72,6 +83,9 @@ public class Front {
                 break;
             case DEATH:
                 currentScreen = deathScreen;
+                break;
+            case GOODBYE:
+                currentScreen = goodbyeScreen;
         }
         currentScreen.render();
     }
@@ -111,7 +125,7 @@ public class Front {
             }
 
         } catch (IOException e) {
-            System.out.println(e);
+            e.printStackTrace();
             return -1;
         }
     }
@@ -156,6 +170,6 @@ public class Front {
     }
 
     public enum ScreenType {
-        START, MAIN, INVENTORY, DEATH
+        START, MAIN, INVENTORY, DEATH, GOODBYE
     }
 }

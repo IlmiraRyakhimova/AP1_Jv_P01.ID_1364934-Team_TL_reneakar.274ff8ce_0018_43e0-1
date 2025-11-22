@@ -74,14 +74,14 @@ public class GameController {
   public void saveProgress() {
     try {
       SaveManager.saveCurrentSession(session);
-      System.out.println("Прогресс сохранен!");
+      session.addLog("Прогресс сохранен!");
     } catch (IOException e) {
-      System.out.println("Ошибка сохранения: " + e.getMessage());
+      session.addLog("Ошибка сохранения: " + e.getMessage());
     }
   }
 
   private void exitToMainMenu() {
-    System.out.println("Выход в главное меню...");
+    session.addLog("Выход в главное меню...");
     session.setGameState(GameState.MENU);
     saveProgress();
   }
@@ -109,14 +109,6 @@ public class GameController {
     }
   }
 
-  private void showPauseMenu() {
-    System.out.println("=== ПАУЗА ===");
-    System.out.println("p - Продолжить");
-    System.out.println("r - Начать заново");
-    System.out.println("s - Сохранить игру");
-    System.out.println("q - Выйти в меню");
-  }
-
   private void showGameOverScreen() {
     boolean won = session.getGameState() == GameState.GAMEWON;
     System.out.println(won ? "=== ПОБЕДА! ===" : "=== ИГРА ОКОНЧЕНА ===");
@@ -129,9 +121,7 @@ public class GameController {
     switch (input) {
       case 'p' -> resumeGame();
       case 'r' -> restartGame();
-      case 'q' -> exitToMainMenu();
-      case 's' -> saveProgress();
-      default -> showPauseMenu();
+      default -> {}
     }
   }
 
@@ -144,7 +134,6 @@ public class GameController {
   }
 
   public void handleInput(char input) {
-    input = Character.toLowerCase(input);
     if (session.getGameState() == GameState.PAUSE) {
       handlePauseMenuInput(input);
       return;
@@ -167,6 +156,8 @@ public class GameController {
       case 'v' -> session.getPlayer().selectNextItem();
       case 'e' -> useSelectedItem();
       case 'x' -> dropSelectedItem();
+      case 'q' -> exitToMainMenu();
+
       default -> {}
     }
     checkLevelCompletion();
