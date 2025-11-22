@@ -48,7 +48,7 @@ public class RogueUtils {
     List<Cell> emptyCells = new ArrayList<>();
 
     for (Cell cell : cells)
-      if (cell.isPassable() && cell.getType() != CellType.DOOR && !cell.hasItem())
+      if (cell.isPassable() && cell.getType() == CellType.FLOOR && !cell.hasItem())
         emptyCells.add(cell);
 
     Random rd = new Random();

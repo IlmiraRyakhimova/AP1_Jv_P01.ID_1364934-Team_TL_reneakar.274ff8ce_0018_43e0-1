@@ -337,6 +337,11 @@ public class MainScreen extends GameScreen {
           continue;
         }
 
+        if (cell.getType() == CellType.EXITLEVEL) {
+          printText(x + OFFSET_X, y + OFFSET_Y, COLOR_BLUE, COLOR_BLACK, "e");
+          continue;
+        }
+
         // Определяем что отрисовывать
         char symbol = ' ';
         TextColor color = COLOR_WHITE;

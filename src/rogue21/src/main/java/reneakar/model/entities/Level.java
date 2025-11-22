@@ -89,6 +89,21 @@ public class Level {
     rasterizer.applyCorridors(this.grid, this.corridors);
     rasterizer.applyItems(this.grid, this.items);
     rasterizer.applyEnemies(this.grid, this.enemies);
+
+    // 6) Генерируем переход на след уровень
+    ExitGenerator exitGenerator = new ExitGenerator();
+    exitGenerator.generateExit(grid, sectors, getExitRoom(rooms));
+  }
+
+  private Room getExitRoom(List<Room> rooms) {
+    Random rd = new Random();
+    Room exitRoom;
+
+    do {
+      exitRoom = rooms.get(rd.nextInt(rooms.size() - 1));
+    } while (exitRoom == startRoom);
+
+    return exitRoom;
   }
 
   private Room getStartRoom(List<Room> rooms) {
@@ -141,29 +156,6 @@ public class Level {
         }
       }
       System.out.println();
-    }
-  }
-
-  public void printSectorsInfo() {
-    System.out.println("=== Секторы уровня " + level + " ===");
-    for (int i = 0; i < sectors.size(); i++) {
-      Sector sector = sectors.get(i);
-      System.out.printf(
-          "Сектор %d: Sector[%d,%d -> %d,%d] (размер: %dx%d)%n",
-          i,
-          sector.getStart().x(),
-          sector.getStart().y(),
-          sector.getEnd().x(),
-          sector.getEnd().y(),
-          sector.getWidth(),
-          sector.getHeight());
-    }
-    System.out.println("=============================");
-  }
-
-  public void printConnections(List<RoomConnection> connections) {
-    for (RoomConnection connection : connections) {
-      System.out.println(connection);
     }
   }
 }

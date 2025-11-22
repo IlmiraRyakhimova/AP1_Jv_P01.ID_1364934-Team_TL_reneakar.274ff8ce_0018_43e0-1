@@ -167,7 +167,7 @@ public class GameController {
       case '^' -> session.getPlayer().selectPreviousItem();
       case 'v' -> session.getPlayer().selectNextItem();
       case 'e' -> useSelectedItem();
-      case 'x', 'X' -> dropSelectedItem();
+      case 'x' -> dropSelectedItem();
       default -> {}
     }
     checkLevelCompletion();
