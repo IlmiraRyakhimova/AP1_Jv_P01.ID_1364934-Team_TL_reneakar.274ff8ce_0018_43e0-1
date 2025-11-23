@@ -33,7 +33,7 @@ public class GameController {
   }
 
   public void nextLevel() {
-    final int MAX_LEVEL = 1;
+    final int MAX_LEVEL = 10;
 
     if (session.getCurrentLevelNumber() >= MAX_LEVEL) {
       endGame(true);
