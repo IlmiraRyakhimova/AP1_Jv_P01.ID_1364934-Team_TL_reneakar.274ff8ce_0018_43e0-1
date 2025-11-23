@@ -5,12 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ae0516dc-388d-4451-b286-55e74e736c63" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/saves/statistics.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/GameEndScreen.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/saves/current_session.json" beforeDir="false" afterPath="$PROJECT_DIR$/saves/current_session.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/saves/current_session.json" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/controller/GameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/controller/GameController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/controller/MenuController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/controller/MenuController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/datalayer/Statistics.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/datalayer/Statistics.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/presentation/Front.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/presentation/Front.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/DeathScreen.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -96,7 +98,7 @@
       <workItem from="1763465553575" duration="821000" />
       <workItem from="1763818339130" duration="10573000" />
       <workItem from="1763839827132" duration="2528000" />
-      <workItem from="1763906348441" duration="1395000" />
+      <workItem from="1763906348441" duration="3238000" />
     </task>
     <servers />
   </component>

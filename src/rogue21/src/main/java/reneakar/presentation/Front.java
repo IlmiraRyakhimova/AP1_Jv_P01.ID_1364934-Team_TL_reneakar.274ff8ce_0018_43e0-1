@@ -11,7 +11,7 @@ import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import java.io.IOException;
 import reneakar.model.GameSession;
-import reneakar.presentation.screens.DeathScreen;
+import reneakar.presentation.screens.GameEndScreen;
 import reneakar.presentation.screens.GameScreen;
 import reneakar.presentation.screens.GoodbyeScreen;
 import reneakar.presentation.screens.LeaderboardScreen;
@@ -24,9 +24,9 @@ public class Front {
     private TextGraphics tg;
     private StartScreen startScreen;
     private MainScreen mainScreen;
-    private DeathScreen deathScreen;
     private GoodbyeScreen goodbyeScreen;
     private LeaderboardScreen leaderboardScreen;
+    private GameEndScreen gameEndScreen;
     private GameScreen currentScreen;
 
     public void startFront() {
@@ -71,9 +71,9 @@ public class Front {
     private void initScreens() {
         startScreen = new StartScreen(screen, tg);
         mainScreen = new MainScreen(screen, tg);
-        deathScreen = new DeathScreen(screen, tg);
         goodbyeScreen = new GoodbyeScreen(screen, tg);
         leaderboardScreen = new LeaderboardScreen(screen, tg);
+        gameEndScreen = new GameEndScreen(screen, tg);
     }
 
     public void showScreen(ScreenType screenType) {
@@ -84,14 +84,14 @@ public class Front {
             case MAIN:
                 currentScreen = mainScreen;
                 break;
-            case DEATH:
-                currentScreen = deathScreen;
-                break;
             case GOODBYE:
                 currentScreen = goodbyeScreen;
                 break;
             case LEADERBOARD:
                 currentScreen = leaderboardScreen;
+                break;
+            case GAME_END:
+                currentScreen = gameEndScreen;
         }
         currentScreen.render();
     }
@@ -152,6 +152,52 @@ public class Front {
     }
 
     /**
+     * Показывает экран окончания игры с статистикой
+     * @param statistics статистика игры
+     * @param won true если игрок победил, false если проиграл
+     */
+    public void showGameEnd(reneakar.datalayer.Statistics statistics, boolean won) {
+        gameEndScreen.setGameEndData(statistics, won);
+        showScreen(ScreenType.GAME_END);
+    }
+
+    /**
+     * Ожидает ввода на экране окончания игры
+     * @return выбранная опция: 0 = начать заново, 1 = главное меню, -1 = ничего
+     */
+    public int waitForGameEndInput() {
+        try {
+            com.googlecode.lanterna.input.KeyStroke keyStroke = screen.readInput();
+
+            if (keyStroke == null) {
+                return -1;
+            }
+
+            switch (keyStroke.getKeyType()) {
+                case ArrowUp:
+                    gameEndScreen.selectPrevious();
+                    gameEndScreen.render();
+                    return -1;
+
+                case ArrowDown:
+                    gameEndScreen.selectNext();
+                    gameEndScreen.render();
+                    return -1;
+
+                case Enter:
+                    return gameEndScreen.getSelectedOption();
+
+                default:
+                    return -1;
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            return -1;
+        }
+    }
+
+    /**
      * Ожидает нажатия клавиши для выхода из информационного экрана (leaderboard, goodbye и т.д.)
      * @return true если пользователь хочет выйти
      */
@@ -200,6 +246,6 @@ public class Front {
     }
 
     public enum ScreenType {
-        START, MAIN, INVENTORY, DEATH, GOODBYE, LEADERBOARD
+        START, MAIN, INVENTORY, DEATH, GOODBYE, LEADERBOARD, GAME_END
     }
 }

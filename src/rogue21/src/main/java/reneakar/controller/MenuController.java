@@ -131,24 +131,25 @@ public class MenuController {
 
   private void handleGameEnd(GameController gameController) {
     boolean won = gameController.getSession().getGameState() == GameState.GAMEWON;
-
-    System.out.println(won ? "\n=== ПОБЕДА! ===" : "\n=== ИГРА ОКОНЧЕНА ===");
-    System.out.println("Ваша статистика:");
     Statistics stats = gameController.getSession().getStatistics();
-    System.out.println("Достигнутый уровень: " + stats.getLevelReached());
-    System.out.println("Собрано сокровищ: " + stats.getTreasuresCollected());
-    System.out.println("Врагов побеждено: " + stats.getEnemiesDefeated());
-    System.out.println();
 
-    System.out.println("r - Начать заново");
-    System.out.println("m - Главное меню");
-    System.out.print("Выберите опцию: ");
+    // Показываем экран окончания игры
+    front.showGameEnd(stats, won);
 
-    String input = scanner.nextLine();
-    switch (input.trim().toLowerCase()) {
-      case "r" -> startNewGame();
-      case "m" -> {}
-      default -> System.out.println("Возврат в главное меню...\n");
+    // Ожидаем выбора пользователя
+    while (true) {
+      int choice = front.waitForGameEndInput();
+
+      if (choice == 0) {
+        // Начать заново
+        startNewGame();
+        break;
+      } else if (choice == 1) {
+        // Главное меню
+        front.showScreen(Front.ScreenType.START);
+        break;
+      }
+      // Если -1, продолжаем ждать ввода
     }
   }
 
