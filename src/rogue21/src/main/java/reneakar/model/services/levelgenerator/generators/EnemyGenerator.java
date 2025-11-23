@@ -38,15 +38,14 @@ public class EnemyGenerator {
       if (room == startRoom) continue;
 
       // Генерируем 1-2 врагов на комнату (из code-sample)
-      int enemiesCount = 1 + random.nextInt(2); // 1 или 2
+      int enemiesCount = 1 + random.nextInt(2); // 1 или 3
 
       for (int j = 0; j < enemiesCount; j++) {
         // Получаем случайную свободную позицию
         Position enemyPosition = RogueUtils.getRandomEmptyCellPosition(room);
         Position absEnemyPosition = toAbsolute(sectors, room, enemyPosition);
         // Определяем тип врага по сложности
-        //        EnemyType enemyType = selectEnemyByDifficulty(i, dungeonLevel);
-        EnemyType enemyType = EnemyType.ZOMBIE;
+        EnemyType enemyType = selectEnemyByDifficulty(dungeonLevel);
 
         // Создаем врага соответствующего типа
         Enemy enemy = createEnemy(enemyType, absEnemyPosition);
@@ -61,19 +60,32 @@ public class EnemyGenerator {
    * Определяет тип врага на основе индекса комнаты и уровня подземелья. Чем дальше комната и выше
    * уровень - тем сильнее враг. Логика из code-sample/rogue_sample/domain/generation/generation.c
    */
-  private EnemyType selectEnemyByDifficulty(int roomIndex, int dungeonLevel) {
-    int difficulty = roomIndex + dungeonLevel;
+  private EnemyType selectEnemyByDifficulty(int dungeonLevel) {
+    Random rd = new Random();
 
-    // Балансировка по сложности (из code-sample)
-    if (difficulty <= 2) {
-      return EnemyType.OGRE; // Слабые враги
-    } else if (difficulty <= 5) {
-      return EnemyType.OGRE; // Средние враги
-    } else if (difficulty <= 8) {
-      return EnemyType.OGRE; // Сильные враги
-    } else {
-      return EnemyType.OGRE; // Боссы
-    }
+    int possibleEnemyTypeCount, enemyType;
+
+    // Балансировка в зависимости от уровня
+    if (dungeonLevel <= 2) return EnemyType.ZOMBIE;
+
+    if (dungeonLevel <= 4) possibleEnemyTypeCount = 2;
+    else if (dungeonLevel <= 6) possibleEnemyTypeCount = 3;
+    else if (dungeonLevel <= 8) possibleEnemyTypeCount = 4;
+    else possibleEnemyTypeCount = 5;
+
+    enemyType = rd.nextInt(possibleEnemyTypeCount) + 1;
+
+    return getEnemyType(enemyType);
+  }
+
+  private EnemyType getEnemyType(int enemyTypeCount) {
+    return switch (enemyTypeCount) {
+      case 2 -> EnemyType.VAMPIRE;
+      case 3 -> EnemyType.GHOST;
+      case 4 -> EnemyType.OGRE;
+      case 5 -> EnemyType.SNAKEMAGE;
+      default -> EnemyType.ZOMBIE;
+    };
   }
 
   /** Создает конкретный экземпляр врага по типу. Маппинг EnemyType → класс врага */

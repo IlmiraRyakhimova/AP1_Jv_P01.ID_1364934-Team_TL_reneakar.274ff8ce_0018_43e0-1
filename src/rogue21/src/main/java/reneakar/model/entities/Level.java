@@ -8,6 +8,7 @@ import reneakar.model.entities.items.Item;
 import reneakar.model.services.levelgenerator.algorithms.connectors.RoomConnector;
 import reneakar.model.services.levelgenerator.generators.*;
 import reneakar.model.services.levelgenerator.strategies.ConnectorFactory;
+import reneakar.model.services.levelgenerator.validators.ConnectivityValidator;
 import reneakar.model.valueobjects.RoomConnection;
 
 public class Level {
@@ -70,11 +71,21 @@ public class Level {
     DoorPositioner doorPositioner = new DoorPositioner();
     List<RoomConnection> connections = doorPositioner.placeDoors(this.sectors, connector);
 
+    // 3.1) ПРОВЕРКА СВЯЗНОСТИ ГРАФА КОМНАТ
+    List<Room> rooms = sectors.stream().map(Sector::getRoom).toList();
+    ConnectivityValidator validator = new ConnectivityValidator();
+    
+    if (!validator.validateGraph(rooms, connections)) {
+      throw new IllegalStateException(
+          "Ошибка генерации уровня: граф комнат не связен или содержит ошибки! " +
+          "Уровень: " + level + ", Стратегия: " + connectorName
+      );
+    }
+
     CorridorBuilder corridorBuilder = new CorridorBuilder();
     this.corridors = new ArrayList<>(corridorBuilder.buildCorridors(this.sectors, connections));
 
     // 4) генерируем юнитов
-    List<Room> rooms = sectors.stream().map(Sector::getRoom).toList();
     this.startRoom = getStartRoom(rooms);
 
     // 4.1 Размещаем игрока (определяет стартовую комнату)
