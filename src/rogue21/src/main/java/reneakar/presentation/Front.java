@@ -14,6 +14,7 @@ import reneakar.model.GameSession;
 import reneakar.presentation.screens.DeathScreen;
 import reneakar.presentation.screens.GameScreen;
 import reneakar.presentation.screens.GoodbyeScreen;
+import reneakar.presentation.screens.LeaderboardScreen;
 import reneakar.presentation.screens.MainScreen;
 import reneakar.presentation.screens.StartScreen;
 
@@ -25,6 +26,7 @@ public class Front {
     private MainScreen mainScreen;
     private DeathScreen deathScreen;
     private GoodbyeScreen goodbyeScreen;
+    private LeaderboardScreen leaderboardScreen;
     private GameScreen currentScreen;
 
     public void startFront() {
@@ -71,6 +73,7 @@ public class Front {
         mainScreen = new MainScreen(screen, tg);
         deathScreen = new DeathScreen(screen, tg);
         goodbyeScreen = new GoodbyeScreen(screen, tg);
+        leaderboardScreen = new LeaderboardScreen(screen, tg);
     }
 
     public void showScreen(ScreenType screenType) {
@@ -86,6 +89,9 @@ public class Front {
                 break;
             case GOODBYE:
                 currentScreen = goodbyeScreen;
+                break;
+            case LEADERBOARD:
+                currentScreen = leaderboardScreen;
         }
         currentScreen.render();
     }
@@ -137,6 +143,30 @@ public class Front {
     }
 
     /**
+     * Показывает таблицу лидеров с данными
+     * @param leaderboard список статистики для отображения
+     */
+    public void showLeaderboard(java.util.List<reneakar.datalayer.Statistics> leaderboard) {
+        leaderboardScreen.setLeaderboard(leaderboard);
+        showScreen(ScreenType.LEADERBOARD);
+    }
+
+    /**
+     * Ожидает нажатия клавиши для выхода из информационного экрана (leaderboard, goodbye и т.д.)
+     * @return true если пользователь хочет выйти
+     */
+    public boolean waitForExit() {
+        try {
+            com.googlecode.lanterna.input.KeyStroke keyStroke = screen.readInput();
+            // Любая клавиша возвращает true (выход из экрана)
+            return keyStroke != null;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return true;
+        }
+    }
+
+    /**
      * Ожидает ввод игрока и преобразует KeyStroke в символ команды
      * @return символ команды (w, a, s, d, p, i, h, j, k, e, q) или '\0' при ошибке
      */
@@ -170,6 +200,6 @@ public class Front {
     }
 
     public enum ScreenType {
-        START, MAIN, INVENTORY, DEATH, GOODBYE
+        START, MAIN, INVENTORY, DEATH, GOODBYE, LEADERBOARD
     }
 }

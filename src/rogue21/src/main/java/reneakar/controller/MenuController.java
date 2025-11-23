@@ -80,35 +80,21 @@ public class MenuController {
   }
 
   private void showLeaderboard() {
-    System.out.println("=== ТАБЛИЦА ЛИДЕРОВ ===");
-
     try {
       List<Statistics> leaderboard = SaveManager.getLeaderboard();
-
-      if (leaderboard.isEmpty()) {
-        System.out.println("Статистика пока пуста.");
-      } else {
-        System.out.println("Место | Сокровища | Уровень | Враги | Еда | Эликсиры | Свитки");
-        System.out.println("---------------------------------------------------------------");
-
-        for (int i = 0; i < Math.min(10, leaderboard.size()); i++) {
-          Statistics s = leaderboard.get(i);
-          System.out.printf(
-              "%5d | %9d | %7d | %5d | %3d | %8d | %6d%n",
-              i + 1,
-              s.getTreasuresCollected(),
-              s.getLevelReached(),
-              s.getEnemiesDefeated(),
-              s.getFoodEaten(),
-              s.getElixirsDrunk(),
-              s.getScrollsRead());
-        }
-      }
+      
+      // Показываем экран с таблицей лидеров
+      front.showLeaderboard(leaderboard);
+      
+      // Ожидаем нажатия клавиши для выхода
+      front.waitForExit();
+      
+      // Возвращаемся в главное меню
+      front.showScreen(Front.ScreenType.START);
+      
     } catch (IOException e) {
       System.out.println("Ошибка загрузки статистики: " + e.getMessage());
     }
-
-    System.out.println();
   }
 
   private void runGameLoop(GameController gameController) {
@@ -184,7 +170,7 @@ public class MenuController {
 
     try {
       // Даем пользователю время посмотреть на прощальное сообщение
-      Thread.sleep(3000);
+      Thread.sleep(2500);
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
     }

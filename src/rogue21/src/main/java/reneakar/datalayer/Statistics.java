@@ -11,6 +11,11 @@ public class Statistics {
     private int damageTaken;
     private int cellsWalked;
     private long timestamp;
+    
+    // Характеристики игрока на момент окончания сессии
+    private int finalStrength;
+    private int finalAgility;
+    private int finalMaxHealth;
 
     public Statistics() {
         this.timestamp = System.currentTimeMillis();
@@ -44,4 +49,13 @@ public class Statistics {
     public void setCellsWalked(int cellsWalked) { this.cellsWalked = cellsWalked; }
 
     public long getTimestamp() { return timestamp; }
+    
+    public int getFinalStrength() { return finalStrength; }
+    public void setFinalStrength(int finalStrength) { this.finalStrength = finalStrength; }
+    
+    public int getFinalAgility() { return finalAgility; }
+    public void setFinalAgility(int finalAgility) { this.finalAgility = finalAgility; }
+    
+    public int getFinalMaxHealth() { return finalMaxHealth; }
+    public void setFinalMaxHealth(int finalMaxHealth) { this.finalMaxHealth = finalMaxHealth; }
 }

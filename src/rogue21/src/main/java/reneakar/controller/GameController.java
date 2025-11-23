@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import reneakar.datalayer.SaveManager;
+import reneakar.datalayer.Statistics;
 import reneakar.model.GameSession;
 import reneakar.model.entities.Cell;
 import reneakar.model.entities.Player;
@@ -53,7 +54,14 @@ public class GameController {
 
   public void finishGame() {
     try {
-      SaveManager.saveStatistics(session.getStatistics());
+      // Сохраняем финальные характеристики игрока в статистику
+      Statistics stats = session.getStatistics();
+      Player player = session.getPlayer();
+      stats.setFinalStrength(player.getStrength());
+      stats.setFinalAgility(player.getAgility());
+      stats.setFinalMaxHealth(player.getMaxHealth());
+      
+      SaveManager.saveStatistics(stats);
       SaveManager.deleteCurrentSession();
       System.out.println("Статистика сохранена!");
     } catch (IOException e) {
