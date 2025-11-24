@@ -5,14 +5,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ae0516dc-388d-4451-b286-55e74e736c63" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/saves/current_session.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/validators/ConnectivityValidator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/reneakar/model/services/levelgenerator/validators/ConnectivityValidatorTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask2agent.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.edit.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Level.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Level.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/EnemyGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/EnemyGenerator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/saves/current_session.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/saves/statistics.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/controller/GameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/controller/GameController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/datalayer/SaveManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/datalayer/SaveManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Character.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Character.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Player.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,10 +53,11 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "git-widget-placeholder": "spinnetc__sandbox",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/21/21/APJ-I/AP1_Jv_P01.ID_1364934-Team_TL_reneakar.274ff8ce_0018_43e0-1/src/rogue21",
+    "last_opened_file_path": "/Users/ilmiraryakhimova/Desktop/java_bootcamp/AP1_Jv_P01.ID_1364934-Team_TL_reneakar.274ff8ce_0018_43e0-1/src/rogue21",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -79,14 +85,6 @@
         <item itemvalue="Application.Main" />
       </list>
     </recent_temporary>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.27397.103" />
-        <option value="bundled-js-predefined-d6986cc7102b-3aa1da707db6-JavaScript-IU-252.27397.103" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">

@@ -159,7 +159,6 @@ public class GameController {
       case 's' -> movePlayer(Directions.DOWN);
       case 'd' -> movePlayer(Directions.RIGHT);
       case 'p' -> pauseGame();
-      //            case 'p', 'q' -> pauseGame();
       case '^' -> session.getPlayer().selectPreviousItem();
       case 'v' -> session.getPlayer().selectNextItem();
       case 'e' -> useSelectedItem();

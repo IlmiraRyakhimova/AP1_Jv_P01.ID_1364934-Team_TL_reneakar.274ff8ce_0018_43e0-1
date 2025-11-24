@@ -8,6 +8,14 @@ public abstract class Character {
     private int agility; // ловкость
     private int strength;
 
+    @SuppressWarnings("unused")
+    protected Character() {
+        this.position = new Position(0, 0);
+        this.currentHealth = 0;
+        this.agility = 0;
+        this.strength = 0;
+    }
+
     public Character (Position position, int currentHealth, int agility, int strength) {
         this.position = position;
         this.currentHealth = currentHealth;

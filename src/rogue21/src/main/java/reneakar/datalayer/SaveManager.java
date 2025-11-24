@@ -2,7 +2,12 @@ package reneakar.datalayer;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.typeadapters.RuntimeTypeAdapterFactory;
 import reneakar.model.GameSession;
+import reneakar.model.entities.Character;
+import reneakar.model.entities.Player;
+import reneakar.model.entities.enemies.*;
+import reneakar.model.entities.items.*;
 
 
 import java.io.*;
@@ -17,7 +22,36 @@ public class SaveManager {
     private static final String SAVE_DIR = "saves/";
     private static final String CURRENT_SAVE_FILE = "current_session.json";
     private static final String STATISTICS_FILE = "statistics.json";
-    private static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
+    private static final Gson gson = new GsonBuilder()
+            .setPrettyPrinting()
+            .registerTypeAdapterFactory(
+                    RuntimeTypeAdapterFactory.of(reneakar.model.entities.Character.class, "characterType")
+                            .registerSubtype(Player.class, "PLAYER")
+                            .registerSubtype(Zombie.class, "ZOMBIE")
+                            .registerSubtype(Vampire.class, "VAMPIRE")
+                            .registerSubtype(Ghost.class, "GHOST")
+                            .registerSubtype(Ogre.class, "OGRE")
+                            .registerSubtype(SnakeMage.class, "SNAKEMAGE")
+            )
+            .registerTypeAdapterFactory(
+                    RuntimeTypeAdapterFactory.of(Enemy.class, "enemyType")
+                            .registerSubtype(Zombie.class, "ZOMBIE")
+                            .registerSubtype(Vampire.class, "VAMPIRE")
+                            .registerSubtype(Ghost.class, "GHOST")
+                            .registerSubtype(Ogre.class, "OGRE")
+                            .registerSubtype(SnakeMage.class, "SNAKEMAGE")
+            )
+            .registerTypeAdapterFactory(
+                    RuntimeTypeAdapterFactory.of(Item.class, "itemClass")
+                            .registerSubtype(Treasure.class, "TREASURE")
+                            .registerSubtype(Food.class, "FOOD")
+                            .registerSubtype(Elixir.class, "ELIXIR")
+                            .registerSubtype(Scroll.class, "SCROLL")
+                            .registerSubtype(Weapon.class, "WEAPON")
+            )
+
+            .create();
+
 
     static {
         try {
