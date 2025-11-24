@@ -8,15 +8,18 @@ import reneakar.datalayer.SaveManager;
 import reneakar.datalayer.Statistics;
 import reneakar.model.GameSession;
 import reneakar.model.entities.Cell;
+import reneakar.model.entities.Level;
 import reneakar.model.entities.Player;
 import reneakar.model.entities.items.*;
 import reneakar.model.enums.CellType;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.GameState;
 import reneakar.model.valueobjects.Position;
+import java.util.Set;
+import reneakar.model.utils.VisibilityCalculator;
 
 public class GameController {
-  private GameSession session;
+    private GameSession session;
 
   public GameController(GameSession session) {
     this.session = session;
@@ -29,6 +32,7 @@ public class GameController {
   public void startGame() {
     if (session != null) {
       session.setGameState(GameState.PLAYING);
+        updateVisibility(session.getCurrentLevel().getGrid(), session.getPlayer().getPosition());
     }
   }
 
@@ -41,6 +45,7 @@ public class GameController {
     }
 
     session.nextLevel();
+    updateVisibility(session.getCurrentLevel().getGrid(), session.getPlayer().getPosition());
     saveProgress();
   }
 
@@ -167,6 +172,7 @@ public class GameController {
 
       default -> {}
     }
+    updateVisibility(session.getCurrentLevel().getGrid(), session.getPlayer().getPosition());
     checkLevelCompletion();
 
     if (session.getPlayer().getCurrentHealth() <= 0) {
@@ -353,4 +359,28 @@ public class GameController {
 
     return null;
   }
+
+
+
+    private void updateVisibility(Cell[][] grid, Position playerPos) {
+        for (Cell[] row : grid) {
+            for (Cell cell : row) {
+                cell.setVisible(false); // Сбрасываем видимость
+            }
+        }
+
+        Set<Position> visiblePositions;
+
+        if (VisibilityCalculator.isInRoom(grid, playerPos)) {
+            visiblePositions = VisibilityCalculator.getRoomCells(grid, playerPos);
+        } else {
+            visiblePositions = VisibilityCalculator.calculateVisibleCells(grid, playerPos);
+        }
+
+        for (Position pos : visiblePositions) {
+            Cell cell = grid[pos.y()][pos.x()];
+            cell.setVisible(true);
+            cell.setExplored(true); // Помечаем как исследованную
+        }
+    }
 }
