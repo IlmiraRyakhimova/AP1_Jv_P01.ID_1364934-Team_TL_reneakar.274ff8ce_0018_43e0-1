@@ -1,0 +1,32 @@
+[
+  {
+    "treasuresCollected": 0,
+    "levelReached": 0,
+    "enemiesDefeated": 0,
+    "foodEaten": 0,
+    "elixirsDrunk": 0,
+    "scrollsRead": 0,
+    "damageDealt": 0,
+    "damageTaken": 0,
+    "cellsWalked": 0,
+    "timestamp": 1764083038421,
+    "finalStrength": 23,
+    "finalAgility": 17,
+    "finalMaxHealth": 193
+  },
+  {
+    "treasuresCollected": 0,
+    "levelReached": 10,
+    "enemiesDefeated": 0,
+    "foodEaten": 0,
+    "elixirsDrunk": 0,
+    "scrollsRead": 0,
+    "damageDealt": 0,
+    "damageTaken": 0,
+    "cellsWalked": 0,
+    "timestamp": 1764083649886,
+    "finalStrength": 38,
+    "finalAgility": 25,
+    "finalMaxHealth": 120
+  }
+]

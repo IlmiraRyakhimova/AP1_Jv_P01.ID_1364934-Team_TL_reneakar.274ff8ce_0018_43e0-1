@@ -68,7 +68,6 @@ public class GameController {
       
       SaveManager.saveStatistics(stats);
       SaveManager.deleteCurrentSession();
-      System.out.println("Статистика сохранена!");
     } catch (IOException e) {
       System.out.println("Ошибка сохранения статистики: " + e.getMessage());
     }
@@ -124,10 +123,6 @@ public class GameController {
 
   private void showGameOverScreen() {
     boolean won = session.getGameState() == GameState.GAMEWON;
-    System.out.println(won ? "=== ПОБЕДА! ===" : "=== ИГРА ОКОНЧЕНА ===");
-    System.out.println("r - Начать заново");
-    System.out.println("m - Главное меню");
-    System.out.println("q - Выйти из игры");
   }
 
   private void handlePauseMenuInput(char input) {
