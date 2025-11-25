@@ -147,12 +147,6 @@ public class ConnectivityValidator {
         boolean connectionsValid = validateConnections(connections);
         boolean graphConnected = isGraphConnected(rooms, connections);
 
-        if (connectionsValid && graphConnected) {
-            System.out.println("✓ Граф комнат валиден и связен");
-            System.out.println("  Комнат: " + rooms.size());
-            System.out.println("  Соединений: " + connections.size());
-        }
-
         return connectionsValid && graphConnected;
     }
 }

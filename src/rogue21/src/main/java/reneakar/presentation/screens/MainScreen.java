@@ -7,6 +7,7 @@ import com.googlecode.lanterna.screen.Screen;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import reneakar.model.GameSession;
 import reneakar.model.entities.Backpack;
 import reneakar.model.entities.Cell;
@@ -15,6 +16,7 @@ import reneakar.model.entities.Player;
 import reneakar.model.entities.enemies.*;
 import reneakar.model.entities.items.*;
 import reneakar.model.enums.*;
+import reneakar.model.utils.VisibilityCalculator;
 import reneakar.model.valueobjects.Position;
 
 public class MainScreen extends GameScreen {
@@ -326,6 +328,9 @@ public class MainScreen extends GameScreen {
     int height = Math.min(grid.length, GAME_HEIGHT);
     int width = Math.min(grid[0].length, GAME_WIDTH);
 
+    Position playerPos = player.getPosition();
+    Set<Position> visibleCells = VisibilityCalculator.calculateVisibleCells(grid, playerPos);
+
     for (int y = 0; y < height; y++) {
       for (int x = 0; x < width; x++) {
         Cell cell = grid[y][x];
@@ -337,24 +342,34 @@ public class MainScreen extends GameScreen {
           continue;
         }
 
-        if (cell.getType() == CellType.EXITLEVEL) {
-          printText(x + OFFSET_X, y + OFFSET_Y, COLOR_BLUE, COLOR_BLACK, "e");
-          continue;
+        // Проверяем видимость клетки (туман войны)
+        boolean isVisible = visibleCells.contains(cellPos);
+        boolean isExploredWall = cell.isExplored() && cell.getType() == CellType.WALL;
+
+        // Рисуем только видимые клетки или исследованные стены
+        if (!isVisible && !isExploredWall) {
+          continue; // Клетка в тумане войны - не рисуем
         }
 
         // Определяем что отрисовывать
         char symbol = ' ';
         TextColor color = COLOR_WHITE;
 
+        // Специальная обработка выхода (только если видим)
+        if (cell.getType() == CellType.EXITLEVEL && isVisible) {
+          printText(x + OFFSET_X, y + OFFSET_Y, COLOR_BLUE, COLOR_BLACK, "e");
+          continue;
+        }
+
         // Приоритет: occupant (враги) > предметы > статичные объекты
-        if (cell.hasOccupant()) {
+        if (cell.hasOccupant() && isVisible) {
           Character occupant = cell.getOccupant();
           if (occupant instanceof Enemy) {
             Enemy enemy = (Enemy) occupant;
             symbol = getEnemySymbol(enemy.getType());
             color = getEnemyColor(enemy.getType());
           }
-        } else if (cell.hasItem()) {
+        } else if (cell.hasItem() && isVisible) {
           Item item = cell.getItem();
           symbol = getItemSymbol(item.getType());
           color = getItemColor(item.getType());

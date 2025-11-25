@@ -5,19 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ae0516dc-388d-4451-b286-55e74e736c63" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask2agent.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.edit.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/saves/current_session.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/saves/statistics.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/controller/GameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/controller/GameController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/datalayer/SaveManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/datalayer/SaveManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Character.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Character.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/saves/current_session.json" beforeDir="false" afterPath="$PROJECT_DIR$/saves/current_session.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/validators/ConnectivityValidator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/validators/ConnectivityValidator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/utils/VisibilityCalculator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/utils/VisibilityCalculator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/MainScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/MainScreen.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -43,29 +35,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Main.executor": "Run",
-    "Maven.rogue21 [clean].executor": "Run",
-    "Maven.rogue21 [install].executor": "Run",
-    "Maven.rogue21 [test].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "spinnetc__sandbox",
-    "ignore.virus.scanning.warn.message": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/ilmiraryakhimova/Desktop/java_bootcamp/AP1_Jv_P01.ID_1364934-Team_TL_reneakar.274ff8ce_0018_43e0-1/src/rogue21",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.rogue21 [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.rogue21 [install].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.rogue21 [test].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;spinnetc__sandbox&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/21/21/APJ-I/AP1_Jv_P01.ID_1364934-Team_TL_reneakar.274ff8ce_0018_43e0-1/src/rogue21&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="reneakar.Main" />
@@ -86,6 +77,14 @@
       </list>
     </recent_temporary>
   </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.27397.103" />
+        <option value="bundled-js-predefined-d6986cc7102b-3aa1da707db6-JavaScript-IU-252.27397.103" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="ae0516dc-388d-4451-b286-55e74e736c63" name="Changes" comment="" />
@@ -99,7 +98,8 @@
       <workItem from="1763465553575" duration="821000" />
       <workItem from="1763818339130" duration="10573000" />
       <workItem from="1763839827132" duration="2528000" />
-      <workItem from="1763906348441" duration="9411000" />
+      <workItem from="1763906348441" duration="10572000" />
+      <workItem from="1764079377025" duration="3134000" />
     </task>
     <servers />
   </component>
