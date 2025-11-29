@@ -136,32 +136,12 @@ public class GameController {
 
       for (Enemy enemy : enemies) {
         switch (enemy.getType()) {
-          case EnemyType.GHOST: {
-            Ghost ghost = (Ghost) enemy;
-            ghost.step(cells, player.getPosition());
-            break;
-          }
-          case EnemyType.ZOMBIE: {
-            Zombie zombie = (Zombie) enemy;
-            zombie.step(cells, player.getPosition());
-            break;
-          }
-          case EnemyType.VAMPIRE: {
-            Vampire vampire = (Vampire) enemy;
-            vampire.step(cells, player.getPosition());
-            break;
-          }
-          case EnemyType.OGRE: {
-            Ogre ogre = (Ogre) enemy;
-            ogre.step(cells, player.getPosition());
-            break;
-          }
-          case EnemyType.SNAKEMAGE: {
-            SnakeMage snakeMage = (SnakeMage) enemy;
-            snakeMage.step(cells, player.getPosition());
-            break;
-          }
-          default: {}
+          case EnemyType.GHOST -> ((Ghost) enemy).step(cells, player.getPosition());
+          case EnemyType.ZOMBIE -> ((Zombie) enemy).step(cells, player.getPosition());
+          case EnemyType.VAMPIRE -> ((Vampire) enemy).step(cells, player.getPosition());
+          case EnemyType.OGRE -> ((Ogre) enemy).step(cells, player.getPosition());
+          case EnemyType.SNAKEMAGE -> ((SnakeMage) enemy).step(cells, player.getPosition());
+          default -> {}
         }
       }
   }
@@ -214,6 +194,8 @@ public class GameController {
     }
 
     moveEnemies();
+
+
 
     updateVisibility(session.getCurrentLevel().getGrid(), session.getPlayer().getPosition());
     checkLevelCompletion();
