@@ -10,9 +10,11 @@ import reneakar.model.GameSession;
 import reneakar.model.entities.Cell;
 import reneakar.model.entities.Level;
 import reneakar.model.entities.Player;
+import reneakar.model.entities.enemies.*;
 import reneakar.model.entities.items.*;
 import reneakar.model.enums.CellType;
 import reneakar.model.enums.Directions;
+import reneakar.model.enums.EnemyType;
 import reneakar.model.enums.GameState;
 import reneakar.model.valueobjects.Position;
 import java.util.Set;
@@ -121,6 +123,49 @@ public class GameController {
     }
   }
 
+  private void moveEnemies() {
+      List<Cell> cells = new ArrayList<>();
+      Cell[][] grid = session.getCurrentLevel().getGrid();
+      for (Cell[] row : grid) {
+          cells.addAll(Arrays.asList(row));
+      }
+
+      Player player = session.getPlayer();
+      ArrayList<Enemy> enemies = session.getEnemies();
+      ArrayList<Position> enemiesPositions = new ArrayList<>();
+
+      for (Enemy enemy : enemies) {
+        switch (enemy.getType()) {
+          case EnemyType.GHOST: {
+            Ghost ghost = (Ghost) enemy;
+            ghost.step(cells, player.getPosition());
+            break;
+          }
+          case EnemyType.ZOMBIE: {
+            Zombie zombie = (Zombie) enemy;
+            zombie.step(cells, player.getPosition());
+            break;
+          }
+          case EnemyType.VAMPIRE: {
+            Vampire vampire = (Vampire) enemy;
+            vampire.step(cells, player.getPosition());
+            break;
+          }
+          case EnemyType.OGRE: {
+            Ogre ogre = (Ogre) enemy;
+            ogre.step(cells, player.getPosition());
+            break;
+          }
+          case EnemyType.SNAKEMAGE: {
+            SnakeMage snakeMage = (SnakeMage) enemy;
+            snakeMage.step(cells, player.getPosition());
+            break;
+          }
+          default: {}
+        }
+      }
+  }
+
   private void showGameOverScreen() {
     boolean won = session.getGameState() == GameState.GAMEWON;
   }
@@ -167,6 +212,9 @@ public class GameController {
 
       default -> {}
     }
+
+    moveEnemies();
+
     updateVisibility(session.getCurrentLevel().getGrid(), session.getPlayer().getPosition());
     checkLevelCompletion();
 
