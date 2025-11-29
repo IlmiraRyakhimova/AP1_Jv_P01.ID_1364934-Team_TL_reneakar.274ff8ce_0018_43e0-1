@@ -27,8 +27,8 @@ public class Ghost extends Enemy implements AttackerCharacter, MoveableCharacter
     }
 
     @Override
-    public boolean probabilityAttack(Character character) {
-        return false;
+    public boolean probabilityAttack(Character target) {
+      return getAgility() > target.getAgility();
     }
 
     @Override
