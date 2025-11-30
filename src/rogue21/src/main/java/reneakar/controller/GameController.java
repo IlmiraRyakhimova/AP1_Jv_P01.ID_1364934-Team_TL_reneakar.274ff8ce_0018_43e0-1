@@ -137,9 +137,6 @@ public class GameController {
       for (Enemy enemy : enemies) {
         Position enemyPos = enemy.getPosition();
 
-        System.out.println(enemyPos.x());
-        System.out.println(enemyPos.y());
-
         grid[enemyPos.y()][enemyPos.x()].setType(CellType.FLOOR);
 
         switch (enemy.getType()) {
