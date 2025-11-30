@@ -140,7 +140,7 @@ public class GameController {
         System.out.println(enemyPos.x());
         System.out.println(enemyPos.y());
 
-        grid[enemyPos.x()][enemyPos.y()].setType(CellType.FLOOR);
+        grid[enemyPos.y()][enemyPos.x()].setType(CellType.FLOOR);
 
         switch (enemy.getType()) {
           case EnemyType.GHOST:
@@ -179,7 +179,7 @@ public class GameController {
           default: {}
         }
 
-        grid[enemyPos.x()][enemyPos.y()].setOccupant(enemy);
+        grid[enemyPos.y()][enemyPos.x()].setOccupant(enemy);
       }
   }
 
