@@ -135,14 +135,51 @@ public class GameController {
       ArrayList<Position> enemiesPositions = new ArrayList<>();
 
       for (Enemy enemy : enemies) {
+        Position enemyPos = enemy.getPosition();
+
+        System.out.println(enemyPos.x());
+        System.out.println(enemyPos.y());
+
+        grid[enemyPos.x()][enemyPos.y()].setType(CellType.FLOOR);
+
         switch (enemy.getType()) {
-          case EnemyType.GHOST -> ((Ghost) enemy).step(cells, player.getPosition());
-          case EnemyType.ZOMBIE -> ((Zombie) enemy).step(cells, player.getPosition());
-          case EnemyType.VAMPIRE -> ((Vampire) enemy).step(cells, player.getPosition());
-          case EnemyType.OGRE -> ((Ogre) enemy).step(cells, player.getPosition());
-          case EnemyType.SNAKEMAGE -> ((SnakeMage) enemy).step(cells, player.getPosition());
-          default -> {}
+          case EnemyType.GHOST:
+            enemyPos = ((Ghost) enemy).step(cells, player.getPosition());
+            if (((Ghost) enemy).canMove(cells, enemyPos)) {
+              ((Ghost) enemy).move(enemyPos);
+            }
+          case EnemyType.ZOMBIE:
+            assert enemy instanceof Zombie;
+            enemyPos =  ((Zombie) enemy).step(cells, player.getPosition());
+            if (((Zombie) enemy).canMove(cells, enemyPos)) {
+              ((Zombie) enemy).move(enemyPos);
+            }
+            break;
+          case EnemyType.VAMPIRE:
+            assert enemy instanceof Vampire;
+            enemyPos = ((Vampire) enemy).step(cells, player.getPosition());
+            if (((Vampire) enemy).canMove(cells, enemyPos)) {
+              ((Vampire) enemy).move(enemyPos);
+            }
+            break;
+          case EnemyType.OGRE:
+            assert enemy instanceof Ogre;
+            enemyPos = ((Ogre) enemy).step(cells, player.getPosition());
+            if (((Ogre) enemy).canMove(cells, enemyPos)) {
+              ((Ogre) enemy).move(enemyPos);
+            }
+            break;
+          case EnemyType.SNAKEMAGE:
+            assert enemy instanceof SnakeMage;
+            enemyPos = ((SnakeMage) enemy).step(cells, player.getPosition());
+            if (((SnakeMage) enemy).canMove(cells, enemyPos)) {
+              ((SnakeMage) enemy).move(enemyPos);
+            }
+            break;
+          default: {}
         }
+
+        grid[enemyPos.x()][enemyPos.y()].setOccupant(enemy);
       }
   }
 
