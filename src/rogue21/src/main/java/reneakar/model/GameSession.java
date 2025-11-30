@@ -3,12 +3,14 @@ package reneakar.model;
 import reneakar.datalayer.Statistics;
 import reneakar.model.entities.Level;
 import reneakar.model.entities.Player;
+import reneakar.model.entities.enemies.Enemy;
 import reneakar.model.enums.GameState;
 import java.util.ArrayList;
 import java.util.List;
 
 public class GameSession {
   private final Player player;
+  private final ArrayList<Enemy> enemies;
   private Level currentLevel;
   private int currentLevelNumber;
   private GameState gameState;
@@ -20,6 +22,7 @@ public class GameSession {
     this.currentLevelNumber = 1;
     this.currentLevel = new Level(80, 24, currentLevelNumber);
     this.player = currentLevel.getPlayer();
+    this.enemies = currentLevel.getEnemies();
     this.gameState = GameState.PLAYING;
     this.statistics = new Statistics();
     this.gameLogs = new ArrayList<>();
@@ -64,7 +67,13 @@ public class GameSession {
     }
   }
 
+  public ArrayList<Enemy> getEnemies() {
+    return enemies;
+  }
+
   public List<String> getGameLogs() {
     return new ArrayList<>(gameLogs);
   }
+
+
 }

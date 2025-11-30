@@ -53,6 +53,10 @@ public class Level {
     return player;
   }
 
+  public ArrayList<Enemy> getEnemies() {
+    return enemies;
+  }
+
   public Cell[][] getGrid() {
     return grid;
   }

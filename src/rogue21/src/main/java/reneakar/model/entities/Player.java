@@ -151,10 +151,8 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
     }
 
     @Override
-    public void step(List<Cell> cells, Position playerPosition) {
-        if (canMove(cells, playerPosition)) {
-            move(playerPosition);
-        }
+    public Position step(List<Cell> cells, Position playerPosition) {
+        return playerPosition;
     }
 
     public void sleep() {
