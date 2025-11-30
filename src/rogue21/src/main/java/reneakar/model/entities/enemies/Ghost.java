@@ -57,7 +57,7 @@ public class Ghost extends Enemy implements AttackerCharacter, MoveableCharacter
     }
 
     @Override
-    public void step(List<Cell> cells, Position playerPosition) {
+    public Position step(List<Cell> cells, Position playerPosition) {
         Position newPosition;
         if (!this.isChasingPlayer()) {
             newPosition = followPattern(cells);
@@ -67,7 +67,7 @@ public class Ghost extends Enemy implements AttackerCharacter, MoveableCharacter
                 newPosition = this.getPosition();
             }
         }
-        move(newPosition);
+        return newPosition;
     }
 
     @Override

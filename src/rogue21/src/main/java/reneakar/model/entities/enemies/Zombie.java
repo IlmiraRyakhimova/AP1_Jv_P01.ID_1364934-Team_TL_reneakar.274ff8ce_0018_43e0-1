@@ -60,7 +60,7 @@ public class Zombie extends Enemy implements AttackerCharacter, MoveableCharacte
     }
 
     @Override
-    public void step(List<Cell> cells, Position playerPosition) {
+    public Position step(List<Cell> cells, Position playerPosition) {
         Position newPosition;
         if (!this.isChasingPlayer()) {
             newPosition = followPattern(cells);
@@ -70,7 +70,7 @@ public class Zombie extends Enemy implements AttackerCharacter, MoveableCharacte
                 newPosition = this.getPosition();
             }
         }
-        move(newPosition);
+        return newPosition;
     }
 
 

@@ -61,7 +61,7 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
     }
 
     @Override
-    public void step(List<Cell> cells, Position playerPosition) {
+    public Position step(List<Cell> cells, Position playerPosition) {
         Position newPosition;
         if (!this.isChasingPlayer()) {
             newPosition = followPattern(cells);
@@ -71,7 +71,7 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
                 newPosition = this.getPosition();
             }
         }
-        move(newPosition);
+        return newPosition;
     }
 
     /*
