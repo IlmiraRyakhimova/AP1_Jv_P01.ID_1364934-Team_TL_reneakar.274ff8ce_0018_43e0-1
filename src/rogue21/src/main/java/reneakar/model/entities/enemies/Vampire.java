@@ -32,7 +32,7 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
 
     @Override
     public boolean probabilityAttack(Character target) {
-        return getAgility() > target.getAgility();
+        return getAgility() >= target.getAgility();
     }
 
     @Override

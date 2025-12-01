@@ -28,7 +28,7 @@ public class SnakeMage extends Enemy implements AttackerCharacter, MoveableChara
 
     @Override
     public boolean probabilityAttack(Character target) {
-        return getAgility() > target.getAgility();
+        return getAgility() >= target.getAgility();
     }
 
     @Override

@@ -183,6 +183,47 @@ public class GameController {
       }
   }
 
+  private void attackFromEnemies() {
+    Player player = session.getPlayer();
+    ArrayList<Enemy> enemies = session.getEnemies();
+
+    for (Enemy enemy : enemies) {
+      switch (enemy.getType()) {
+        case EnemyType.GHOST:
+          assert enemy instanceof Ghost;
+          if (((Ghost) enemy).canAttack(player)) {
+            ((Ghost) enemy).attack(player);
+          }
+          break;
+        case EnemyType.ZOMBIE:
+          assert enemy instanceof Zombie;
+          if (((Zombie) enemy).canAttack(player)) {
+            ((Zombie) enemy).attack(player);
+          }
+          break;
+        case EnemyType.VAMPIRE:
+          assert enemy instanceof Vampire;
+          if (((Vampire) enemy).canAttack(player)) {
+            ((Vampire) enemy).attack(player);
+          }
+          break;
+        case EnemyType.OGRE:
+          assert enemy instanceof Ogre;
+          if (((Ogre) enemy).canAttack(player)) {
+            ((Ogre) enemy).attack(player);
+          }
+          break;
+        case EnemyType.SNAKEMAGE:
+          assert enemy instanceof SnakeMage;
+          if (((SnakeMage) enemy).canAttack(player)) {
+            ((SnakeMage) enemy).attack(player);
+          }
+          break;
+        default: {}
+      }
+    }
+  }
+
   private void showGameOverScreen() {
     boolean won = session.getGameState() == GameState.GAMEWON;
   }
@@ -230,9 +271,13 @@ public class GameController {
       default -> {}
     }
 
+
+    // TODO: посчитать расстояние между игрооком и монстром
+    //      и поставить флаг преследования
+    // TODO: оживить атаку монстров
+
+    attackFromEnemies();
     moveEnemies();
-
-
 
     updateVisibility(session.getCurrentLevel().getGrid(), session.getPlayer().getPosition());
     checkLevelCompletion();

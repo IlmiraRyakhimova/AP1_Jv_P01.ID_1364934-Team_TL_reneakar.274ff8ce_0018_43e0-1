@@ -31,7 +31,7 @@ public class Zombie extends Enemy implements AttackerCharacter, MoveableCharacte
 
     @Override
     public boolean probabilityAttack(Character target) {
-        return getAgility() > target.getAgility();
+        return getAgility() >= target.getAgility();
     }
 
     @Override

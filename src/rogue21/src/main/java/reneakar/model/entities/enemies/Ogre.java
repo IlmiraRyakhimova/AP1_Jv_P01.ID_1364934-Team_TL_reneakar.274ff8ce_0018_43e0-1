@@ -31,7 +31,7 @@ public class Ogre extends Enemy implements AttackerCharacter, MoveableCharacter 
 
     @Override
     public boolean probabilityAttack(Character target) {
-        return getAgility() > target.getAgility();
+        return getAgility() >= target.getAgility();
     }
 
     @Override
