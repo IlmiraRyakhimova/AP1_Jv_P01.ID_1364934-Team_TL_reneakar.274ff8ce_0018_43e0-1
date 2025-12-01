@@ -132,19 +132,22 @@ public class GameController {
 
       Player player = session.getPlayer();
       ArrayList<Enemy> enemies = session.getEnemies();
-      ArrayList<Position> enemiesPositions = new ArrayList<>();
 
       for (Enemy enemy : enemies) {
         Position enemyPos = enemy.getPosition();
 
+
+        grid[enemyPos.y()][enemyPos.x()].setOccupant(null);
         grid[enemyPos.y()][enemyPos.x()].setType(CellType.FLOOR);
 
         switch (enemy.getType()) {
           case EnemyType.GHOST:
+            assert enemy instanceof Ghost;
             enemyPos = ((Ghost) enemy).step(cells, player.getPosition());
             if (((Ghost) enemy).canMove(cells, enemyPos)) {
               ((Ghost) enemy).move(enemyPos);
             }
+            break;
           case EnemyType.ZOMBIE:
             assert enemy instanceof Zombie;
             enemyPos =  ((Zombie) enemy).step(cells, player.getPosition());
