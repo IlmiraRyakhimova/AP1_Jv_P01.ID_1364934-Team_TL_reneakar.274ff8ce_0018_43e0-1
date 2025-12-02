@@ -56,16 +56,6 @@ public class Ghost extends Enemy implements AttackerCharacter, MoveableCharacter
         setPosition(position);
     }
 
-    @Override
-    public Position step(List<Cell> cells, Position playerPosition) {
-        return null;
-    }
-
-    @Override
-    public Position chasingPlayer(List<Cell> cells, Position playerPosition) {
-      return null;
-    }
-
     /*
        Паттерн: выбирается рандомное направление движения,
        в том числе и отсутствие изменения позиции (направление CURRENT).

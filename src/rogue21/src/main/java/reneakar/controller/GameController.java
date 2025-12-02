@@ -297,11 +297,6 @@ public class GameController {
       }
     }
 
-
-    // TODO: посчитать расстояние между игрооком и монстром
-    //      и поставить флаг преследования
-    // TODO: оживить атаку монстров
-
     Player player = session.getPlayer();
     ArrayList<Enemy> enemies = session.getEnemies();
 

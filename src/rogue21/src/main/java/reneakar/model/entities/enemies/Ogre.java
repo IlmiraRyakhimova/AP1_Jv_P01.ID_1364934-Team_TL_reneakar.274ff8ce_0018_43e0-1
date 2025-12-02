@@ -60,26 +60,6 @@ public class Ogre extends Enemy implements AttackerCharacter, MoveableCharacter 
     }
 
     @Override
-    public Position step(List<Cell> cells, Position playerPosition) {
-        Position newPosition;
-        if (!this.isChasingPlayer()) {
-            newPosition = followPattern(cells);
-        } else {
-            newPosition = chasingPlayer(cells, playerPosition);
-            if (newPosition == null) {
-                newPosition = this.getPosition();
-            }
-        }
-        return newPosition;
-    }
-
-    // TODO: огр двигается на 2 клетки вперед
-    @Override
-    public Position chasingPlayer(List<Cell> cells, Position playerPosition) {
-        return null;
-    }
-
-    @Override
     public Position followPattern(List<Cell> cells) {
         Directions newDirection = Directions.getRandom();
         Position newPosition = newDirection.move(newDirection.move(getPosition()));

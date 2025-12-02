@@ -59,11 +59,6 @@ public class Zombie extends Enemy implements AttackerCharacter, MoveableCharacte
         setPosition(position);
     }
 
-    @Override
-    public Position step(List<Cell> cells, Position playerPosition) {
-      return null;
-    }
-
     /*
     Паттерн: выбирается рандомное направление движения,
     в том числе и отсутствие изменения позиции (направление CURRENT)

@@ -60,30 +60,6 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
         setPosition(position);
     }
 
-    @Override
-    public Position step(List<Cell> cells, Position playerPosition) {
-        Position newPosition;
-        if (!this.isChasingPlayer()) {
-            newPosition = followPattern(cells);
-        } else {
-            newPosition = chasingPlayer(cells, playerPosition);
-            if (newPosition == null) {
-                newPosition = this.getPosition();
-            }
-        }
-        return newPosition;
-    }
-
-    /*
-    Когда начинается преследование игрока,
-    все монстры двигаются по одному паттерну,
-    кратчайшим путем по соседним клеткам в сторону игрока.
-     */
-
-    @Override
-    public Position chasingPlayer(List<Cell> cells, Position playerPosition) {
-       return null;
-    }
     /*
         Паттерн: U -> R -> D -> L -> U и т.д. по кругу
         Если не получается сдвинуть, то просто меняем направление

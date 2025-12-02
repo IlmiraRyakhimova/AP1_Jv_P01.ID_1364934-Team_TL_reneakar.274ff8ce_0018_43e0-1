@@ -150,11 +150,6 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
         setPosition(position);
     }
 
-    @Override
-    public Position step(List<Cell> cells, Position playerPosition) {
-        return playerPosition;
-    }
-
     public void sleep() {
         this.sleeping = true;
     }

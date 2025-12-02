@@ -56,24 +56,6 @@ public class SnakeMage extends Enemy implements AttackerCharacter, MoveableChara
         setPosition(position);
     }
 
-    @Override
-    public Position step(List<Cell> cells, Position playerPosition) {
-        Position newPosition;
-        if (!this.isChasingPlayer()) {
-            newPosition = followPattern(cells);
-        } else {
-            newPosition = chasingPlayer(cells, playerPosition);
-            if (newPosition == null) {
-                newPosition = this.getPosition();
-            }
-        }
-        return newPosition;
-    }
-
-    @Override
-    public Position chasingPlayer(List<Cell> cells, Position playerPosition) {
-      return null;
-    }
     public Position checkNewDirections(List<Cell> cells, Directions newDirection1, Directions newDirection2) {
         Position newPosition = newDirection1.move(this.getPosition());
         if (canMove(cells, newPosition)) {

@@ -25,7 +25,6 @@ public abstract class Enemy extends Character {
         this.type = type;
         this.hostility = hostility;
         this.direction = Directions.CURRENT;
-        this.chasing = false;
     }
 
     public int getHostility() {
@@ -52,19 +51,7 @@ public abstract class Enemy extends Character {
         this.direction = direction;
     }
 
-    public boolean isChasingPlayer() {
-        return chasing;
-    }
-
-    public void setChasingPlayer() {
-        this.chasing = true;
-    }
-
     public Position followPattern(List<Cell> cells) {
-        return this.getPosition();
-    }
-
-    public Position chasingPlayer(List<Cell> cells, Position playerPosition) {
         return this.getPosition();
     }
 }

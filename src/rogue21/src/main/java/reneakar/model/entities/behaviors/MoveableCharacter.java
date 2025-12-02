@@ -11,6 +11,4 @@ public interface MoveableCharacter {
     // только для монстров
     // TODO: возможно стоит сделать отдельный интерфейс movements pattern
     // TODO: может быть стоит заранее создавать паттерн и возвращать его ввиде List
-
-    Position step(List<Cell> neighboringCells, Position targetPosition);
 }
