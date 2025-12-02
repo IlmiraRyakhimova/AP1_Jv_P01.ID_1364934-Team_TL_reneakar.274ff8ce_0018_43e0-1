@@ -5,7 +5,6 @@ import reneakar.model.entities.Character;
 import reneakar.model.entities.Player;
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.MoveableCharacter;
-import reneakar.model.entities.enemies.algorithms.Graph;
 import reneakar.model.enums.CharScale;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
@@ -26,7 +25,11 @@ public class Ogre extends Enemy implements AttackerCharacter, MoveableCharacter 
 
   @Override
   public boolean canAttack(Character target) {
-    return this.getPosition().isNeighborsWith(target.getPosition());
+    this.evenAttack = !this.evenAttack;
+    if (!this.evenAttack) {
+      return this.getPosition().isNeighborsWith(target.getPosition());
+    }
+    return false;
   }
 
   @Override
@@ -68,13 +71,5 @@ public class Ogre extends Enemy implements AttackerCharacter, MoveableCharacter 
       return newPosition;
     }
     return this.getPosition();
-  }
-
-  public boolean isEvenAttack() {
-    return evenAttack;
-  }
-
-  public void setEvenAttack(boolean evenAttack) {
-    this.evenAttack = evenAttack;
   }
 }
