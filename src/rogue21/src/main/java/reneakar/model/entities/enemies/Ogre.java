@@ -76,19 +76,7 @@ public class Ogre extends Enemy implements AttackerCharacter, MoveableCharacter 
     // TODO: огр двигается на 2 клетки вперед
     @Override
     public Position chasingPlayer(List<Cell> cells, Position playerPosition) {
-        Graph cellsGraph = new Graph(cells);
-        Cell playerCell = null, thisCell = null;
-        for (Cell cell : cells) {
-            if (cell.getPosition().equals(playerPosition)) {
-                playerCell = cell;
-            }
-            if (cell.getPosition().equals(this.getPosition())) {
-                thisCell = cell;
-            }
-        }
-
-        List<Cell> path = cellsGraph.getPath(thisCell, playerCell);
-        return path.get(2).getPosition();
+        return null;
     }
 
     @Override

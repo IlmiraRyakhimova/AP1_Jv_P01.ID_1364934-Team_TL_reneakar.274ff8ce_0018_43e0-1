@@ -61,34 +61,7 @@ public class Zombie extends Enemy implements AttackerCharacter, MoveableCharacte
 
     @Override
     public Position step(List<Cell> cells, Position playerPosition) {
-        Position newPosition;
-        if (!this.isChasingPlayer()) {
-            newPosition = followPattern(cells);
-        } else {
-            newPosition = chasingPlayer(cells, playerPosition);
-            if (newPosition == null) {
-                newPosition = this.getPosition();
-            }
-        }
-        return newPosition;
-    }
-
-
-    @Override
-    public Position chasingPlayer(List<Cell> cells, Position playerPosition) {
-        Graph cellsGraph = new Graph(cells);
-        Cell playerCell = null, thisCell = null;
-        for (Cell cell : cells) {
-            if (cell.getPosition().equals(playerPosition)) {
-                playerCell = cell;
-            }
-            if (cell.getPosition().equals(this.getPosition())) {
-                thisCell = cell;
-            }
-        }
-
-        List<Cell> path = cellsGraph.getPath(thisCell, playerCell);
-        return path.get(1).getPosition();
+      return null;
     }
 
     /*

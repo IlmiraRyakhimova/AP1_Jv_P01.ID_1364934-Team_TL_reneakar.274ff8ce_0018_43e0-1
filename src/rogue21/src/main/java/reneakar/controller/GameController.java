@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+
 import reneakar.datalayer.SaveManager;
 import reneakar.datalayer.Statistics;
 import reneakar.model.GameSession;
@@ -11,17 +12,20 @@ import reneakar.model.entities.Cell;
 import reneakar.model.entities.Level;
 import reneakar.model.entities.Player;
 import reneakar.model.entities.enemies.*;
+import reneakar.model.entities.enemies.algorithms.Graph;
 import reneakar.model.entities.items.*;
 import reneakar.model.enums.CellType;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.enums.GameState;
 import reneakar.model.valueobjects.Position;
+
 import java.util.Set;
+
 import reneakar.model.utils.VisibilityCalculator;
 
 public class GameController {
-    private GameSession session;
+  private GameSession session;
 
   public GameController(GameSession session) {
     this.session = session;
@@ -34,7 +38,7 @@ public class GameController {
   public void startGame() {
     if (session != null) {
       session.setGameState(GameState.PLAYING);
-        updateVisibility(session.getCurrentLevel().getGrid(), session.getPlayer().getPosition());
+      updateVisibility(session.getCurrentLevel().getGrid(), session.getPlayer().getPosition());
     }
   }
 
@@ -67,7 +71,7 @@ public class GameController {
       stats.setFinalStrength(player.getStrength());
       stats.setFinalAgility(player.getAgility());
       stats.setFinalMaxHealth(player.getMaxHealth());
-      
+
       SaveManager.saveStatistics(stats);
       SaveManager.deleteCurrentSession();
     } catch (IOException e) {
@@ -124,63 +128,82 @@ public class GameController {
   }
 
   private void moveEnemies() {
-      List<Cell> cells = new ArrayList<>();
-      Cell[][] grid = session.getCurrentLevel().getGrid();
-      for (Cell[] row : grid) {
-          cells.addAll(Arrays.asList(row));
-      }
+    Player player = session.getPlayer();
+    ArrayList<Enemy> enemies = session.getEnemies();
 
-      Player player = session.getPlayer();
-      ArrayList<Enemy> enemies = session.getEnemies();
+    List<Cell> cells = new ArrayList<>();
+    Cell[][] grid = session.getCurrentLevel().getGrid();
+    for (Cell[] row : grid) {
+      cells.addAll(Arrays.asList(row));
+    }
 
-      for (Enemy enemy : enemies) {
-        Position enemyPos = enemy.getPosition();
+    for (Enemy enemy : enemies) {
+      Position enemyPos = enemy.getPosition();
+      Position enemyOldPos = enemyPos;
 
+      enemyPos = enemy.followPattern(cells);
 
-        grid[enemyPos.y()][enemyPos.x()].setOccupant(null);
-        grid[enemyPos.y()][enemyPos.x()].setType(CellType.FLOOR);
+      Cell playerCell = null, thisCell = null;
 
-        switch (enemy.getType()) {
-          case EnemyType.GHOST:
-            assert enemy instanceof Ghost;
-            enemyPos = ((Ghost) enemy).step(cells, player.getPosition());
-            if (((Ghost) enemy).canMove(cells, enemyPos)) {
-              ((Ghost) enemy).move(enemyPos);
-            }
-            break;
-          case EnemyType.ZOMBIE:
-            assert enemy instanceof Zombie;
-            enemyPos =  ((Zombie) enemy).step(cells, player.getPosition());
-            if (((Zombie) enemy).canMove(cells, enemyPos)) {
-              ((Zombie) enemy).move(enemyPos);
-            }
-            break;
-          case EnemyType.VAMPIRE:
-            assert enemy instanceof Vampire;
-            enemyPos = ((Vampire) enemy).step(cells, player.getPosition());
-            if (((Vampire) enemy).canMove(cells, enemyPos)) {
-              ((Vampire) enemy).move(enemyPos);
-            }
-            break;
-          case EnemyType.OGRE:
-            assert enemy instanceof Ogre;
-            enemyPos = ((Ogre) enemy).step(cells, player.getPosition());
-            if (((Ogre) enemy).canMove(cells, enemyPos)) {
-              ((Ogre) enemy).move(enemyPos);
-            }
-            break;
-          case EnemyType.SNAKEMAGE:
-            assert enemy instanceof SnakeMage;
-            enemyPos = ((SnakeMage) enemy).step(cells, player.getPosition());
-            if (((SnakeMage) enemy).canMove(cells, enemyPos)) {
-              ((SnakeMage) enemy).move(enemyPos);
-            }
-            break;
-          default: {}
+      for (Cell cell : cells) {
+        if (cell.getPosition().equals(player.getPosition())) {
+          playerCell = cell;
         }
-
-        grid[enemyPos.y()][enemyPos.x()].setOccupant(enemy);
+        if (cell.getPosition().equals(enemy.getPosition())) {
+          thisCell = cell;
+        }
       }
+      Graph graph = new Graph(cells, thisCell, playerCell);
+
+      List<Cell> path = graph.getPath(thisCell, playerCell);
+      if (!path.isEmpty() && path.size() <= enemy.getAgility() / 10) {
+        if (enemy.getType() == EnemyType.OGRE) {
+          enemyPos = new Position(path.get(2).getPosition().y(), path.get(2).getPosition().x());
+        } else {
+          enemyPos = new Position(path.get(1).getPosition().y(), path.get(1).getPosition().x());
+        }
+      }
+
+      switch (enemy.getType()) {
+        case EnemyType.GHOST:
+          assert enemy instanceof Ghost;
+          if (((Ghost) enemy).canMove(cells, enemyPos)) {
+            ((Ghost) enemy).move(enemyPos);
+          }
+          break;
+        case EnemyType.ZOMBIE:
+          assert enemy instanceof Zombie;
+          if (((Zombie) enemy).canMove(cells, enemyPos)) {
+            ((Zombie) enemy).move(enemyPos);
+          }
+          break;
+        case EnemyType.VAMPIRE:
+          assert enemy instanceof Vampire;
+          if (((Vampire) enemy).canMove(cells, enemyPos)) {
+            ((Vampire) enemy).move(enemyPos);
+          }
+          break;
+        case EnemyType.OGRE:
+          assert enemy instanceof Ogre;
+          if (((Ogre) enemy).canMove(cells, enemyPos)) {
+            ((Ogre) enemy).move(enemyPos);
+          }
+          break;
+        case EnemyType.SNAKEMAGE:
+          assert enemy instanceof SnakeMage;
+          if (((SnakeMage) enemy).canMove(cells, enemyPos)) {
+            ((SnakeMage) enemy).move(enemyPos);
+          }
+          break;
+        default: {
+        }
+      }
+
+      grid[enemyOldPos.y()][enemyOldPos.x()].setOccupant(null);
+      grid[enemyOldPos.y()][enemyOldPos.x()].setType(CellType.FLOOR);
+
+      grid[enemyPos.y()][enemyPos.x()].setOccupant(enemy);
+    }
   }
 
   private void attackFromEnemies() {
@@ -219,7 +242,8 @@ public class GameController {
             ((SnakeMage) enemy).attack(player);
           }
           break;
-        default: {}
+        default: {
+        }
       }
     }
   }
@@ -232,7 +256,8 @@ public class GameController {
     switch (input) {
       case 'p' -> resumeGame();
       case 'r' -> restartGame();
-      default -> {}
+      default -> {
+      }
     }
   }
 
@@ -251,7 +276,7 @@ public class GameController {
     }
 
     if (session.getGameState() == GameState.GAMEOVER
-        || session.getGameState() == GameState.GAMEWON) {
+            || session.getGameState() == GameState.GAMEWON) {
       handleGameOverInput(input);
       return;
     }
@@ -268,7 +293,8 @@ public class GameController {
       case 'x' -> dropSelectedItem();
       case 'q' -> exitToMainMenu();
 
-      default -> {}
+      default -> {
+      }
     }
 
 
@@ -276,8 +302,11 @@ public class GameController {
     //      и поставить флаг преследования
     // TODO: оживить атаку монстров
 
-    attackFromEnemies();
+    Player player = session.getPlayer();
+    ArrayList<Enemy> enemies = session.getEnemies();
+
     moveEnemies();
+    attackFromEnemies();
 
     updateVisibility(session.getCurrentLevel().getGrid(), session.getPlayer().getPosition());
     checkLevelCompletion();
@@ -303,8 +332,8 @@ public class GameController {
         if (weapon.isEquipped()) {
           // Если оружие уже экипировано - снимаем его
           weapon.unequip(
-              Arrays.stream(session.getCurrentLevel().getGrid()).flatMap(Arrays::stream).toList(),
-              session.getPlayer());
+                  Arrays.stream(session.getCurrentLevel().getGrid()).flatMap(Arrays::stream).toList(),
+                  session.getPlayer());
           session.addLog("Снято: " + getItemDisplayName(weapon));
         } else {
           // Иначе экипируем
@@ -416,8 +445,8 @@ public class GameController {
     if (item instanceof Weapon weapon) {
       // Для оружия используем специальный метод
       dropPos =
-          weapon.dropToGround(
-              Arrays.stream(grid).flatMap(Arrays::stream).toList(), session.getPlayer());
+              weapon.dropToGround(
+                      Arrays.stream(grid).flatMap(Arrays::stream).toList(), session.getPlayer());
 
       // Оружие уже удалено из рюкзака в dropToGround()
     } else {
@@ -468,26 +497,25 @@ public class GameController {
   }
 
 
-
-    private void updateVisibility(Cell[][] grid, Position playerPos) {
-        for (Cell[] row : grid) {
-            for (Cell cell : row) {
-                cell.setVisible(false); // Сбрасываем видимость
-            }
-        }
-
-        Set<Position> visiblePositions;
-
-        if (VisibilityCalculator.isInRoom(grid, playerPos)) {
-            visiblePositions = VisibilityCalculator.getRoomCells(grid, playerPos);
-        } else {
-            visiblePositions = VisibilityCalculator.calculateVisibleCells(grid, playerPos);
-        }
-
-        for (Position pos : visiblePositions) {
-            Cell cell = grid[pos.y()][pos.x()];
-            cell.setVisible(true);
-            cell.setExplored(true); // Помечаем как исследованную
-        }
+  private void updateVisibility(Cell[][] grid, Position playerPos) {
+    for (Cell[] row : grid) {
+      for (Cell cell : row) {
+        cell.setVisible(false); // Сбрасываем видимость
+      }
     }
+
+    Set<Position> visiblePositions;
+
+    if (VisibilityCalculator.isInRoom(grid, playerPos)) {
+      visiblePositions = VisibilityCalculator.getRoomCells(grid, playerPos);
+    } else {
+      visiblePositions = VisibilityCalculator.calculateVisibleCells(grid, playerPos);
+    }
+
+    for (Position pos : visiblePositions) {
+      Cell cell = grid[pos.y()][pos.x()];
+      cell.setVisible(true);
+      cell.setExplored(true); // Помечаем как исследованную
+    }
+  }
 }
