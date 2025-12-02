@@ -127,16 +127,17 @@ public class GameController {
     }
   }
 
-  private void moveEnemies() {
+  private void actionEnemies() {
+    // Получаем нужные объекты
     Player player = session.getPlayer();
     ArrayList<Enemy> enemies = session.getEnemies();
-
     List<Cell> cells = new ArrayList<>();
     Cell[][] grid = session.getCurrentLevel().getGrid();
     for (Cell[] row : grid) {
       cells.addAll(Arrays.asList(row));
     }
 
+    // Рассматриваем отдельно каждого монстра
     for (Enemy enemy : enemies) {
       Position enemyPos = enemy.getPosition();
       Position enemyOldPos = enemyPos;
@@ -153,8 +154,11 @@ public class GameController {
           thisCell = cell;
         }
       }
-      Graph graph = new Graph(cells, thisCell, playerCell);
 
+      // Нужно построить граф в котором будут учитывать только клетки на которые можно
+      // перейти (floor) и клетки моба и игрока
+      Graph graph = new Graph(cells, thisCell, playerCell);
+      // Получаем кратчайший путь
       List<Cell> path = graph.getPath(thisCell, playerCell);
       if (!path.isEmpty() && path.size() <= enemy.getAgility() / 10) {
         if (enemy.getType() == EnemyType.OGRE) {
@@ -164,11 +168,16 @@ public class GameController {
         }
       }
 
+      // Меняем координату и атакуем игрока,
+      // если это возможно
       switch (enemy.getType()) {
         case EnemyType.GHOST:
           assert enemy instanceof Ghost;
           if (((Ghost) enemy).canMove(cells, enemyPos)) {
             ((Ghost) enemy).move(enemyPos);
+          }
+          if (((Ghost) enemy).canAttack(player)) {
+            ((Ghost) enemy).attack(player);
           }
           break;
         case EnemyType.ZOMBIE:
@@ -176,11 +185,17 @@ public class GameController {
           if (((Zombie) enemy).canMove(cells, enemyPos)) {
             ((Zombie) enemy).move(enemyPos);
           }
+          if (((Zombie) enemy).canAttack(player)) {
+            ((Zombie) enemy).attack(player);
+          }
           break;
         case EnemyType.VAMPIRE:
           assert enemy instanceof Vampire;
           if (((Vampire) enemy).canMove(cells, enemyPos)) {
             ((Vampire) enemy).move(enemyPos);
+          }
+          if (((Vampire) enemy).canAttack(player)) {
+            ((Vampire) enemy).attack(player);
           }
           break;
         case EnemyType.OGRE:
@@ -188,56 +203,15 @@ public class GameController {
           if (((Ogre) enemy).canMove(cells, enemyPos)) {
             ((Ogre) enemy).move(enemyPos);
           }
-          break;
-        case EnemyType.SNAKEMAGE:
-          assert enemy instanceof SnakeMage;
-          if (((SnakeMage) enemy).canMove(cells, enemyPos)) {
-            ((SnakeMage) enemy).move(enemyPos);
-          }
-          break;
-        default: {
-        }
-      }
-
-      grid[enemyOldPos.y()][enemyOldPos.x()].setOccupant(null);
-      grid[enemyOldPos.y()][enemyOldPos.x()].setType(CellType.FLOOR);
-
-      grid[enemyPos.y()][enemyPos.x()].setOccupant(enemy);
-    }
-  }
-
-  private void attackFromEnemies() {
-    Player player = session.getPlayer();
-    ArrayList<Enemy> enemies = session.getEnemies();
-
-    for (Enemy enemy : enemies) {
-      switch (enemy.getType()) {
-        case EnemyType.GHOST:
-          assert enemy instanceof Ghost;
-          if (((Ghost) enemy).canAttack(player)) {
-            ((Ghost) enemy).attack(player);
-          }
-          break;
-        case EnemyType.ZOMBIE:
-          assert enemy instanceof Zombie;
-          if (((Zombie) enemy).canAttack(player)) {
-            ((Zombie) enemy).attack(player);
-          }
-          break;
-        case EnemyType.VAMPIRE:
-          assert enemy instanceof Vampire;
-          if (((Vampire) enemy).canAttack(player)) {
-            ((Vampire) enemy).attack(player);
-          }
-          break;
-        case EnemyType.OGRE:
-          assert enemy instanceof Ogre;
           if (((Ogre) enemy).canAttack(player)) {
             ((Ogre) enemy).attack(player);
           }
           break;
         case EnemyType.SNAKEMAGE:
           assert enemy instanceof SnakeMage;
+          if (((SnakeMage) enemy).canMove(cells, enemyPos)) {
+            ((SnakeMage) enemy).move(enemyPos);
+          }
           if (((SnakeMage) enemy).canAttack(player)) {
             ((SnakeMage) enemy).attack(player);
           }
@@ -245,6 +219,13 @@ public class GameController {
         default: {
         }
       }
+
+      // Очищаем старую координату
+      grid[enemyOldPos.y()][enemyOldPos.x()].setOccupant(null);
+      grid[enemyOldPos.y()][enemyOldPos.x()].setType(CellType.FLOOR);
+
+      // На новую координату ставим монстра
+      grid[enemyPos.y()][enemyPos.x()].setOccupant(enemy);
     }
   }
 
@@ -297,11 +278,18 @@ public class GameController {
       }
     }
 
-    Player player = session.getPlayer();
-    ArrayList<Enemy> enemies = session.getEnemies();
-
-    moveEnemies();
-    attackFromEnemies();
+    switch (input) {
+      case 'w':
+      case 'a':
+      case 's':
+      case 'd': {
+        actionEnemies();
+        break;
+      }
+      default: {
+        break;
+      }
+    }
 
     updateVisibility(session.getCurrentLevel().getGrid(), session.getPlayer().getPosition());
     checkLevelCompletion();
