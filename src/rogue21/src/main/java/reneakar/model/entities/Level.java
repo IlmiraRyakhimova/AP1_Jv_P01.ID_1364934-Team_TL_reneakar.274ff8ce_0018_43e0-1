@@ -3,6 +3,7 @@ package reneakar.model.entities;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
 import reneakar.model.entities.enemies.Enemy;
 import reneakar.model.entities.items.Item;
 import reneakar.model.services.levelgenerator.algorithms.connectors.RoomConnector;
@@ -78,11 +79,11 @@ public class Level {
     // 3.1) ПРОВЕРКА СВЯЗНОСТИ ГРАФА КОМНАТ
     List<Room> rooms = sectors.stream().map(Sector::getRoom).toList();
     ConnectivityValidator validator = new ConnectivityValidator();
-    
+
     if (!validator.validateGraph(rooms, connections)) {
       throw new IllegalStateException(
-          "Ошибка генерации уровня: граф комнат не связен или содержит ошибки! " +
-          "Уровень: " + level + ", Стратегия: " + connectorName
+              "Ошибка генерации уровня: граф комнат не связен или содержит ошибки! " +
+                      "Уровень: " + level + ", Стратегия: " + connectorName
       );
     }
 

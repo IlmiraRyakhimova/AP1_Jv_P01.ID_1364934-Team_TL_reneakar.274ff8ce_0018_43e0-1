@@ -1,6 +1,7 @@
 package reneakar.model.entities;
 
 import java.util.Random;
+
 import reneakar.model.valueobjects.Position;
 
 public class Sector {
@@ -78,9 +79,9 @@ public class Sector {
 
   public boolean contains(Position position) {
     return position.x() >= start.x()
-        && position.x() <= end.x()
-        && position.y() >= start.y()
-        && position.y() <= end.y();
+            && position.x() <= end.x()
+            && position.y() >= start.y()
+            && position.y() <= end.y();
   }
 
   public Position getRandomPositionInside() {
@@ -93,6 +94,6 @@ public class Sector {
   @Override
   public String toString() {
     return String.format(
-        "Sector[%d,%d -> %d,%d]", start.x(), start.y(), end.x(), end.y());
+            "Sector[%d,%d -> %d,%d]", start.x(), start.y(), end.x(), end.y());
   }
 }

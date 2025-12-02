@@ -2,6 +2,7 @@ package reneakar.model.entities;
 
 import java.util.Arrays;
 import java.util.List;
+
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.EquippableItem;
 import reneakar.model.entities.behaviors.MoveableCharacter;
@@ -14,160 +15,160 @@ import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
 public class Player extends Character implements AttackerCharacter, MoveableCharacter {
-    private final Backpack backpack;
-    private int maxHealth;
-    private Weapon currentWeapon;
-    private boolean sleeping = false; // змей-маг может усыпить игрока
-    private int selectedInventoryIndex = 0;
+  private final Backpack backpack;
+  private int maxHealth;
+  private Weapon currentWeapon;
+  private boolean sleeping = false; // змей-маг может усыпить игрока
+  private int selectedInventoryIndex = 0;
 
-    @SuppressWarnings("unused")
-    private Player() {
-        super(new Position(0, 0), 0, 0, 0);
-        this.backpack = new Backpack(9);
-        this.maxHealth = 0;
-        this.currentWeapon = null;
-    }
+  @SuppressWarnings("unused")
+  private Player() {
+    super(new Position(0, 0), 0, 0, 0);
+    this.backpack = new Backpack(9);
+    this.maxHealth = 0;
+    this.currentWeapon = null;
+  }
 
-    public Player(Position position, int maxHealth, int currentHealth, int agility, int strength) {
-        super(position, currentHealth, agility, strength);
-        this.maxHealth = maxHealth;
-        this.currentWeapon = null;
-        this.backpack = new Backpack(9);
-    }
+  public Player(Position position, int maxHealth, int currentHealth, int agility, int strength) {
+    super(position, currentHealth, agility, strength);
+    this.maxHealth = maxHealth;
+    this.currentWeapon = null;
+    this.backpack = new Backpack(9);
+  }
 
-    public int getSelectedInventoryIndex() {
-        return selectedInventoryIndex;
-    }
+  public int getSelectedInventoryIndex() {
+    return selectedInventoryIndex;
+  }
 
-    public void setSelectedInventoryIndex(int selectedInventoryIndex) {
-        this.selectedInventoryIndex = selectedInventoryIndex;
-    }
+  public void setSelectedInventoryIndex(int selectedInventoryIndex) {
+    this.selectedInventoryIndex = selectedInventoryIndex;
+  }
 
-    public void selectNextItem() {
-        int size = backpack.getItems().size();
-        if (size > 0) {
-            selectedInventoryIndex = (selectedInventoryIndex + 1) % size;
-        }
+  public void selectNextItem() {
+    int size = backpack.getItems().size();
+    if (size > 0) {
+      selectedInventoryIndex = (selectedInventoryIndex + 1) % size;
     }
+  }
 
-    public void selectPreviousItem() {
-        int size = backpack.getItems().size();
-        if (size > 0) {
-            selectedInventoryIndex = (selectedInventoryIndex - 1 + size) % size;
-        }
+  public void selectPreviousItem() {
+    int size = backpack.getItems().size();
+    if (size > 0) {
+      selectedInventoryIndex = (selectedInventoryIndex - 1 + size) % size;
     }
+  }
 
-    public Item getSelectedItem() {
-        List<Item> items = backpack.getItems();
-        if (items.isEmpty() || selectedInventoryIndex >= items.size()) {
-            return null;
-        }
-        return items.get(selectedInventoryIndex);
+  public Item getSelectedItem() {
+    List<Item> items = backpack.getItems();
+    if (items.isEmpty() || selectedInventoryIndex >= items.size()) {
+      return null;
     }
+    return items.get(selectedInventoryIndex);
+  }
 
-    public Weapon getCurrentWeapon() {
-        return this.currentWeapon;
-    }
+  public Weapon getCurrentWeapon() {
+    return this.currentWeapon;
+  }
 
-    public void setCurrentWeapon(Weapon weapon) {
-        this.currentWeapon = weapon;
-    }
-    
-    // Метод для экипировки оружия
-    public void equip(Weapon weapon, Cell[][] grid) {
-        // 1. Проверяем, есть ли уже экипированное оружие
-        Weapon currentWeapon = getCurrentWeapon();
-        
-        if (currentWeapon != null && currentWeapon != weapon) {
-            // Снимаем текущее оружие
-            currentWeapon.unequip(
-                java.util.Arrays.stream(grid).flatMap(java.util.Arrays::stream).toList(), 
-                this
-            );
-        }
-        
-        // 2. Экипируем новое оружие (если оно не то же самое)
-        if (currentWeapon != weapon) {
-            weapon.equip(this);
-        }
+  public void setCurrentWeapon(Weapon weapon) {
+    this.currentWeapon = weapon;
+  }
+
+  // Метод для экипировки оружия
+  public void equip(Weapon weapon, Cell[][] grid) {
+    // 1. Проверяем, есть ли уже экипированное оружие
+    Weapon currentWeapon = getCurrentWeapon();
+
+    if (currentWeapon != null && currentWeapon != weapon) {
+      // Снимаем текущее оружие
+      currentWeapon.unequip(
+              java.util.Arrays.stream(grid).flatMap(java.util.Arrays::stream).toList(),
+              this
+      );
     }
 
-    public int getMaxHealth() {
-        return maxHealth;
+    // 2. Экипируем новое оружие (если оно не то же самое)
+    if (currentWeapon != weapon) {
+      weapon.equip(this);
     }
+  }
 
-    public void setMaxHealth(int newMaxHealth) {
-        this.maxHealth = newMaxHealth;
-    }
+  public int getMaxHealth() {
+    return maxHealth;
+  }
 
-    public Backpack getBackpack() {
-        return this.backpack;
-    }
+  public void setMaxHealth(int newMaxHealth) {
+    this.maxHealth = newMaxHealth;
+  }
 
-    public boolean pickItem(Item item) {
-        return this.backpack.addItem(item);
-    }
+  public Backpack getBackpack() {
+    return this.backpack;
+  }
 
-    @Override
-    public boolean canAttack(Character target) {
-        return this.getPosition().isNeighborsWith(target.getPosition());
-    }
+  public boolean pickItem(Item item) {
+    return this.backpack.addItem(item);
+  }
 
-    @Override
-    public boolean probabilityAttack(Character target) {
-        return getAgility() > target.getAgility();
-    }
+  @Override
+  public boolean canAttack(Character target) {
+    return this.getPosition().isNeighborsWith(target.getPosition());
+  }
 
-    @Override
-    public int calcDamage(Character target) {
-        if (((Enemy) target).getType() == EnemyType.VAMPIRE && ((Vampire) target).isFirstAttack()) {
-            ((Vampire) target).setFirstAttack();
-            return 0;
-        }
-        // Бонус оружия уже включен в getStrength() после экипировки
-        return getStrength();
-    }
+  @Override
+  public boolean probabilityAttack(Character target) {
+    return getAgility() > target.getAgility();
+  }
 
-    @Override
-    public void attack(Character target) {
-        if (canAttack(target)) {
-            target.setCurrentHealth(target.getCurrentHealth() - calcDamage(target));
-        }
+  @Override
+  public int calcDamage(Character target) {
+    if (((Enemy) target).getType() == EnemyType.VAMPIRE && ((Vampire) target).isFirstAttack()) {
+      ((Vampire) target).setFirstAttack();
+      return 0;
     }
+    // Бонус оружия уже включен в getStrength() после экипировки
+    return getStrength();
+  }
 
-    @Override
-    public boolean canMove(List<Cell> cells, Position position) {
-        for (Cell cell : cells) {
-            if (cell.getPosition().equals(position)) {
-                return cell.isPassable();
-            }
-        }
-        return false;
+  @Override
+  public void attack(Character target) {
+    if (canAttack(target)) {
+      target.setCurrentHealth(target.getCurrentHealth() - calcDamage(target));
     }
+  }
 
-    @Override
-    public void move(Position position) {
-        setPosition(position);
+  @Override
+  public boolean canMove(List<Cell> cells, Position position) {
+    for (Cell cell : cells) {
+      if (cell.getPosition().equals(position)) {
+        return cell.isPassable();
+      }
     }
+    return false;
+  }
 
-    public void sleep() {
-        this.sleeping = true;
-    }
+  @Override
+  public void move(Position position) {
+    setPosition(position);
+  }
 
-    public void unsleep() {
-        this.sleeping = false;
-    }
+  public void sleep() {
+    this.sleeping = true;
+  }
 
-    public boolean canTakeItem() {
-        return backpack.getSize() != backpack.getCapacity();
-    }
+  public void unsleep() {
+    this.sleeping = false;
+  }
 
-    public void equip(EquippableItem item, Cell[][] grid)  {
-        if(item.canEquip(this)) item.equip(this);
-        else item.unequip(Arrays.stream(grid).flatMap(Arrays::stream).toList(), this);
-    }
+  public boolean canTakeItem() {
+    return backpack.getSize() != backpack.getCapacity();
+  }
 
-    public void use(UsableItem item) {
-        item.use(this);
-    }
+  public void equip(EquippableItem item, Cell[][] grid) {
+    if (item.canEquip(this)) item.equip(this);
+    else item.unequip(Arrays.stream(grid).flatMap(Arrays::stream).toList(), this);
+  }
+
+  public void use(UsableItem item) {
+    item.use(this);
+  }
 }

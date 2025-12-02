@@ -19,58 +19,58 @@ import static java.lang.Math.max;
 //      Из-за высокой враждебности замечает игрока с большого расстояния.
 
 public class Zombie extends Enemy implements AttackerCharacter, MoveableCharacter {
-    // Зомби (отображение: зеленый z): низкая ловкость; средняя сила, враждебность; высокое здоровье.
-    public Zombie(Position position) {
-        super(EnemyType.ZOMBIE, position, CharScale.HIGH.getScale(), CharScale.LOW.getScale(), CharScale.MEDIUM.getScale(), CharScale.MEDIUM.getScale());
-    }
+  // Зомби (отображение: зеленый z): низкая ловкость; средняя сила, враждебность; высокое здоровье.
+  public Zombie(Position position) {
+    super(EnemyType.ZOMBIE, position, CharScale.HIGH.getScale(), CharScale.LOW.getScale(), CharScale.MEDIUM.getScale(), CharScale.MEDIUM.getScale());
+  }
 
-    @Override
-    public boolean canAttack(Character target) {
-        return this.getPosition().isNeighborsWith(target.getPosition());
-    }
+  @Override
+  public boolean canAttack(Character target) {
+    return this.getPosition().isNeighborsWith(target.getPosition());
+  }
 
-    @Override
-    public boolean probabilityAttack(Character target) {
-        return getAgility() >= target.getAgility();
-    }
+  @Override
+  public boolean probabilityAttack(Character target) {
+    return getAgility() >= target.getAgility();
+  }
 
-    @Override
-    public int calcDamage(Character target) {
-        return probabilityAttack(target) ? getStrength() : 0;
-    }
+  @Override
+  public int calcDamage(Character target) {
+    return probabilityAttack(target) ? getStrength() : 0;
+  }
 
-    @Override
-    public void attack(Character target) {
-        target.setCurrentHealth(max(0, target.getCurrentHealth() - calcDamage(target)));
-    }
+  @Override
+  public void attack(Character target) {
+    target.setCurrentHealth(max(0, target.getCurrentHealth() - calcDamage(target)));
+  }
 
-    @Override
-    public boolean canMove(List<Cell> cells, Position position) {
-        for (Cell cell : cells) {
-            if (cell.getPosition().equals(position)) {
-                return cell.isPassable();
-            }
-        }
-        return false;
+  @Override
+  public boolean canMove(List<Cell> cells, Position position) {
+    for (Cell cell : cells) {
+      if (cell.getPosition().equals(position)) {
+        return cell.isPassable();
+      }
     }
+    return false;
+  }
 
-    @Override
-    public void move(Position position) {
-        setPosition(position);
-    }
+  @Override
+  public void move(Position position) {
+    setPosition(position);
+  }
 
-    /*
-    Паттерн: выбирается рандомное направление движения,
-    в том числе и отсутствие изменения позиции (направление CURRENT)
-    */
-    @Override
-    public Position followPattern(List<Cell> cells) {
-        Directions newDirection = Directions.getRandom();
-        Position newPosition = newDirection.move(getPosition());
-        if (canMove(cells, newPosition)) {
-            this.setDirection(newDirection);
-            return newPosition;
-        }
-        return this.getPosition();
+  /*
+  Паттерн: выбирается рандомное направление движения,
+  в том числе и отсутствие изменения позиции (направление CURRENT)
+  */
+  @Override
+  public Position followPattern(List<Cell> cells) {
+    Directions newDirection = Directions.getRandom();
+    Position newPosition = newDirection.move(getPosition());
+    if (canMove(cells, newPosition)) {
+      this.setDirection(newDirection);
+      return newPosition;
     }
+    return this.getPosition();
+  }
 }

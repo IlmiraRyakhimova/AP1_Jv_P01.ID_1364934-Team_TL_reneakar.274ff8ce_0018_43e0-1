@@ -2,6 +2,7 @@ package reneakar.model.entities;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import reneakar.model.enums.CellType;
 import reneakar.model.valueobjects.Position;
 
@@ -47,9 +48,9 @@ public class Room {
         CellType cellType;
 
         if (x == relativeTopLeft.x()
-            || x == relativeTopLeft.x() + width - 1
-            || y == relativeTopLeft.y()
-            || y == relativeTopLeft.y() + height - 1) {
+                || x == relativeTopLeft.x() + width - 1
+                || y == relativeTopLeft.y()
+                || y == relativeTopLeft.y() + height - 1) {
           cellType = CellType.WALL;
         } else {
           cellType = CellType.FLOOR;
@@ -74,9 +75,9 @@ public class Room {
 
   public boolean containsPosition(Position position) {
     return position.x() >= relativeTopLeft.x()
-        && position.x() < relativeTopLeft.x() + width
-        && position.y() >= relativeTopLeft.y()
-        && position.y() < relativeTopLeft.y() + height;
+            && position.x() < relativeTopLeft.x() + width
+            && position.y() >= relativeTopLeft.y()
+            && position.y() < relativeTopLeft.y() + height;
   }
 
   public boolean isOnBorder(Position position) {
@@ -86,9 +87,9 @@ public class Room {
     int right = left + width - 1;
     int bottom = top + height - 1;
     return position.x() == left
-        || position.x() == right
-        || position.y() == top
-        || position.y() == bottom;
+            || position.x() == right
+            || position.y() == top
+            || position.y() == bottom;
   }
 
   public void addDoor(Position doorPosition) {

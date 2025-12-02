@@ -4,10 +4,12 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.screen.Screen;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+
 import reneakar.model.GameSession;
 import reneakar.model.entities.Backpack;
 import reneakar.model.entities.Cell;
@@ -184,7 +186,7 @@ public class MainScreen extends GameScreen {
       return String.format("+%d золота", treasure.getValue());
     } else if (item instanceof Weapon weapon) {
       return String.format(
-          "+%d сила%s", weapon.getStrengthBonus(), weapon.isEquipped() ? " [E]" : "");
+              "+%d сила%s", weapon.getStrengthBonus(), weapon.isEquipped() ? " [E]" : "");
     } else if (item instanceof Food food) {
       return String.format("+%d HP", food.getHealthRestore());
     } else if (item instanceof Elixir elixir) {
@@ -205,7 +207,7 @@ public class MainScreen extends GameScreen {
 
   private void drawInstructions() {
     String instructions =
-        "WASD - движение | ↑↓ - выбор | E - использовать | X - выбросить | P - пауза | Q - выход";
+            "WASD - движение | ↑↓ - выбор | E - использовать | X - выбросить | P - пауза | Q - выход";
     printText(OFFSET_X, 4, COLOR_WHITE, COLOR_BLACK, instructions);
   }
 
@@ -263,8 +265,8 @@ public class MainScreen extends GameScreen {
     } else if (log.contains("урон") || log.contains("умер") || log.contains("погиб")) {
       return COLOR_RED;
     } else if (log.contains("использовали")
-        || log.contains("увеличено")
-        || log.contains("восстановлено")) {
+            || log.contains("увеличено")
+            || log.contains("восстановлено")) {
       return COLOR_CYAN;
     } else if (log.contains("убили") || log.contains("победили")) {
       return COLOR_GREEN;
@@ -461,15 +463,15 @@ public class MainScreen extends GameScreen {
     int currentWeaponBonus = currentWeapon == null ? 0 : currentWeapon.getStrengthBonus();
     // Формируем строку статуса
     String status =
-        String.format(
-            "Уровень: %d | HP: %d/%d | Золото: %d | Сила: %d + %d | Ловкость: %d",
-            levelNum,
-            player.getCurrentHealth(),
-            player.getMaxHealth(),
-            totalGold,
-            player.getStrength(),
-            currentWeaponBonus,
-            player.getAgility());
+            String.format(
+                    "Уровень: %d | HP: %d/%d | Золото: %d | Сила: %d + %d | Ловкость: %d",
+                    levelNum,
+                    player.getCurrentHealth(),
+                    player.getMaxHealth(),
+                    totalGold,
+                    player.getStrength(),
+                    currentWeaponBonus,
+                    player.getAgility());
 
     // Отрисовываем статус-бар
     printText(OFFSET_X, STATUS_BAR_Y, COLOR_WHITE, COLOR_BLACK, status);

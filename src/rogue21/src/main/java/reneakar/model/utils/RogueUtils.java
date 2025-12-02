@@ -3,6 +3,7 @@ package reneakar.model.utils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
 import reneakar.model.entities.Cell;
 import reneakar.model.entities.Room;
 import reneakar.model.entities.Sector;
@@ -11,7 +12,8 @@ import reneakar.model.enums.WallSide;
 import reneakar.model.valueobjects.Position;
 
 public class RogueUtils {
-  private RogueUtils() {}
+  private RogueUtils() {
+  }
 
   public static WallSide getDoorWallSide(List<Sector> sectors, Room roomA, Room roomB) {
     // Находим секторы для комнат
@@ -20,14 +22,14 @@ public class RogueUtils {
 
     // Получаем абсолютные позиции центров секторов
     Position centerA =
-        new Position(
-            sectorA.getStart().x() + sectorA.getWidth() / 2,
-            sectorA.getStart().y() + sectorA.getHeight() / 2);
+            new Position(
+                    sectorA.getStart().x() + sectorA.getWidth() / 2,
+                    sectorA.getStart().y() + sectorA.getHeight() / 2);
 
     Position centerB =
-        new Position(
-            sectorB.getStart().x() + sectorB.getWidth() / 2,
-            sectorB.getStart().y() + sectorB.getHeight() / 2);
+            new Position(
+                    sectorB.getStart().x() + sectorB.getWidth() / 2,
+                    sectorB.getStart().y() + sectorB.getHeight() / 2);
 
     // Вычисляем разницу между центрами
     int deltaX = centerB.x() - centerA.x();

@@ -2,6 +2,7 @@ package reneakar.model.entities;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import reneakar.model.enums.CellType;
 import reneakar.model.valueobjects.Position;
 

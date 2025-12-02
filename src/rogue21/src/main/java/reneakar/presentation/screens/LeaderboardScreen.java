@@ -3,8 +3,10 @@ package reneakar.presentation.screens;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
+
 import java.io.IOException;
 import java.util.List;
+
 import reneakar.datalayer.Statistics;
 
 public class LeaderboardScreen extends GameScreen {
@@ -25,43 +27,43 @@ public class LeaderboardScreen extends GameScreen {
 
     // Заголовок
     printTextCentered(
-        2,
-        COLOR_YELLOW,
-        COLOR_BLACK,
-        "╔═══════════════════════════════════════════════════════════════════════════╗");
+            2,
+            COLOR_YELLOW,
+            COLOR_BLACK,
+            "╔═══════════════════════════════════════════════════════════════════════════╗");
     printTextCentered(
-        3,
-        COLOR_YELLOW,
-        COLOR_BLACK,
-        "║                               ТАБЛИЦА ЛИДЕРОВ                             ║");
+            3,
+            COLOR_YELLOW,
+            COLOR_BLACK,
+            "║                               ТАБЛИЦА ЛИДЕРОВ                             ║");
     printTextCentered(
-        4,
-        COLOR_YELLOW,
-        COLOR_BLACK,
-        "╚═══════════════════════════════════════════════════════════════════════════╝");
+            4,
+            COLOR_YELLOW,
+            COLOR_BLACK,
+            "╚═══════════════════════════════════════════════════════════════════════════╝");
 
     if (leaderboard == null || leaderboard.isEmpty()) {
       printTextCentered(HEIGHT / 2, COLOR_GREY, COLOR_BLACK, "Статистика пока пуста");
       printTextCentered(
-          HEIGHT - 2, COLOR_GREY, COLOR_BLACK, "Нажмите любую клавишу для возврата в меню");
+              HEIGHT - 2, COLOR_GREY, COLOR_BLACK, "Нажмите любую клавишу для возврата в меню");
     } else {
       // Шапка таблицы
       int startY = 7;
       printTextCentered(
-          startY,
-          COLOR_GREEN,
-          COLOR_BLACK,
-          "┌──────┬─────────┬──────────┬─────────┬──────────┬────────────┐");
+              startY,
+              COLOR_GREEN,
+              COLOR_BLACK,
+              "┌──────┬─────────┬──────────┬─────────┬──────────┬────────────┐");
       printTextCentered(
-          startY + 1,
-          COLOR_GREEN,
-          COLOR_BLACK,
-          "│  №   │ Уровень │ Сокровища│  Сила   │ Ловкость │   Max HP   │");
+              startY + 1,
+              COLOR_GREEN,
+              COLOR_BLACK,
+              "│  №   │ Уровень │ Сокровища│  Сила   │ Ловкость │   Max HP   │");
       printTextCentered(
-          startY + 2,
-          COLOR_GREEN,
-          COLOR_BLACK,
-          "├──────┼─────────┼──────────┼─────────┼──────────┼────────────┤");
+              startY + 2,
+              COLOR_GREEN,
+              COLOR_BLACK,
+              "├──────┼─────────┼──────────┼─────────┼──────────┼────────────┤");
 
       // Данные (максимум 10 записей)
       int displayCount = Math.min(10, leaderboard.size());
@@ -79,35 +81,35 @@ public class LeaderboardScreen extends GameScreen {
         }
 
         String row =
-            String.format(
-                "│ %-4d │ %-7d │ %-8d │ %-7d │ %-8d │ %-10d │",
-                i + 1,
-                s.getLevelReached(),
-                s.getTreasuresCollected(),
-                s.getFinalStrength(),
-                s.getFinalAgility(),
-                s.getFinalMaxHealth());
+                String.format(
+                        "│ %-4d │ %-7d │ %-8d │ %-7d │ %-8d │ %-10d │",
+                        i + 1,
+                        s.getLevelReached(),
+                        s.getTreasuresCollected(),
+                        s.getFinalStrength(),
+                        s.getFinalAgility(),
+                        s.getFinalMaxHealth());
 
         printTextCentered(startY + 3 + i, rowColor, COLOR_BLACK, row);
       }
 
       // Нижняя граница таблицы
       printTextCentered(
-          startY + 3 + displayCount,
-          COLOR_GREEN,
-          COLOR_BLACK,
-          "└──────┴─────────┴──────────┴─────────┴──────────┴────────────┘");
+              startY + 3 + displayCount,
+              COLOR_GREEN,
+              COLOR_BLACK,
+              "└──────┴─────────┴──────────┴─────────┴──────────┴────────────┘");
 
       // Дополнительная статистика внизу (если есть место)
       if (displayCount < 10) {
         int statsY = startY + 5 + displayCount;
         printTextCentered(
-            statsY, COLOR_GREY, COLOR_BLACK, "Всего завершенных игр: " + leaderboard.size());
+                statsY, COLOR_GREY, COLOR_BLACK, "Всего завершенных игр: " + leaderboard.size());
       }
 
       // Подсказка для выхода
       printTextCentered(
-          HEIGHT - 2, COLOR_GREY, COLOR_BLACK, "Нажмите ESC или пробел для возврата в меню");
+              HEIGHT - 2, COLOR_GREY, COLOR_BLACK, "Нажмите ESC или пробел для возврата в меню");
     }
 
     try {

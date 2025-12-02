@@ -10,8 +10,8 @@ public class Cell {
   private Character occupant;
   private Item item;
 
-    private boolean explored = false;  // Была ли клетка исследована
-    private boolean visible = false;   // Видима ли клетка сейчас
+  private boolean explored = false;  // Была ли клетка исследована
+  private boolean visible = false;   // Видима ли клетка сейчас
 
 
   public Cell(CellType type, Position position) {
@@ -55,18 +55,28 @@ public class Cell {
     return item;
   }
 
-    public void setItem(Item newItem) {
-        this.item = newItem;
-    }
+  public void setItem(Item newItem) {
+    this.item = newItem;
+  }
 
-    public boolean isNeighborsWith(Cell other) {
-        return this.getPosition().isNeighborsWith(other.getPosition());
-    }
+  public boolean isNeighborsWith(Cell other) {
+    return this.getPosition().isNeighborsWith(other.getPosition());
+  }
 
-    public boolean isExplored() { return explored; }
-    public void setExplored(boolean explored) { this.explored = explored; }
+  public boolean isExplored() {
+    return explored;
+  }
 
-    public boolean isVisible() { return visible; }
-    public void setVisible(boolean visible) { this.visible = visible; }
+  public void setExplored(boolean explored) {
+    this.explored = explored;
+  }
+
+  public boolean isVisible() {
+    return visible;
+  }
+
+  public void setVisible(boolean visible) {
+    this.visible = visible;
+  }
 
 }
