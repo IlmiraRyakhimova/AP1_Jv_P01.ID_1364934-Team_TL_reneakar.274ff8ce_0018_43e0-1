@@ -5,7 +5,6 @@ import reneakar.model.entities.Character;
 import reneakar.model.entities.Player;
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.MoveableCharacter;
-import reneakar.model.entities.enemies.algorithms.Graph;
 import reneakar.model.enums.CharScale;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
@@ -42,6 +41,10 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
 
   @Override
   public void attack(Character target) {
+      if (firstAttack) {
+          setFirstAttack();
+          return;
+      }
     ((Player) target).setMaxHealth(max(0, ((Player) target).getMaxHealth() - calcDamage(target)));
   }
 

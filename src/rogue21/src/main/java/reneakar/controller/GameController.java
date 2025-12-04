@@ -144,7 +144,8 @@ public class GameController {
 
       enemyPos = enemy.followPattern(cells);
 
-      Cell playerCell = null, thisCell = null;
+      Cell playerCell = null;
+      Cell thisCell = null;
 
       for (Cell cell : cells) {
         if (cell.getPosition().equals(player.getPosition())) {
@@ -162,9 +163,13 @@ public class GameController {
       List<Cell> path = graph.getPath(thisCell, playerCell);
       if (!path.isEmpty() && path.size() <= enemy.getAgility() / 10) {
         if (enemy.getType() == EnemyType.OGRE) {
-          enemyPos = new Position(path.get(2).getPosition().y(), path.get(2).getPosition().x());
+            if (path.size() > 2) {
+                enemyPos = new Position(path.get(2).getPosition().y(), path.get(2).getPosition().x());
+            }
         } else {
-          enemyPos = new Position(path.get(1).getPosition().y(), path.get(1).getPosition().x());
+            if (path.size() > 1) {
+                enemyPos = new Position(path.get(1).getPosition().y(), path.get(1).getPosition().x());
+            }
         }
       }
 

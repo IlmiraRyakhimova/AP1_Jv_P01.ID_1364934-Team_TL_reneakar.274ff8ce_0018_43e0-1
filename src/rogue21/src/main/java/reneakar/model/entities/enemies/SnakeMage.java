@@ -39,6 +39,9 @@ public class SnakeMage extends Enemy implements AttackerCharacter, MoveableChara
   @Override
   public void attack(Character target) {
     target.setCurrentHealth(max(0, target.getCurrentHealth() - calcDamage(target)));
+      if (target instanceof Player player && Math.random() < 0.5) { // 50% шанс усыпления
+          putPlayerToSleep(player);
+      }
   }
 
   @Override
