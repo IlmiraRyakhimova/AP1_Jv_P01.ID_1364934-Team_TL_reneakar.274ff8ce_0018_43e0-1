@@ -14,4 +14,8 @@ public class Treasure extends Item {
     public int getValue() {
         return value;
     }
+
+    public void setValue(int value) {
+        this.value = value;
+    }
 }

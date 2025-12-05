@@ -11,6 +11,8 @@ import reneakar.model.GameSession;
 import reneakar.model.entities.Cell;
 import reneakar.model.entities.Level;
 import reneakar.model.entities.Player;
+import reneakar.model.entities.behaviors.AttackerCharacter;
+import reneakar.model.entities.behaviors.MoveableCharacter;
 import reneakar.model.entities.enemies.*;
 import reneakar.model.entities.enemies.algorithms.Graph;
 import reneakar.model.entities.items.*;
@@ -26,6 +28,7 @@ import reneakar.model.utils.VisibilityCalculator;
 
 public class GameController {
   private GameSession session;
+  private boolean gameFinished = false;
 
   public GameController(GameSession session) {
     this.session = session;
@@ -43,7 +46,7 @@ public class GameController {
   }
 
   public void nextLevel() {
-    final int MAX_LEVEL = 10;
+    final int MAX_LEVEL = 21;
 
     if (session.getCurrentLevelNumber() >= MAX_LEVEL) {
       endGame(true);
@@ -64,6 +67,11 @@ public class GameController {
   }
 
   public void finishGame() {
+    if (gameFinished) {
+      return; // Статистика уже сохранена
+    }
+    gameFinished = true;
+    
     try {
       // Сохраняем финальные характеристики игрока в статистику
       Statistics stats = session.getStatistics();
@@ -113,6 +121,15 @@ public class GameController {
 
     Player player = session.getPlayer();
     Position newPosition = direction.move(player.getPosition());
+
+    // Проверяем, есть ли враг на целевой клетке
+    Enemy enemyAtTarget = findEnemyAtPosition(newPosition);
+    if (enemyAtTarget != null) {
+      // Атакуем врага вместо движения
+      attackEnemy(player, enemyAtTarget, grid);
+      return;
+    }
+
     if (player.canMove(cells, newPosition)) {
       Cell newCell = grid[newPosition.y()][newPosition.x()];
       if (newCell.hasItem() && player.canTakeItem()) {
@@ -120,17 +137,78 @@ public class GameController {
         player.getBackpack().addItem(item);
         String itemName = getItemDisplayName(item);
         session.addLog("Вы подобрали: " + itemName);
+        
+        // Статистика: подбор сокровища
+        if (item instanceof Treasure) {
+          session.getStatistics().addTreasure((Treasure) item);
+        }
 
         newCell.setItem(null);
       }
       player.move(newPosition);
+      session.getStatistics().addCellWalked(); // Статистика: пройденная клетка
     }
+  }
+
+  /** Поиск врага на заданной позиции. */
+  private Enemy findEnemyAtPosition(Position position) {
+    for (Enemy enemy : session.getEnemies()) {
+      if (enemy.getPosition().equals(position) && enemy.getCurrentHealth() > 0) {
+        return enemy;
+      }
+    }
+    return null;
+  }
+
+  /** Атака игрока по врагу с логированием урона. */
+  private void attackEnemy(Player player, Enemy enemy, Cell[][] grid) {
+    int enemyHealthBefore = enemy.getCurrentHealth();
+    player.attack(enemy);
+    int damage = enemyHealthBefore - enemy.getCurrentHealth();
+
+    String enemyName = getEnemyName(enemy.getType());
+    if (damage > 0) {
+      session.addLog("Вы нанесли " + damage + " урона " + enemyName + "!");
+      session.getStatistics().addHitLanded(); // Статистика: попадание
+    } else {
+      session.addLog("Вы промахнулись по " + enemyName + "!");
+      session.getStatistics().addHitMissed(); // Статистика: промах
+    }
+
+    // Проверяем, убит ли враг
+    if (enemy.getCurrentHealth() <= 0) {
+      session.addLog("Вы убили " + enemyName + "!");
+      session.getStatistics().addEnemyDefeated(); // Статистика: убийство
+      // Очищаем клетку врага (только occupant, тип клетки не меняем)
+      Position enemyPos = enemy.getPosition();
+      Treasure treasure = enemy.dropTreasure();
+
+      if (treasure != null) {
+        grid[enemyPos.y()][enemyPos.x()].setItem(treasure);
+        session.addLog(enemyName + " уронил сокровище!");
+      }
+
+      grid[enemyPos.y()][enemyPos.x()].setOccupant(null);
+      session.getEnemies().remove(enemy);
+    }
+  }
+
+  /** Получить название врага по типу. */
+  private String getEnemyName(EnemyType type) {
+    return switch (type) {
+      case ZOMBIE -> "Зомби";
+      case VAMPIRE -> "Вампиру";
+      case GHOST -> "Призраку";
+      case OGRE -> "Огру";
+      case SNAKEMAGE -> "Змею-магу";
+    };
   }
 
   private void actionEnemies() {
     // Получаем нужные объекты
     Player player = session.getPlayer();
-    ArrayList<Enemy> enemies = session.getEnemies();
+    ArrayList<Enemy> enemies =
+        new ArrayList<>(session.getEnemies()); // копия для безопасной итерации
     List<Cell> cells = new ArrayList<>();
     Cell[][] grid = session.getCurrentLevel().getGrid();
     for (Cell[] row : grid) {
@@ -139,16 +217,35 @@ public class GameController {
 
     // Рассматриваем отдельно каждого монстра
     for (Enemy enemy : enemies) {
-      Position enemyPos = enemy.getPosition();
-      Position enemyOldPos = enemyPos;
+      // Пропускаем мёртвых врагов
+      if (enemy.getCurrentHealth() <= 0) continue;
 
-      enemyPos = enemy.followPattern(cells);
+      Position enemyOldPos = enemy.getPosition();
+      Position playerPos = player.getPosition();
 
+      // Проверяем, может ли враг атаковать игрока (находится рядом)
+      if (enemy instanceof AttackerCharacter attacker && attacker.canAttack(player)) {
+        // Враг атакует вместо движения
+        int playerHealthBefore = player.getCurrentHealth();
+        attacker.attack(player);
+        int damage = playerHealthBefore - player.getCurrentHealth();
+
+        String enemyName = getEnemyNameNominative(enemy.getType());
+        if (damage > 0) {
+          session.addLog(enemyName + " нанёс вам " + damage + " урона!");
+          session.getStatistics().addHitReceived(); // Статистика: пропущенный удар
+        } else {
+          session.addLog(enemyName + " промахнулся!");
+        }
+        continue; // Враг атаковал — не двигается в этот ход
+      }
+
+      // Враг не рядом — пытаемся подойти к игроку
       Cell playerCell = null;
       Cell thisCell = null;
 
       for (Cell cell : cells) {
-        if (cell.getPosition().equals(player.getPosition())) {
+        if (cell.getPosition().equals(playerPos)) {
           playerCell = cell;
         }
         if (cell.getPosition().equals(enemy.getPosition())) {
@@ -156,82 +253,58 @@ public class GameController {
         }
       }
 
-      // Нужно построить граф в котором будут учитывать только клетки на которые можно
-      // перейти (floor) и клетки моба и игрока
+      Position newEnemyPos = enemy.followPattern(cells); // дефолтное движение
+
+      // Пробуем построить путь к игроку (преследование)
       Graph graph = new Graph(cells, thisCell, playerCell);
-      // Получаем кратчайший путь
       List<Cell> path = graph.getPath(thisCell, playerCell);
-      if (!path.isEmpty() && path.size() <= enemy.getAgility() / 10) {
-        if (enemy.getType() == EnemyType.OGRE) {
-            if (path.size() > 2) {
-                enemyPos = new Position(path.get(2).getPosition().y(), path.get(2).getPosition().x());
-            }
-        } else {
-            if (path.size() > 1) {
-                enemyPos = new Position(path.get(1).getPosition().y(), path.get(1).getPosition().x());
-            }
+
+      // Враг замечает игрока если путь существует и достаточно короткий
+      int visionRange = enemy.getHostility() + 3; // базовый радиус обнаружения
+      if (!path.isEmpty() && path.size() <= visionRange) {
+        // Враг преследует игрока
+        if (path.size() > 1) {
+          Position nextStep = path.get(1).getPosition();
+          // Проверяем, что следующая клетка НЕ является клеткой игрока
+          if (!nextStep.equals(playerPos)) {
+            newEnemyPos = new Position(nextStep.x(), nextStep.y());
+          }
+          // Если следующая клетка — игрок, остаёмся на месте (атакуем в следующий ход)
         }
       }
 
-      // Меняем координату и атакуем игрока,
-      // если это возможно
-      switch (enemy.getType()) {
-        case EnemyType.GHOST:
-          assert enemy instanceof Ghost;
-          if (((Ghost) enemy).canMove(cells, enemyPos)) {
-            ((Ghost) enemy).move(enemyPos);
-          }
-          if (((Ghost) enemy).canAttack(player)) {
-            ((Ghost) enemy).attack(player);
-          }
-          break;
-        case EnemyType.ZOMBIE:
-          assert enemy instanceof Zombie;
-          if (((Zombie) enemy).canMove(cells, enemyPos)) {
-            ((Zombie) enemy).move(enemyPos);
-          }
-          if (((Zombie) enemy).canAttack(player)) {
-            ((Zombie) enemy).attack(player);
-          }
-          break;
-        case EnemyType.VAMPIRE:
-          assert enemy instanceof Vampire;
-          if (((Vampire) enemy).canMove(cells, enemyPos)) {
-            ((Vampire) enemy).move(enemyPos);
-          }
-          if (((Vampire) enemy).canAttack(player)) {
-            ((Vampire) enemy).attack(player);
-          }
-          break;
-        case EnemyType.OGRE:
-          assert enemy instanceof Ogre;
-          if (((Ogre) enemy).canMove(cells, enemyPos)) {
-            ((Ogre) enemy).move(enemyPos);
-          }
-          if (((Ogre) enemy).canAttack(player)) {
-            ((Ogre) enemy).attack(player);
-          }
-          break;
-        case EnemyType.SNAKEMAGE:
-          assert enemy instanceof SnakeMage;
-          if (((SnakeMage) enemy).canMove(cells, enemyPos)) {
-            ((SnakeMage) enemy).move(enemyPos);
-          }
-          if (((SnakeMage) enemy).canAttack(player)) {
-            ((SnakeMage) enemy).attack(player);
-          }
-          break;
-        default: {
+      // Проверяем, что новая позиция НЕ совпадает с игроком и враг может туда двигаться
+      if (!newEnemyPos.equals(playerPos) && canEnemyMoveTo(enemy, cells, newEnemyPos)) {
+        if (enemy instanceof MoveableCharacter moveable) {
+          moveable.move(newEnemyPos);
         }
+
+        // Обновляем сетку (только occupant, тип клетки не меняем)
+        grid[enemyOldPos.y()][enemyOldPos.x()].setOccupant(null);
+        grid[newEnemyPos.y()][newEnemyPos.x()].setOccupant(enemy);
       }
-
-      // Очищаем старую координату
-      grid[enemyOldPos.y()][enemyOldPos.x()].setOccupant(null);
-      grid[enemyOldPos.y()][enemyOldPos.x()].setType(CellType.FLOOR);
-
-      // На новую координату ставим монстра
-      grid[enemyPos.y()][enemyPos.x()].setOccupant(enemy);
     }
+  }
+
+  /** Проверка, может ли враг двигаться на позицию. */
+  private boolean canEnemyMoveTo(Enemy enemy, List<Cell> cells, Position position) {
+    for (Cell cell : cells) {
+      if (cell.getPosition().equals(position)) {
+        return cell.isPassable() && cell.getOccupant() == null;
+      }
+    }
+    return false;
+  }
+
+  /** Получить название врага в именительном падеже. */
+  private String getEnemyNameNominative(EnemyType type) {
+    return switch (type) {
+      case ZOMBIE -> "Зомби";
+      case VAMPIRE -> "Вампир";
+      case GHOST -> "Призрак";
+      case OGRE -> "Огр";
+      case SNAKEMAGE -> "Змей-маг";
+    };
   }
 
   private void showGameOverScreen() {
@@ -242,8 +315,7 @@ public class GameController {
     switch (input) {
       case 'p' -> resumeGame();
       case 'r' -> restartGame();
-      default -> {
-      }
+      default -> {}
     }
   }
 
@@ -262,7 +334,7 @@ public class GameController {
     }
 
     if (session.getGameState() == GameState.GAMEOVER
-            || session.getGameState() == GameState.GAMEWON) {
+        || session.getGameState() == GameState.GAMEWON) {
       handleGameOverInput(input);
       return;
     }
@@ -279,21 +351,22 @@ public class GameController {
       case 'x' -> dropSelectedItem();
       case 'q' -> exitToMainMenu();
 
-      default -> {
-      }
+      default -> {}
     }
 
     switch (input) {
       case 'w':
       case 'a':
       case 's':
-      case 'd': {
-        actionEnemies();
-        break;
-      }
-      default: {
-        break;
-      }
+      case 'd':
+        {
+          actionEnemies();
+          break;
+        }
+      default:
+        {
+          break;
+        }
     }
 
     updateVisibility(session.getCurrentLevel().getGrid(), session.getPlayer().getPosition());
@@ -320,8 +393,8 @@ public class GameController {
         if (weapon.isEquipped()) {
           // Если оружие уже экипировано - снимаем его
           weapon.unequip(
-                  Arrays.stream(session.getCurrentLevel().getGrid()).flatMap(Arrays::stream).toList(),
-                  session.getPlayer());
+              Arrays.stream(session.getCurrentLevel().getGrid()).flatMap(Arrays::stream).toList(),
+              session.getPlayer());
           session.addLog("Снято: " + getItemDisplayName(weapon));
         } else {
           // Иначе экипируем
@@ -338,6 +411,7 @@ public class GameController {
         if (healthGain > 0) {
           session.addLog("Здоровье восстановлено: +" + healthGain);
         }
+        session.getStatistics().addFoodEaten(); // Статистика: еда
         session.getPlayer().getBackpack().removeItem(item);
       }
       case ELIXIR -> {
@@ -362,6 +436,7 @@ public class GameController {
         if (strengthDiff > 0) session.addLog("Сила: +" + strengthDiff);
         if (agilityDiff > 0) session.addLog("Ловкость: +" + agilityDiff);
 
+        session.getStatistics().addElixirDrunk(); // Статистика: эликсир
         session.getPlayer().getBackpack().removeItem(item);
       }
       case SCROLL -> {
@@ -383,6 +458,7 @@ public class GameController {
         if (strengthDiff > 0) session.addLog("Сила: +" + strengthDiff);
         if (agilityDiff > 0) session.addLog("Ловкость: +" + agilityDiff);
 
+        session.getStatistics().addScrollRead(); // Статистика: свиток
         session.getPlayer().getBackpack().removeItem(item);
       }
       case TREASURE -> session.addLog("Сокровище нельзя использовать");
@@ -401,6 +477,7 @@ public class GameController {
 
   private String getItemDisplayName(Item item) {
     return switch (item.getSubType()) {
+      case COPPER_COIN -> "Медная монета";
       case GOLD_COINS -> "Золотые монеты";
       case SILVER_BARS -> "Серебряные слитки";
       case DIAMOND -> "Алмаз";
@@ -433,8 +510,8 @@ public class GameController {
     if (item instanceof Weapon weapon) {
       // Для оружия используем специальный метод
       dropPos =
-              weapon.dropToGround(
-                      Arrays.stream(grid).flatMap(Arrays::stream).toList(), session.getPlayer());
+          weapon.dropToGround(
+              Arrays.stream(grid).flatMap(Arrays::stream).toList(), session.getPlayer());
 
       // Оружие уже удалено из рюкзака в dropToGround()
     } else {
@@ -483,7 +560,6 @@ public class GameController {
 
     return null;
   }
-
 
   private void updateVisibility(Cell[][] grid, Position playerPos) {
     for (Cell[] row : grid) {

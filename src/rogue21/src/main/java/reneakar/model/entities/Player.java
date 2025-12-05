@@ -7,11 +7,8 @@ import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.EquippableItem;
 import reneakar.model.entities.behaviors.MoveableCharacter;
 import reneakar.model.entities.behaviors.UsableItem;
-import reneakar.model.entities.enemies.Enemy;
-import reneakar.model.entities.enemies.Vampire;
 import reneakar.model.entities.items.Item;
 import reneakar.model.entities.items.Weapon;
-import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
 
 public class Player extends Character implements AttackerCharacter, MoveableCharacter {
@@ -114,16 +111,25 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
     return this.getPosition().isNeighborsWith(target.getPosition());
   }
 
+  /**
+   * Вероятность попадания игрока. Базовый шанс 65% + бонус за ловкость.
+   */
   @Override
   public boolean probabilityAttack(Character target) {
-    return getAgility() > target.getAgility();
+    int baseChance = 65;
+    int agilityDiff = getAgility() - target.getAgility();
+    int hitChance = baseChance + agilityDiff;
+    hitChance = Math.max(15, Math.min(95, hitChance));
+    return Math.random() * 100 < hitChance;
   }
 
+  /**
+   * Расчёт урона игрока. Урон зависит от силы и вероятности попадания.
+   */
   @Override
   public int calcDamage(Character target) {
-    if (((Enemy) target).getType() == EnemyType.VAMPIRE && ((Vampire) target).isFirstAttack()) {
-      ((Vampire) target).setFirstAttack();
-      return 0;
+    if (!probabilityAttack(target)) {
+      return 0; // промах
     }
     // Бонус оружия уже включен в getStrength() после экипировки
     return getStrength();
@@ -132,7 +138,7 @@ public class Player extends Character implements AttackerCharacter, MoveableChar
   @Override
   public void attack(Character target) {
     if (canAttack(target)) {
-      target.setCurrentHealth(target.getCurrentHealth() - calcDamage(target));
+      target.setCurrentHealth(Math.max(0, target.getCurrentHealth() - calcDamage(target)));
     }
   }
 

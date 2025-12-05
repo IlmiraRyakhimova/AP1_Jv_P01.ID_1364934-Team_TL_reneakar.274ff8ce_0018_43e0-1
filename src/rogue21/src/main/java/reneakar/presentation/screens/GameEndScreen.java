@@ -95,6 +95,18 @@ public class GameEndScreen extends GameScreen {
                       statistics.getTreasuresCollected(),
                       statistics.getEnemiesDefeated()));
 
+      printTextCentered(statsY++, COLOR_WHITE, COLOR_BLACK,
+              String.format("Еда: %d  |  Эликсиры: %d  |  Свитки: %d",
+                      statistics.getFoodEaten(),
+                      statistics.getElixirsDrunk(),
+                      statistics.getScrollsRead()));
+
+      printTextCentered(statsY++, COLOR_WHITE, COLOR_BLACK,
+              String.format("Попаданий: %d  |  Пропущено ударов: %d  |  Клеток: %d",
+                      statistics.getHitsLanded(),
+                      statistics.getHitsReceived(),
+                      statistics.getCellsWalked()));
+
       printTextCentered(statsY++, COLOR_GREEN, COLOR_BLACK,
               String.format("Сила: %d  |  Ловкость: %d  |  Max HP: %d",
                       statistics.getFinalStrength(),

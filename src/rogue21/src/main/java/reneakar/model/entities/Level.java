@@ -122,7 +122,7 @@ public class Level {
     Room exitRoom;
 
     do {
-      exitRoom = rooms.get(rd.nextInt(rooms.size() - 1));
+      exitRoom = rooms.get(rd.nextInt(rooms.size())); // исправлено: было size()-1
     } while (exitRoom == startRoom);
 
     return exitRoom;
@@ -130,6 +130,6 @@ public class Level {
 
   private Room getStartRoom(List<Room> rooms) {
     Random rd = new Random();
-    return rooms.get(rd.nextInt(rooms.size() - 1));
+    return rooms.get(rd.nextInt(rooms.size())); // исправлено: было size()-1
   }
 }

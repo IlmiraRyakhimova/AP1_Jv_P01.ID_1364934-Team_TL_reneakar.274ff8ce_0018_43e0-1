@@ -11,7 +11,7 @@ import java.util.List;
 
 public class GameSession {
   private final Player player;
-  private final ArrayList<Enemy> enemies;
+  private ArrayList<Enemy> enemies; // не final, чтобы обновлять при переходе на уровень
   private Level currentLevel;
   private int currentLevelNumber;
   private GameState gameState;
@@ -57,6 +57,7 @@ public class GameSession {
   public void nextLevel() {
     currentLevelNumber++;
     currentLevel = new Level(80, 24, currentLevelNumber, player);
+    enemies = currentLevel.getEnemies(); // обновляем список врагов для нового уровня
     statistics.setLevelReached(currentLevelNumber);
     addLog("Вы перешли на уровень " + currentLevelNumber);
   }

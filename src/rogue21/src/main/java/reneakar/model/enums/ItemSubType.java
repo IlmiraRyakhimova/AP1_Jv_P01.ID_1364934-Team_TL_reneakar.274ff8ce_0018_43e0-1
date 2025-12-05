@@ -6,6 +6,7 @@ import java.util.List;
 
 public enum ItemSubType {
 
+  COPPER_COIN(ItemType.TREASURE),
   GOLD_COINS(ItemType.TREASURE),
   SILVER_BARS(ItemType.TREASURE),
   DIAMOND(ItemType.TREASURE),

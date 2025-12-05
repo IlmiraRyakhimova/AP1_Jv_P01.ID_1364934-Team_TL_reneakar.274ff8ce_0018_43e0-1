@@ -22,7 +22,8 @@ public class PlayerSpawner {
     Position absSpawnPosition = toAbsolute(sectors, startRoom, spawnPosition);
 
     if (player == null) {
-      return new Player(absSpawnPosition, 100, 100, 10, 15);
+      // maxHealth=150, currentHealth=150, agility=35, strength=30
+      return new Player(absSpawnPosition, 150, 150, 35, 30);
     } else {
       player.setPosition(absSpawnPosition);
       return player;

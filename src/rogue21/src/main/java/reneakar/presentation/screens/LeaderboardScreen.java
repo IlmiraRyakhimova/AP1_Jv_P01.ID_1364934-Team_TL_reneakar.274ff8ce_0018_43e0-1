@@ -35,7 +35,7 @@ public class LeaderboardScreen extends GameScreen {
             3,
             COLOR_YELLOW,
             COLOR_BLACK,
-            "║                               ТАБЛИЦА ЛИДЕРОВ                             ║");
+            "║                         ТАБЛИЦА ЛИДЕРОВ                                   ║");
     printTextCentered(
             4,
             COLOR_YELLOW,
@@ -47,23 +47,23 @@ public class LeaderboardScreen extends GameScreen {
       printTextCentered(
               HEIGHT - 2, COLOR_GREY, COLOR_BLACK, "Нажмите любую клавишу для возврата в меню");
     } else {
-      // Шапка таблицы
-      int startY = 7;
+      // Заголовки колонок
+      int startY = 6;
       printTextCentered(
               startY,
               COLOR_GREEN,
               COLOR_BLACK,
-              "┌──────┬─────────┬──────────┬─────────┬──────────┬────────────┐");
+              "┌───┬───────┬──────┬───────┬─────┬───────┬───────┬───────┬─────────┬────────┐");
       printTextCentered(
               startY + 1,
               COLOR_GREEN,
               COLOR_BLACK,
-              "│  №   │ Уровень │ Сокровища│  Сила   │ Ловкость │   Max HP   │");
+              "│ № │Уровень│Сокров│Убийств│ Еда │Эликсир│Свитков│Попад. │Пропущен.│ Клеток │");
       printTextCentered(
               startY + 2,
               COLOR_GREEN,
               COLOR_BLACK,
-              "├──────┼─────────┼──────────┼─────────┼──────────┼────────────┤");
+              "├───┼───────┼──────┼───────┼─────┼───────┼───────┼───────┼─────────┼────────┤");
 
       // Данные (максимум 10 записей)
       int displayCount = Math.min(10, leaderboard.size());
@@ -82,13 +82,17 @@ public class LeaderboardScreen extends GameScreen {
 
         String row =
                 String.format(
-                        "│ %-4d │ %-7d │ %-8d │ %-7d │ %-8d │ %-10d │",
+                        "│%2d │  %4d   │ %4d │  %3d  │ %3d │  %3d  │  %3d  │  %3d  │   %3d   │ %6d │",
                         i + 1,
                         s.getLevelReached(),
                         s.getTreasuresCollected(),
-                        s.getFinalStrength(),
-                        s.getFinalAgility(),
-                        s.getFinalMaxHealth());
+                        s.getEnemiesDefeated(),
+                        s.getFoodEaten(),
+                        s.getElixirsDrunk(),
+                        s.getScrollsRead(),
+                        s.getHitsLanded(),
+                        s.getHitsReceived(),
+                        s.getCellsWalked());
 
         printTextCentered(startY + 3 + i, rowColor, COLOR_BLACK, row);
       }
@@ -98,9 +102,9 @@ public class LeaderboardScreen extends GameScreen {
               startY + 3 + displayCount,
               COLOR_GREEN,
               COLOR_BLACK,
-              "└──────┴─────────┴──────────┴─────────┴──────────┴────────────┘");
+              "└───┴───────┴──────┴───────┴─────┴───────┴───────┴───────┴─────────┴────────┘");
 
-      // Дополнительная статистика внизу (если есть место)
+      // Дополнительная статистика внизу
       if (displayCount < 10) {
         int statsY = startY + 5 + displayCount;
         printTextCentered(

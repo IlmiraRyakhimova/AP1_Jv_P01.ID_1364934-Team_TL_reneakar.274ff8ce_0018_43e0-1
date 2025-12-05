@@ -1,9 +1,11 @@
 package reneakar.model.entities;
 
 import reneakar.model.entities.items.Item;
+import reneakar.model.entities.items.Treasure;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class Backpack {
   private final int capacity;
@@ -15,11 +17,25 @@ public class Backpack {
   }
 
   public boolean addItem(Item item) {
+    if(item instanceof Treasure) {
+      var treasure = getTreasure();
+      if(treasure.isPresent())
+      {
+        Treasure existingTreasure = treasure.get();
+        existingTreasure.setValue(existingTreasure.getValue() + ((Treasure) item).getValue());
+        return true;
+      }
+    }
+
     if (items.size() < capacity) {
       items.add(item);
       return true;
     }
     return false;
+  }
+
+  private Optional<Treasure> getTreasure() {
+    return items.stream().filter(e -> e instanceof Treasure).map(e -> (Treasure) e).findFirst();
   }
 
   public void removeItem(Item item) {

@@ -98,12 +98,12 @@ public class ItemGenerator {
     int healthRestore = 0;
 
     switch (subType) {
-      case BREAD -> healthRestore = 20;
-      case MEAT -> healthRestore = 30;
-      case APPLE -> healthRestore = 10;
+      case BREAD -> healthRestore = 40;
+      case MEAT -> healthRestore = 60;
+      case APPLE -> healthRestore = 20;
     }
 
-    return new Food(position, subType, healthRestore); // healthRestore: 10-30 HP
+    return new Food(position, subType, healthRestore); // healthRestore: 20-60 HP
   }
 
   private Scroll createRandomScroll(Position position) {

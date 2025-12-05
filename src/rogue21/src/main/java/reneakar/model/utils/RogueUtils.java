@@ -53,9 +53,13 @@ public class RogueUtils {
       if (cell.isPassable() && cell.getType() == CellType.FLOOR && !cell.hasItem())
         emptyCells.add(cell);
 
-    Random rd = new Random();
+    if (emptyCells.isEmpty()) {
+      // Fallback: возвращаем центр комнаты
+      return room.getCenter();
+    }
 
-    return emptyCells.get(rd.nextInt(emptyCells.size() - 1)).getPosition();
+    Random rd = new Random();
+    return emptyCells.get(rd.nextInt(emptyCells.size())).getPosition();
   }
 
   public static Position toAbsolute(List<Sector> sectors, Room room, Position local) {

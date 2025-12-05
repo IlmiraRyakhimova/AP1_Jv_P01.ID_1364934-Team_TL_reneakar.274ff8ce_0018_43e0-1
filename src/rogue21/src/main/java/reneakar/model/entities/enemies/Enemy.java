@@ -2,6 +2,7 @@ package reneakar.model.entities.enemies;
 
 import reneakar.model.entities.Cell;
 import reneakar.model.entities.Character;
+import reneakar.model.entities.items.Treasure;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
 import reneakar.model.valueobjects.Position;
@@ -54,4 +55,6 @@ public abstract class Enemy extends Character {
   public Position followPattern(List<Cell> cells) {
     return this.getPosition();
   }
+
+  public abstract Treasure dropTreasure();
 }

@@ -37,8 +37,11 @@ public class EnemyGenerator {
       // ПРОПУСКАЕМ стартовую комнату - там игрок!
       if (room == startRoom) continue;
 
-      // Генерируем 1-2 врагов на комнату (из code-sample)
-      int enemiesCount = 1 + random.nextInt(2); // 1 или 3
+      // 50% шанс, что в комнате будут враги (уменьшаем количество)
+      if (random.nextBoolean()) continue;
+
+      // Генерируем 1 врага на комнату
+      int enemiesCount = 1;
 
       for (int j = 0; j < enemiesCount; j++) {
         // Получаем случайную свободную позицию
@@ -60,31 +63,48 @@ public class EnemyGenerator {
    * Определяет тип врага на основе индекса комнаты и уровня подземелья. Чем дальше комната и выше
    * уровень - тем сильнее враг. Логика из code-sample/rogue_sample/domain/generation/generation.c
    */
+  /**
+   * Выбор типа врага по сложности уровня.
+   * Порядок появления (от слабых к сильным):
+   * 1-2: Zombie (слабый)
+   * 3-4: + Ghost (слабый, но вёрткий)
+   * 5-6: + Ogre (танк)
+   * 7-8: + SnakeMage (средний, может усыпить)
+   * 9+:  + Vampire (сильный, снимает maxHP)
+   */
   private EnemyType selectEnemyByDifficulty(int dungeonLevel) {
     Random rd = new Random();
 
-    int possibleEnemyTypeCount, enemyType;
+    // Балансировка: слабые мобы появляются рано, сильные — поздно
+    if (dungeonLevel <= 2) {
+      return EnemyType.ZOMBIE;
+    }
+    
+    int maxEnemyTier;
+    if (dungeonLevel <= 4) {
+      maxEnemyTier = 2; // Zombie, Ghost
+    } else if (dungeonLevel <= 6) {
+      maxEnemyTier = 3; // + Ogre
+    } else if (dungeonLevel <= 8) {
+      maxEnemyTier = 4; // + SnakeMage
+    } else {
+      maxEnemyTier = 5; // + Vampire
+    }
 
-    // Балансировка в зависимости от уровня
-    if (dungeonLevel <= 2) return EnemyType.ZOMBIE;
-
-    if (dungeonLevel <= 4) possibleEnemyTypeCount = 2;
-    else if (dungeonLevel <= 6) possibleEnemyTypeCount = 3;
-    else if (dungeonLevel <= 8) possibleEnemyTypeCount = 4;
-    else possibleEnemyTypeCount = 5;
-
-    enemyType = rd.nextInt(possibleEnemyTypeCount) + 1;
-
-    return getEnemyType(enemyType);
+    int enemyTier = rd.nextInt(maxEnemyTier) + 1;
+    return getEnemyType(enemyTier);
   }
 
-  private EnemyType getEnemyType(int enemyTypeCount) {
-    return switch (enemyTypeCount) {
-      case 2 -> EnemyType.VAMPIRE;
-      case 3 -> EnemyType.GHOST;
-      case 4 -> EnemyType.OGRE;
-      case 5 -> EnemyType.SNAKEMAGE;
-      default -> EnemyType.ZOMBIE;
+  /**
+   * Маппинг тира на тип врага (от слабого к сильному).
+   */
+  private EnemyType getEnemyType(int tier) {
+    return switch (tier) {
+      case 2 -> EnemyType.GHOST;     // слабый, но вёрткий
+      case 3 -> EnemyType.OGRE;      // танк, бьёт через раз
+      case 4 -> EnemyType.SNAKEMAGE; // может усыпить
+      case 5 -> EnemyType.VAMPIRE;   // самый сильный
+      default -> EnemyType.ZOMBIE;   // базовый враг
     };
   }
 

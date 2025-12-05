@@ -5,9 +5,11 @@ import reneakar.model.entities.Character;
 import reneakar.model.entities.Player;
 import reneakar.model.entities.behaviors.AttackerCharacter;
 import reneakar.model.entities.behaviors.MoveableCharacter;
+import reneakar.model.entities.items.Treasure;
 import reneakar.model.enums.CharScale;
 import reneakar.model.enums.Directions;
 import reneakar.model.enums.EnemyType;
+import reneakar.model.enums.ItemSubType;
 import reneakar.model.valueobjects.Position;
 
 import java.util.List;
@@ -29,9 +31,16 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
     return this.getPosition().isNeighborsWith(target.getPosition());
   }
 
+  /**
+   * Вероятность попадания зависит от разницы ловкости.
+   */
   @Override
   public boolean probabilityAttack(Character target) {
-    return getAgility() >= target.getAgility();
+    int baseChance = 60;
+    int agilityDiff = getAgility() - target.getAgility();
+    int hitChance = baseChance + agilityDiff;
+    hitChance = Math.max(10, Math.min(95, hitChance));
+    return Math.random() * 100 < hitChance;
   }
 
   @Override
@@ -40,12 +49,27 @@ public class Vampire extends Enemy implements AttackerCharacter, MoveableCharact
   }
 
   @Override
+  public Treasure dropTreasure() {
+    return new Treasure(getPosition(), ItemSubType.SILVER_BARS, 20);
+  }
+
+  /**
+   * Вампир наносит обычный урон + небольшой дебафф maxHP (5 единиц).
+   * Первая атака вампира пропускается (ритуал пробуждения).
+   */
+  @Override
   public void attack(Character target) {
-      if (firstAttack) {
-          setFirstAttack();
-          return;
-      }
-    ((Player) target).setMaxHealth(max(0, ((Player) target).getMaxHealth() - calcDamage(target)));
+    if (firstAttack) {
+      setFirstAttack();
+      return;
+    }
+    int damage = calcDamage(target);
+    // Основной урон по HP
+    target.setCurrentHealth(max(0, target.getCurrentHealth() - damage));
+    // Дополнительно снимает 5 maxHP (уникальная способность вампира)
+    if (damage > 0 && target instanceof Player player) {
+      player.setMaxHealth(max(10, player.getMaxHealth() - 5));
+    }
   }
 
   @Override
