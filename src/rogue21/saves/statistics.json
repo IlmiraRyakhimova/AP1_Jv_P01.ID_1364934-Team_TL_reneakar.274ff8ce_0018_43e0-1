@@ -638,5 +638,21 @@
     "finalStrength": 40,
     "finalAgility": 42,
     "finalMaxHealth": 161
+  },
+  {
+    "treasuresCollected": 40,
+    "levelReached": 1,
+    "enemiesDefeated": 2,
+    "foodEaten": 1,
+    "elixirsDrunk": 0,
+    "scrollsRead": 2,
+    "hitsLanded": 5,
+    "hitsMissed": 2,
+    "hitsReceived": 7,
+    "cellsWalked": 159,
+    "timestamp": 1765030056327,
+    "finalStrength": 34,
+    "finalAgility": 35,
+    "finalMaxHealth": 163
   }
 ]

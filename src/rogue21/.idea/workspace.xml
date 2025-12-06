@@ -5,32 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ae0516dc-388d-4451-b286-55e74e736c63" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/saves/statistics.json" beforeDir="false" afterPath="$PROJECT_DIR$/saves/statistics.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/controller/GameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/controller/GameController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/datalayer/Statistics.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/datalayer/Statistics.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/GameSession.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/GameSession.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Backpack.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Backpack.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Level.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Level.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Enemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Enemy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Ghost.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Ghost.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Ogre.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Ogre.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/SnakeMage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/SnakeMage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Vampire.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Vampire.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Zombie.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/enemies/Zombie.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/items/Treasure.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/entities/items/Treasure.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/enums/CharScale.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/enums/CharScale.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/enums/ItemSubType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/enums/ItemSubType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/EnemyGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/EnemyGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/ItemGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/ItemGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/PlayerSpawner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/services/levelgenerator/generators/PlayerSpawner.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/model/utils/RogueUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/model/utils/RogueUtils.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/GameEndScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/GameEndScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/LeaderboardScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/LeaderboardScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/MainScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/reneakar/presentation/screens/MainScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/reneakar/model/entities/Backpack.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/reneakar/model/entities/Backpack.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,31 +31,31 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Main.executor": "Run",
-    "Maven.rogue21 [clean].executor": "Run",
-    "Maven.rogue21 [install].executor": "Run",
-    "Maven.rogue21 [test].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "spinnetc__sandbox",
-    "ignore.virus.scanning.warn.message": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/ilmiraryakhimova/Desktop/java_bootcamp/AP1_Jv_P01.ID_1364934-Team_TL_reneakar.274ff8ce_0018_43e0-1/src/rogue21",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.rogue21 [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.rogue21 [install].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.rogue21 [test].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;spinnetc__sandbox&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/ilmiraryakhimova/Desktop/java_bootcamp/AP1_Jv_P01.ID_1364934-Team_TL_reneakar.274ff8ce_0018_43e0-1/src/rogue21&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="reneakar.Main" />
@@ -100,13 +75,6 @@
         <item itemvalue="Application.Main" />
       </list>
     </recent_temporary>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.28238.7" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
